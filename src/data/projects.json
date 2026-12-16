@@ -1,363 +1,276 @@
 [
   {
-    "id": "ai-systems-platform",
-    "category": "AI Engineering",
-    "title": "AI Systems Platform",
-    "imageSrc": "/assets/projects-screenshots/ai-systems-platform/1.png",
-    "live": "https://www.taliyotechnologies.com",
-    "github": "https://github.com/virajverse",
-    "description": "A multi-layered AI system platform integrating three major AI-driven subsystems into a single architecture: a public-facing RAG chatbot, an admin-level business intelligence copilot, and an AI-powered blog generation system.",
+    "id": "spectra-browser-infinity-scraper",
+    "order": 1,
+    "category": "AI & Agents",
+    "impact": "3-Tier CDP Web & OSINT Engine",
+    "title": "SpectraBrowser & Infinity-Scraper",
+    "imageSrc": "/assets/projects-screenshots/flagship/spectra-browser-infinity-scraper/cover.png",
+    "screenshots": [
+      "/assets/projects-screenshots/flagship/spectra-browser-infinity-scraper/cover.png"
+    ],
+    "live": "https://github.com/virajverse/spectra-browser-mcp",
+    "github": "https://github.com/virajverse/infinity-scraper",
+    "description": "Dual autonomous web extraction & live browser telemetry suite uniting a 33-tool async escalation scraper with a 99-tool Chrome CDP bridge on port 8002.",
     "highlights": [
       {
-        "heading": "RAG Chatbot System",
+        "heading": "Why It Was Built & Architecture",
         "points": [
-          "Full RAG-based system — not a simple LLM wrapper",
-          "Flow: User Query → Embedding Generation → Vector Search (pgvector) → Context Injection → LLM Response",
-          "Multi-turn conversation memory + lead capture system integrated"
-        ]
-      },
-      {
-        "heading": "Multi-Provider LLM Architecture",
-        "points": [
-          "Primary → OpenAI, Secondary fallback → Gemini, Final fallback → Groq",
-          "Ensures high availability even if one provider fails"
-        ]
-      },
-      {
-        "heading": "Admin AI Copilot",
-        "points": [
-          "Injects live business data into AI context from contacts, invoices, blogs",
-          "Revenue analysis, lead prioritization, blog performance insights"
+          "3-tier escalation pipeline: HTTP fast path -> Cloudscraper / Crawl4AI -> Playwright & live Chrome Extension CDP bridge (:8002).",
+          "Powers automated ingestion and inspection across PopWave, EzyAdmission, and LeadHunt AI CRM via HTTP/MCP bridges.",
+          "Automated PII redaction, SSRF host checks, structured contact harvesting, and multi-viewport screenshot capture."
         ]
       }
     ],
-    "skills": [
-      "ts",
-      "next",
-      "tailwind",
-      "supabase",
-      "postgres",
-      "openai",
-      "node"
-    ]
+    "skills": ["python", "fastapi", "playwright", "ts", "docker"]
   },
   {
-    "id": "enterprise-saas-platform",
-    "category": "SaaS",
-    "title": "Enterprise Website + Admin SaaS Platform",
-    "imageSrc": "/assets/projects-screenshots/enterprise-saas/1.png",
-    "live": "https://www.taliyotechnologies.com",
+    "id": "taliyo-creative-intelligence",
+    "order": 2,
+    "category": "AI & Agents",
+    "impact": "27-Model NVIDIA NIM Cascade",
+    "title": "Taliyo Creative Intelligence",
+    "imageSrc": "/assets/projects-screenshots/flagship/taliyo-creative-intelligence/cover.png",
+    "screenshots": [
+      "/assets/projects-screenshots/flagship/taliyo-creative-intelligence/cover.png",
+      "/assets/projects-screenshots/flagship/taliyo-creative-intelligence/shot-1.png",
+      "/assets/projects-screenshots/flagship/taliyo-creative-intelligence/shot-2.png",
+      "/assets/projects-screenshots/flagship/taliyo-creative-intelligence/shot-3.png"
+    ],
+    "live": "https://t.me/GraphicDeisgnerHolidayAGent_bot",
     "github": "https://github.com/virajverse",
-    "description": "A complete enterprise-grade SaaS platform consisting of a public website (15+ pages) and an admin dashboard (24+ pages), designed to handle real business operations — not just presentation.",
+    "description": "Autonomous AI graphic design director tracking cultural trends, routing prompts across 27 NVIDIA NIM models, and rendering Flux campaign creatives with zero-trust DB firewalling.",
     "highlights": [
       {
-        "heading": "Frontend System",
+        "heading": "Core Systems & Engineering",
         "points": [
-          "Built with React + Vite with advanced animations",
-          "Reusable UI component system",
-          "Performance optimization: lazy loading, code splitting, asset optimization"
-        ]
-      },
-      {
-        "heading": "Backend & Database",
-        "points": [
-          "Designed 18+ database tables with Row-Level Security (RLS)",
-          "Stored procedures for rate limiting, analytics, and data aggregation"
+          "Multi-pool 27-model NVIDIA NIM failover cascade with automatic retry and latency routing.",
+          "Zero-trust SQL inspection firewall, rate limits, and asynchronous Turso LibSQL persistence.",
+          "Telegram bot dispatcher generating 6 campaign concepts, Hex palettes, and 240-frame 3D scroll showcase assets."
         ]
       }
     ],
-    "skills": [
-      "ts",
-      "react",
-      "vite",
-      "tailwind",
-      "framerMotion",
-      "supabase",
-      "postgres",
-      "node"
-    ]
+    "skills": ["ts", "nvidia", "python", "vercel", "supabase"]
   },
   {
-    "id": "ai-code-editor",
-    "category": "Developer Tools",
-    "title": "AI Code Editor — VS Code Extension",
-    "imageSrc": "/assets/projects-screenshots/ai-code-editor/1.png",
+    "id": "taliyo-complete-ecosystem",
+    "order": 3,
+    "category": "Full-Stack SaaS",
+    "impact": "7-App Monorepo & Cross-Domain SSO",
+    "title": "Taliyo Complete Ecosystem (7 Apps)",
+    "imageSrc": "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/cover.png",
+    "screenshots": [
+      "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/cover.png",
+      "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/shot-1.png",
+      "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/shot-2.png",
+      "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/shot-3.png"
+    ],
+    "live": "https://taliyotechnologies.com",
+    "github": "https://github.com/virajverse/TaliyotechnologiesMonoRepo",
+    "description": "Unified 7-application enterprise SaaS & agency monorepo spanning Agency site, Client Portal, Storefront, Dual Admin panels, Central SSO, and Unified Accounts.",
+    "highlights": [
+      {
+        "heading": "Distributed Architecture & Security",
+        "points": [
+          "Isolated subdomain apps with centralized SSO cookie authentication (login.taliyotechnologies.com -> *.taliyotechnologies.com).",
+          "PostgreSQL Row-Level Security (RLS) multi-tenant schemas, invoice workflows, and Marketplace checkout.",
+          "Built-in multi-provider RAG AI copilot, Redis rate limiting, and isolated Vercel builds per application."
+        ]
+      }
+    ],
+    "skills": ["next", "ts", "react", "supabase", "postgres", "redis"]
+  },
+  {
+    "id": "verse-steering-wheel-cv",
+    "order": 4,
+    "category": "3D & Computer Vision",
+    "impact": "60FPS Native C++ & DirectX HUD",
+    "title": "Verse Steering Wheel CV",
+    "imageSrc": "/assets/projects-screenshots/flagship/verse-steering-wheel-cv/cover.png",
+    "screenshots": [
+      "/assets/projects-screenshots/flagship/verse-steering-wheel-cv/cover.png",
+      "/assets/projects-screenshots/flagship/verse-steering-wheel-cv/shot-1.png"
+    ],
     "live": "https://github.com/virajverse",
     "github": "https://github.com/virajverse",
-    "description": "An AI-powered VS Code extension that automates development workflows using intelligent agents with a multi-agent architecture.",
+    "description": "Zero-hardware webcam virtual steering controller engineered in C++ with Win32 layered DirectX-style HUD and ViGEmBus virtual Xbox gamepad emulation.",
     "highlights": [
       {
-        "heading": "Multi-Agent Architecture",
+        "heading": "Real-Time Native Vision & Controls",
         "points": [
-          "Planner → breaks problem into steps",
-          "Coder → writes context-aware code",
-          "Debugger → detects and fixes issues automatically"
+          "Sub-millisecond hand vector angle solver mapping webcam frames into smooth XInput steering axes.",
+          "Zero-border transparent Win32 click-through HUD overlay displaying live telemetry and deadzones.",
+          "Direct ViGEmBus kernel driver integration without external physical steering hardware."
         ]
       }
     ],
-    "skills": [
-      "ts",
-      "openai",
-      "node"
-    ]
+    "skills": ["cpp", "opencv", "python"]
   },
   {
-    "id": "taliyo-marketplace",
-    "category": "Full-Stack Marketplace",
-    "title": "Taliyo Marketplace",
-    "imageSrc": "/assets/projects-screenshots/taliyo-marketplace/1.png",
-    "live": "https://www.taliyotechnologies.com",
-    "github": "https://github.com/virajverse",
-    "description": "A full-stack marketplace platform with separate systems for consumers and admins. Dual-app architecture with consumer app and admin dashboard.",
-    "highlights": [
-      {
-        "heading": "Customer Features",
-        "points": [
-          "Browse services, cart & wishlist",
-          "WhatsApp-based checkout",
-          "Order tracking"
-        ]
-      },
-      {
-        "heading": "Admin Features",
-        "points": [
-          "Full analytics dashboard",
-          "Service management + campaign system",
-          "Bulk CSV import"
-        ]
-      }
+    "id": "taliyo-neural-3d-ui",
+    "order": 5,
+    "category": "3D & Computer Vision",
+    "impact": "Procedural Three.js Brain & MediaPipe",
+    "title": "Taliyo Neural 3D UI",
+    "imageSrc": "/assets/projects-screenshots/flagship/taliyo-neural-3d-ui/cover.png",
+    "screenshots": [
+      "/assets/projects-screenshots/flagship/taliyo-neural-3d-ui/cover.png",
+      "/assets/projects-screenshots/flagship/taliyo-neural-3d-ui/shot-1.png",
+      "/assets/projects-screenshots/flagship/taliyo-neural-3d-ui/shot-2.png",
+      "/assets/projects-screenshots/flagship/taliyo-neural-3d-ui/shot-3.png"
     ],
-    "skills": [
-      "ts",
-      "react",
-      "vite",
-      "tailwind",
-      "supabase",
-      "postgres",
-      "node"
-    ]
-  },
-  {
-    "id": "routiq",
-    "category": "Productivity App",
-    "title": "Routiq — Life Management System",
-    "imageSrc": "/assets/projects-screenshots/routiq/1.png",
-    "live": "https://github.com/virajverse",
-    "github": "https://github.com/virajverse",
-    "description": "A personal productivity platform integrating Health, Fitness, Work, and Analytics into one cohesive system. React SPA with Zustand state management.",
-    "highlights": [
-      {
-        "heading": "Modules",
-        "points": [
-          "Nutrition: calorie tracking, meal planning",
-          "Fitness: workout tracking, exercise history",
-          "Productivity: focus sessions, scheduling",
-          "Gamification: streaks, achievements, levels"
-        ]
-      }
-    ],
-    "skills": [
-      "ts",
-      "react",
-      "tailwind"
-    ]
-  },
-  {
-    "id": "universe-no-1-brain-ui",
-    "category": "Web Development",
-    "title": "Universe No 1 Brain Ui",
-    "imageSrc": "/assets/projects-screenshots/universe-no-1-brain-ui/1.png",
     "live": "https://versebrain.vercel.app",
     "github": "https://github.com/virajverse/Universe-No-1-Brain-Ui",
-    "description": "A project built around JavaScript. Explore the repository for more details.",
+    "description": "Procedural 3D neural core visualization built on Three.js shaders & TypeScript featuring real-time webcam MediaPipe hand tracking and finite cognitive visual states.",
     "highlights": [
       {
-        "heading": "Key Highlights",
+        "heading": "Shaders & Touchless Spatial Input",
         "points": [
-          "Developed using JavaScript.",
-          "Open-source repository hosted on GitHub.",
-          "Checkout the repository to see implementation details."
+          "Custom Three.js volumetric particle shaders morphing cleanly across Idle, Thinking, Learning, Decision, and Alert states.",
+          "Client-side MediaPipe hand-landmark tracking supporting air-pinch rotation and swipe state switching.",
+          "Zero external GPU server dependency — runs smoothly at 60 FPS in browser WebGL."
         ]
       }
     ],
-    "skills": [
-      "js"
-    ]
+    "skills": ["three", "ts", "react", "tailwind", "vercel"]
   },
   {
-    "id": "watch-together-movies-series",
-    "category": "Web Development",
-    "title": "Watch Together Movies Series",
-    "imageSrc": "/assets/projects-screenshots/watch-together-movies-series/1.png",
-    "live": "https://client-delta-lime-44.vercel.app",
-    "github": "https://github.com/virajverse/Watch-Together-Movies-Series",
-    "description": "A project built around TypeScript. Explore the repository for more details.",
+    "id": "blogary-multi-tenant-cms",
+    "order": 6,
+    "category": "Full-Stack SaaS",
+    "impact": "PostgreSQL RLS Multi-Tenant Publishing",
+    "title": "Blogary Multi-Tenant CMS",
+    "imageSrc": "/assets/projects-screenshots/flagship/blogary-multi-tenant-cms/cover.png",
+    "screenshots": [
+      "/assets/projects-screenshots/flagship/blogary-multi-tenant-cms/cover.png",
+      "/assets/projects-screenshots/flagship/blogary-multi-tenant-cms/shot-1.png",
+      "/assets/projects-screenshots/flagship/blogary-multi-tenant-cms/shot-2.png",
+      "/assets/projects-screenshots/flagship/blogary-multi-tenant-cms/shot-3.png"
+    ],
+    "live": "https://blogary.jupsoft.com",
+    "github": "https://github.com/Jupsoft-Systems/Blogary-jupsoft",
+    "description": "Multi-tenant headless publishing engine powering PopWave & EzyAdmission with strict PostgreSQL tenant isolation, Tiptap rich-text workflows, and webhook ISR invalidation.",
     "highlights": [
       {
-        "heading": "Key Highlights",
+        "heading": "Multi-Tenant Core & Delivery",
         "points": [
-          "Developed using TypeScript.",
-          "Open-source repository hosted on GitHub.",
-          "Checkout the repository to see implementation details."
+          "Isolated per-site API keys (x-api-key) serving high-speed read endpoints alongside Super Admin cross-tenant governance.",
+          "Workflow moderation states (Draft -> In Review -> Published), media WebP optimization, taxonomy, and redirect tables.",
+          "Automatic HMAC-signed ISR revalidation webhooks wired into live consumer frontends."
         ]
       }
     ],
-    "skills": [
-      "ts"
-    ]
+    "skills": ["next", "ts", "postgres", "redis", "nginx", "prisma"]
   },
   {
-    "id": "dailytoutineapp",
-    "category": "Web Development",
-    "title": "Dailytoutineapp",
-    "imageSrc": "/assets/projects-screenshots/dailytoutineapp/1.png",
-    "live": "https://dailytoutineapp.vercel.app",
-    "github": "https://github.com/virajverse/dailytoutineapp",
-    "description": "A project built around TypeScript. Explore the repository for more details.",
+    "id": "shortly-link-telemetry",
+    "order": 7,
+    "category": "Cloud & Infra",
+    "impact": "Redis Cache & Bulk DLT Telemetry",
+    "title": "Shortly Link Telemetry Engine",
+    "imageSrc": "/assets/projects-screenshots/flagship/shortly-link-telemetry/cover.png",
+    "screenshots": [
+      "/assets/projects-screenshots/flagship/shortly-link-telemetry/cover.png",
+      "/assets/projects-screenshots/flagship/shortly-link-telemetry/shot-1.png",
+      "/assets/projects-screenshots/flagship/shortly-link-telemetry/shot-2.png",
+      "/assets/projects-screenshots/flagship/shortly-link-telemetry/shot-3.png"
+    ],
+    "live": "https://go.jupsoft.com",
+    "github": "https://github.com/Jupsoft-Systems/Go.jupsoft-linkshorten-",
+    "description": "High-concurrency internal link shortener & SMS/DLT click telemetry platform built with Redis hot-path resolution, Postgres analytics, and XLSX batch campaigns.",
     "highlights": [
       {
-        "heading": "Key Highlights",
+        "heading": "High-Throughput Redirects & DLT Controls",
         "points": [
-          "Developed using TypeScript.",
-          "Open-source repository hosted on GitHub.",
-          "Checkout the repository to see implementation details."
+          "Redis-backed slug resolution path built to absorb high-concurrency SMS/DLT broadcast bursts without database blocking.",
+          "Domain aliasing, UTM builder, expiry/password gates, device/geo click analytics, and bulk XLSX link generation.",
+          "Deployed on hardened AWS EC2 VPS behind Nginx reverse proxy and PM2 process isolation."
         ]
       }
     ],
-    "skills": [
-      "ts"
-    ]
+    "skills": ["next", "ts", "postgres", "redis", "nginx", "aws"]
   },
   {
-    "id": "quotex-ai-pro",
-    "category": "AI Engineering",
-    "title": "Quotex AI Pro",
-    "imageSrc": "/assets/projects-screenshots/quotex-ai-pro/1.png",
-    "live": "https://quotex-ai-pro.vercel.app",
-    "github": "https://github.com/virajverse/Quotex-AI-Pro",
-    "description": "A project built around Python. Explore the repository for more details.",
+    "id": "popwave-ai-article-writer",
+    "order": 8,
+    "category": "AI & Agents",
+    "impact": "9-Stage Nemotron & Stylometry Pipeline",
+    "title": "PopWave AI Newsroom & Engine",
+    "imageSrc": "/assets/projects-screenshots/flagship/popwave-ai-article-writer/cover.png",
+    "screenshots": [
+      "/assets/projects-screenshots/flagship/popwave-ai-article-writer/cover.png",
+      "/assets/projects-screenshots/flagship/popwave-ai-article-writer/shot-1.png",
+      "/assets/projects-screenshots/flagship/popwave-ai-article-writer/shot-2.png",
+      "/assets/projects-screenshots/flagship/popwave-ai-article-writer/shot-3.png"
+    ],
+    "live": "https://popwave.in",
+    "github": "https://github.com/Jupsoft-Systems/PopWave-Website",
+    "description": "Three-process digital newsroom uniting Next.js reader & admin portals (:3005/:3006) with a FastAPI AI journalism daemon (:8095) featuring SEO grading and stylometric humanization.",
     "highlights": [
       {
-        "heading": "Key Highlights",
+        "heading": "Autonomous News Pipeline & Desks",
         "points": [
-          "Developed using Python.",
-          "Open-source repository hosted on GitHub.",
-          "Checkout the repository to see implementation details."
+          "9-stage Python FastAPI pipeline: Infinity-Scraper RSS discovery -> regex safety filter -> NVIDIA Nemotron 550B/30B failover -> 7-check SEO Gate (>=90) -> Burstiness/TTR Humanizer -> WebP imagery.",
+          "Live Sports broadcast scoreboard desk, breaking ticker, 15s in-memory edge redirect cache, and Blogary draft approval studio.",
+          "PM2 multi-service isolation across public portal, Postgres-backed admin studio, and background AI scheduler."
         ]
       }
     ],
-    "skills": [
-      "python"
-    ]
+    "skills": ["python", "fastapi", "next", "postgres", "nvidia", "nginx"]
   },
   {
-    "id": "daily-work-dashboard",
-    "category": "Web Development",
-    "title": "Daily Work DashBoard",
-    "imageSrc": "/assets/projects-screenshots/daily-work-dashboard/1.png",
-    "live": "https://daily-work-dash-board.vercel.app",
-    "github": "https://github.com/virajverse/Daily-Work-DashBoard",
-    "description": "A project built around TypeScript. Explore the repository for more details.",
+    "id": "ezyadmission-edtech-platform",
+    "order": 9,
+    "category": "Full-Stack SaaS",
+    "impact": "1,953+ Schools · Razorpay · 4-Step Apply",
+    "title": "EzyAdmission EdTech Platform",
+    "imageSrc": "/assets/projects-screenshots/flagship/ezyadmission-edtech-platform/cover.png",
+    "screenshots": [
+      "/assets/projects-screenshots/flagship/ezyadmission-edtech-platform/cover.png",
+      "/assets/projects-screenshots/flagship/ezyadmission-edtech-platform/shot-1.png",
+      "/assets/projects-screenshots/flagship/ezyadmission-edtech-platform/shot-2.png",
+      "/assets/projects-screenshots/flagship/ezyadmission-edtech-platform/shot-3.png"
+    ],
+    "live": "https://ezyadmission.com",
+    "github": "https://github.com/Jupsoft-Systems/New-frontend-Ezyadmission-",
+    "description": "Three-repo EdTech marketplace indexing 1,953+ schools across India with programmatic SEO routes, 4-stage unified admission applications, Razorpay/Paytm payments, and RBAC operations studio.",
     "highlights": [
       {
-        "heading": "Key Highlights",
+        "heading": "Scale, Payments & EdTech Workflows",
         "points": [
-          "Developed using TypeScript.",
-          "Open-source repository hosted on GitHub.",
-          "Checkout the repository to see implementation details."
+          "Clustered Express API (70 route modules, 80 Mongoose models), Next.js 14 SEO frontend (2,124 sitemap URLs), and Vite React 19 Admin Panel.",
+          "Deterministic Delhi Nursery DoE points engine, 4-school comparison tool, AWS S3 multipart document uploads, and Bull/SES mail queues.",
+          "Atomic Razorpay transaction locking, Redis buffered view-count flushing on PM2 Worker 0, and Cloudflare Turnstile protection."
         ]
       }
     ],
-    "skills": [
-      "ts"
-    ]
+    "skills": ["next", "react", "express", "mongo", "redis", "razorpay", "aws"]
   },
   {
-    "id": "goal-tracker-ai",
-    "category": "Web Development",
-    "title": "Goal Tracker AI",
-    "imageSrc": "/assets/projects-screenshots/goal-tracker-ai/1.png",
-    "live": "https://github.com/virajverse/Goal-Tracker-AI",
-    "github": "https://github.com/virajverse/Goal-Tracker-AI",
-    "description": "A project built around TypeScript. Explore the repository for more details.",
+    "id": "leadhunt-ai-crm-agent",
+    "order": 10,
+    "category": "AI & Agents",
+    "impact": "Intent RAG Brain · 37 Tables · 500MB RAM",
+    "title": "LeadHunt AI CRM & Outreach Agent",
+    "imageSrc": "/assets/projects-screenshots/flagship/leadhunt-ai-crm-agent/cover.png",
+    "screenshots": [
+      "/assets/projects-screenshots/flagship/leadhunt-ai-crm-agent/cover.png",
+      "/assets/projects-screenshots/flagship/leadhunt-ai-crm-agent/shot-1.png",
+      "/assets/projects-screenshots/flagship/leadhunt-ai-crm-agent/shot-2.png"
+    ],
+    "live": "https://leadhunt.jupsoft.com",
+    "github": "https://github.com/Jupsoft-Systems/AI_LeadGeneration_Agent",
+    "description": "Autonomous B2B lead intelligence & compliant outreach CRM pairing a 37-table async FastAPI brain, TF-IDF RAG store, SSRF DNS firewall, and React 19 UI inside 500 MB RAM limits.",
     "highlights": [
       {
-        "heading": "Key Highlights",
+        "heading": "Cognitive Brain & Low-Resource Survival",
         "points": [
-          "Developed using TypeScript.",
-          "Open-source repository hosted on GitHub.",
-          "Checkout the repository to see implementation details."
+          "Intent-first agent scopes tools dynamically (Strategy vs Lookup vs Action), emitting validated Generative UI cards over SSE streams.",
+          "Supervises Infinity-Scraper (:8000) & SpectraBrowser (:8002) behind a 3s-timeout SSRF validator and single-flight Chromium semaphore.",
+          "1-Click Global Kill Switch, 40/day mailbox caps, HMAC DPDP Act 2023 unsubscribe links, Fernet secrets vault, and 480 MB auto-GC."
         ]
       }
     ],
-    "skills": [
-      "ts"
-    ]
-  },
-  {
-    "id": "taliyo-ai",
-    "category": "Web Development",
-    "title": "Taliyo AI",
-    "imageSrc": "/assets/projects-screenshots/taliyo-ai/1.png",
-    "live": "https://taliyo-ai.vercel.app",
-    "github": "https://github.com/virajverse/Taliyo-AI",
-    "description": "A project built around JavaScript. Explore the repository for more details.",
-    "highlights": [
-      {
-        "heading": "Key Highlights",
-        "points": [
-          "Developed using JavaScript.",
-          "Open-source repository hosted on GitHub.",
-          "Checkout the repository to see implementation details."
-        ]
-      }
-    ],
-    "skills": [
-      "js"
-    ]
-  },
-  {
-    "id": "cybernexus-gaming",
-    "category": "Web Development",
-    "title": "CyberNexus Gaming",
-    "imageSrc": "/assets/projects-screenshots/cybernexus-gaming/1.png",
-    "live": "https://github.com/virajverse/CyberNexus-Gaming",
-    "github": "https://github.com/virajverse/CyberNexus-Gaming",
-    "description": "A project built around HTML. Explore the repository for more details.",
-    "highlights": [
-      {
-        "heading": "Key Highlights",
-        "points": [
-          "Developed using HTML.",
-          "Open-source repository hosted on GitHub.",
-          "Checkout the repository to see implementation details."
-        ]
-      }
-    ],
-    "skills": [
-      "html"
-    ]
-  },
-  {
-    "id": "lumina-restaurant-site",
-    "category": "Web Development",
-    "title": "Lumina Restaurant Site",
-    "imageSrc": "/assets/projects-screenshots/lumina-restaurant-site/1.png",
-    "live": "https://github.com/virajverse/lumina-restaurant-site",
-    "github": "https://github.com/virajverse/lumina-restaurant-site",
-    "description": "A project built around HTML. Explore the repository for more details.",
-    "highlights": [
-      {
-        "heading": "Key Highlights",
-        "points": [
-          "Developed using HTML.",
-          "Open-source repository hosted on GitHub.",
-          "Checkout the repository to see implementation details."
-        ]
-      }
-    ],
-    "skills": [
-      "html"
-    ]
+    "skills": ["python", "fastapi", "react", "postgres", "sqlite", "gemini"]
   }
 ]

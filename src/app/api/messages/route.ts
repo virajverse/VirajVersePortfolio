@@ -1,12 +1,9 @@
-import { supabase, supabaseAdmin } from "@/lib/supabase";
 import { NextRequest } from "next/server";
+import { isAdminAuthorized } from "@/lib/admin-auth";
+import { supabaseAdmin } from "@/lib/supabase";
 
-const ADMIN_TOKEN = process.env.ADMIN_PASSWORD ?? "viraj@admin";
-
-// GET: fetch all messages (admin only)
 export async function GET(req: NextRequest) {
-  const token = req.headers.get("x-admin-token");
-  if (token !== ADMIN_TOKEN) {
+  if (!isAdminAuthorized(req)) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -18,27 +15,26 @@ export async function GET(req: NextRequest) {
   if (error) return Response.json({ error: error.message }, { status: 500 });
   return Response.json(data);
 }
+
 const ipCache = new Map<string, number[]>();
-const RATE_LIMIT_WINDOW = 5 * 60 * 1000; // 5 minutes
+const RATE_LIMIT_WINDOW = 5 * 60 * 1000;
 const MAX_REQUESTS = 3;
 
-// POST: submit a contact form message (public)
 export async function POST(req: NextRequest) {
   try {
-    // Rate limit check to prevent spammers/bots
     const ip = req.ip || req.headers.get("x-forwarded-for") || "unknown";
     const now = Date.now();
-    
+
     let timestamps = ipCache.get(ip) || [];
     timestamps = timestamps.filter((t) => now - t < RATE_LIMIT_WINDOW);
-    
+
     if (timestamps.length >= MAX_REQUESTS) {
       return Response.json(
         { error: "Too many messages sent. Please wait 5 minutes before trying again." },
         { status: 429 }
       );
     }
-    
+
     timestamps.push(now);
     ipCache.set(ip, timestamps);
 
@@ -58,17 +54,15 @@ export async function POST(req: NextRequest) {
     ]);
 
     if (error) return Response.json({ error: error.message }, { status: 500 });
-
     return Response.json({ success: true });
-  } catch (err: any) {
-    return Response.json({ error: err.message ?? "Unknown error" }, { status: 500 });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Unknown error";
+    return Response.json({ error: message }, { status: 500 });
   }
 }
 
-// DELETE: delete a message by id (admin only)
 export async function DELETE(req: NextRequest) {
-  const token = req.headers.get("x-admin-token");
-  if (token !== ADMIN_TOKEN) {
+  if (!isAdminAuthorized(req)) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 

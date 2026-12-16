@@ -1,26 +1,46 @@
 import { NextRequest, NextResponse } from "next/server";
+import {
+  attachAdminSessionCookie,
+  clearAdminSessionCookie,
+  isAdminAuthorized,
+  verifyAdminPassword,
+} from "@/lib/admin-auth";
 
 export async function POST(req: NextRequest) {
   try {
-    const { password } = await req.json();
-    const expectedPassword = process.env.ADMIN_PASSWORD ?? "viraj@admin";
-
-    if (password === expectedPassword) {
-      return NextResponse.json({ authenticated: true });
+    if (!process.env.ADMIN_PASSWORD) {
+      return NextResponse.json(
+        { authenticated: false, error: "Server ADMIN_PASSWORD is not configured" },
+        { status: 500 }
+      );
     }
-    return NextResponse.json({ authenticated: false, error: "Invalid password" }, { status: 401 });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message || "Authentication failed" }, { status: 500 });
+
+    const { password } = await req.json();
+    if (!verifyAdminPassword(String(password ?? ""))) {
+      return NextResponse.json(
+        { authenticated: false, error: "Invalid password" },
+        { status: 401 }
+      );
+    }
+
+    const res = NextResponse.json({ authenticated: true });
+    attachAdminSessionCookie(res);
+    return res;
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Authentication failed";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
 
-// GET: verify existing session token
 export async function GET(req: NextRequest) {
-  const token = req.headers.get("x-admin-token");
-  const expectedPassword = process.env.ADMIN_PASSWORD ?? "viraj@admin";
-
-  if (token === expectedPassword) {
+  if (isAdminAuthorized(req)) {
     return NextResponse.json({ authenticated: true });
   }
   return NextResponse.json({ authenticated: false }, { status: 401 });
+}
+
+export async function DELETE() {
+  const res = NextResponse.json({ authenticated: false, loggedOut: true });
+  clearAdminSessionCookie(res);
+  return res;
 }
