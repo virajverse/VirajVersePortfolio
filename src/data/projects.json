@@ -22,7 +22,13 @@
         ]
       }
     ],
-    "skills": ["python", "fastapi", "playwright", "ts", "docker"]
+    "skills": [
+      "python",
+      "fastapi",
+      "playwright",
+      "ts",
+      "docker"
+    ]
   },
   {
     "id": "taliyo-creative-intelligence",
@@ -35,7 +41,13 @@
       "/assets/projects-screenshots/flagship/taliyo-creative-intelligence/cover.png",
       "/assets/projects-screenshots/flagship/taliyo-creative-intelligence/shot-1.png",
       "/assets/projects-screenshots/flagship/taliyo-creative-intelligence/shot-2.png",
-      "/assets/projects-screenshots/flagship/taliyo-creative-intelligence/shot-3.png"
+      "/assets/projects-screenshots/flagship/taliyo-creative-intelligence/shot-3.png",
+      "/assets/projects-screenshots/flagship/taliyo-creative-intelligence/shot-4.png",
+      "/assets/projects-screenshots/flagship/taliyo-creative-intelligence/shot-5.png",
+      "/assets/projects-screenshots/flagship/taliyo-creative-intelligence/shot-6.png",
+      "/assets/projects-screenshots/flagship/taliyo-creative-intelligence/shot-7.png",
+      "/assets/projects-screenshots/flagship/taliyo-creative-intelligence/shot-8.png",
+      "/assets/projects-screenshots/flagship/taliyo-creative-intelligence/shot-9.png"
     ],
     "live": "https://t.me/GraphicDeisgnerHolidayAGent_bot",
     "github": "https://github.com/virajverse",
@@ -50,7 +62,13 @@
         ]
       }
     ],
-    "skills": ["ts", "nvidia", "python", "vercel", "supabase"]
+    "skills": [
+      "ts",
+      "nvidia",
+      "python",
+      "vercel",
+      "supabase"
+    ]
   },
   {
     "id": "taliyo-complete-ecosystem",
@@ -63,7 +81,19 @@
       "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/cover.png",
       "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/shot-1.png",
       "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/shot-2.png",
-      "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/shot-3.png"
+      "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/shot-3.png",
+      "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/shot-4.png",
+      "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/shot-5.png",
+      "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/shot-6.png",
+      "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/shot-7.png",
+      "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/shot-8.png",
+      "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/shot-9.png",
+      "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/shot-10.png",
+      "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/shot-11.png",
+      "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/shot-12.png",
+      "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/shot-13.png",
+      "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/shot-14.png",
+      "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/shot-15.png"
     ],
     "live": "https://taliyotechnologies.com",
     "github": "https://github.com/virajverse/TaliyotechnologiesMonoRepo",
@@ -78,7 +108,14 @@
         ]
       }
     ],
-    "skills": ["next", "ts", "react", "supabase", "postgres", "redis"]
+    "skills": [
+      "next",
+      "ts",
+      "react",
+      "supabase",
+      "postgres",
+      "redis"
+    ]
   },
   {
     "id": "verse-steering-wheel-cv",
@@ -88,8 +125,7 @@
     "title": "Verse Steering Wheel CV",
     "imageSrc": "/assets/projects-screenshots/flagship/verse-steering-wheel-cv/cover.png",
     "screenshots": [
-      "/assets/projects-screenshots/flagship/verse-steering-wheel-cv/cover.png",
-      "/assets/projects-screenshots/flagship/verse-steering-wheel-cv/shot-1.png"
+      "/assets/projects-screenshots/flagship/verse-steering-wheel-cv/cover.png"
     ],
     "live": "https://github.com/virajverse",
     "github": "https://github.com/virajverse",
@@ -104,7 +140,11 @@
         ]
       }
     ],
-    "skills": ["cpp", "opencv", "python"]
+    "skills": [
+      "cpp",
+      "opencv",
+      "python"
+    ]
   },
   {
     "id": "taliyo-neural-3d-ui",
@@ -117,7 +157,11 @@
       "/assets/projects-screenshots/flagship/taliyo-neural-3d-ui/cover.png",
       "/assets/projects-screenshots/flagship/taliyo-neural-3d-ui/shot-1.png",
       "/assets/projects-screenshots/flagship/taliyo-neural-3d-ui/shot-2.png",
-      "/assets/projects-screenshots/flagship/taliyo-neural-3d-ui/shot-3.png"
+      "/assets/projects-screenshots/flagship/taliyo-neural-3d-ui/shot-3.png",
+      "/assets/projects-screenshots/flagship/taliyo-neural-3d-ui/shot-4.png",
+      "/assets/projects-screenshots/flagship/taliyo-neural-3d-ui/shot-5.png",
+      "/assets/projects-screenshots/flagship/taliyo-neural-3d-ui/shot-6.png",
+      "/assets/projects-screenshots/flagship/taliyo-neural-3d-ui/shot-7.png"
     ],
     "live": "https://versebrain.vercel.app",
     "github": "https://github.com/virajverse/Universe-No-1-Brain-Ui",
@@ -132,7 +176,13 @@
         ]
       }
     ],
-    "skills": ["three", "ts", "react", "tailwind", "vercel"]
+    "skills": [
+      "three",
+      "ts",
+      "react",
+      "tailwind",
+      "vercel"
+    ]
   },
   {
     "id": "blogary-multi-tenant-cms",
@@ -145,7 +195,10 @@
       "/assets/projects-screenshots/flagship/blogary-multi-tenant-cms/cover.png",
       "/assets/projects-screenshots/flagship/blogary-multi-tenant-cms/shot-1.png",
       "/assets/projects-screenshots/flagship/blogary-multi-tenant-cms/shot-2.png",
-      "/assets/projects-screenshots/flagship/blogary-multi-tenant-cms/shot-3.png"
+      "/assets/projects-screenshots/flagship/blogary-multi-tenant-cms/shot-3.png",
+      "/assets/projects-screenshots/flagship/blogary-multi-tenant-cms/shot-4.png",
+      "/assets/projects-screenshots/flagship/blogary-multi-tenant-cms/shot-5.png",
+      "/assets/projects-screenshots/flagship/blogary-multi-tenant-cms/shot-6.png"
     ],
     "live": "https://blogary.jupsoft.com",
     "github": "https://github.com/Jupsoft-Systems/Blogary-jupsoft",
@@ -160,7 +213,14 @@
         ]
       }
     ],
-    "skills": ["next", "ts", "postgres", "redis", "nginx", "prisma"]
+    "skills": [
+      "next",
+      "ts",
+      "postgres",
+      "redis",
+      "nginx",
+      "prisma"
+    ]
   },
   {
     "id": "shortly-link-telemetry",
@@ -173,7 +233,12 @@
       "/assets/projects-screenshots/flagship/shortly-link-telemetry/cover.png",
       "/assets/projects-screenshots/flagship/shortly-link-telemetry/shot-1.png",
       "/assets/projects-screenshots/flagship/shortly-link-telemetry/shot-2.png",
-      "/assets/projects-screenshots/flagship/shortly-link-telemetry/shot-3.png"
+      "/assets/projects-screenshots/flagship/shortly-link-telemetry/shot-3.png",
+      "/assets/projects-screenshots/flagship/shortly-link-telemetry/shot-4.png",
+      "/assets/projects-screenshots/flagship/shortly-link-telemetry/shot-5.png",
+      "/assets/projects-screenshots/flagship/shortly-link-telemetry/shot-6.png",
+      "/assets/projects-screenshots/flagship/shortly-link-telemetry/shot-7.png",
+      "/assets/projects-screenshots/flagship/shortly-link-telemetry/shot-8.png"
     ],
     "live": "https://go.jupsoft.com",
     "github": "https://github.com/Jupsoft-Systems/Go.jupsoft-linkshorten-",
@@ -188,7 +253,14 @@
         ]
       }
     ],
-    "skills": ["next", "ts", "postgres", "redis", "nginx", "aws"]
+    "skills": [
+      "next",
+      "ts",
+      "postgres",
+      "redis",
+      "nginx",
+      "aws"
+    ]
   },
   {
     "id": "popwave-ai-article-writer",
@@ -201,7 +273,10 @@
       "/assets/projects-screenshots/flagship/popwave-ai-article-writer/cover.png",
       "/assets/projects-screenshots/flagship/popwave-ai-article-writer/shot-1.png",
       "/assets/projects-screenshots/flagship/popwave-ai-article-writer/shot-2.png",
-      "/assets/projects-screenshots/flagship/popwave-ai-article-writer/shot-3.png"
+      "/assets/projects-screenshots/flagship/popwave-ai-article-writer/shot-3.png",
+      "/assets/projects-screenshots/flagship/popwave-ai-article-writer/shot-4.png",
+      "/assets/projects-screenshots/flagship/popwave-ai-article-writer/shot-5.png",
+      "/assets/projects-screenshots/flagship/popwave-ai-article-writer/shot-6.png"
     ],
     "live": "https://popwave.in",
     "github": "https://github.com/Jupsoft-Systems/PopWave-Website",
@@ -216,7 +291,14 @@
         ]
       }
     ],
-    "skills": ["python", "fastapi", "next", "postgres", "nvidia", "nginx"]
+    "skills": [
+      "python",
+      "fastapi",
+      "next",
+      "postgres",
+      "nvidia",
+      "nginx"
+    ]
   },
   {
     "id": "ezyadmission-edtech-platform",
@@ -229,7 +311,10 @@
       "/assets/projects-screenshots/flagship/ezyadmission-edtech-platform/cover.png",
       "/assets/projects-screenshots/flagship/ezyadmission-edtech-platform/shot-1.png",
       "/assets/projects-screenshots/flagship/ezyadmission-edtech-platform/shot-2.png",
-      "/assets/projects-screenshots/flagship/ezyadmission-edtech-platform/shot-3.png"
+      "/assets/projects-screenshots/flagship/ezyadmission-edtech-platform/shot-3.png",
+      "/assets/projects-screenshots/flagship/ezyadmission-edtech-platform/shot-4.png",
+      "/assets/projects-screenshots/flagship/ezyadmission-edtech-platform/shot-5.png",
+      "/assets/projects-screenshots/flagship/ezyadmission-edtech-platform/shot-6.png"
     ],
     "live": "https://ezyadmission.com",
     "github": "https://github.com/Jupsoft-Systems/New-frontend-Ezyadmission-",
@@ -244,7 +329,15 @@
         ]
       }
     ],
-    "skills": ["next", "react", "express", "mongo", "redis", "razorpay", "aws"]
+    "skills": [
+      "next",
+      "react",
+      "express",
+      "mongo",
+      "redis",
+      "razorpay",
+      "aws"
+    ]
   },
   {
     "id": "leadhunt-ai-crm-agent",
@@ -279,6 +372,13 @@
         ]
       }
     ],
-    "skills": ["python", "fastapi", "react", "postgres", "sqlite", "gemini"]
+    "skills": [
+      "python",
+      "fastapi",
+      "react",
+      "postgres",
+      "sqlite",
+      "gemini"
+    ]
   }
 ]
