@@ -27,7 +27,8 @@ import {
   User,
   X,
 } from "lucide-react";
-import { SKILL_OPTIONS } from "@/data/skill-map";
+import { getSkillLabel } from "@/data/skill-map";
+import TechStackSelector from "@/components/admin/tech-stack-selector";
 
 type Highlight = { heading: string; points: string[] };
 
@@ -707,9 +708,9 @@ export default function AdminPage() {
                           {p.skills.map((s: string) => (
                             <span
                               key={s}
-                              className="text-[10px] bg-slate-100 border border-slate-200 text-slate-700 px-2 py-0.5 rounded font-mono"
+                              className="text-[10px] bg-slate-100 border border-slate-200 text-slate-700 px-2 py-0.5 rounded font-medium"
                             >
-                              {s}
+                              {getSkillLabel(s)}
                             </span>
                           ))}
                         </div>
@@ -1005,49 +1006,15 @@ export default function AdminPage() {
                     )}
                   </div>
 
-                  {/* Skill Selector */}
+                  {/* Categorized Searchable Tech Stack Selector */}
                   <div className="pt-4 border-t border-slate-200">
                     <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">
-                      Tech Stack Tags
+                      Tech Stack Selector
                     </label>
-                    <input
+                    <TechStackSelector
                       value={form.skills}
-                      onChange={(e) => setForm({ ...form, skills: e.target.value })}
-                      className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-mono mb-3"
+                      onChange={(nextCsv) => setForm({ ...form, skills: nextCsv })}
                     />
-                    <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-wrap gap-1.5 max-h-40 overflow-y-auto">
-                      {SKILL_OPTIONS.map((s) => {
-                        const selected = form.skills
-                          .split(",")
-                          .map((x) => x.trim())
-                          .includes(s);
-                        return (
-                          <button
-                            key={s}
-                            type="button"
-                            onClick={() => {
-                              const cur = form.skills
-                                .split(",")
-                                .map((x) => x.trim())
-                                .filter(Boolean);
-                              setForm({
-                                ...form,
-                                skills: selected
-                                  ? cur.filter((x) => x !== s).join(", ")
-                                  : [...cur, s].join(", "),
-                              });
-                            }}
-                            className={`text-[11px] font-mono px-2.5 py-1 rounded-lg border transition ${
-                              selected
-                                ? "bg-indigo-600 text-white border-indigo-600"
-                                : "bg-white text-slate-600 border-slate-200 hover:border-slate-400"
-                            }`}
-                          >
-                            {s}
-                          </button>
-                        );
-                      })}
-                    </div>
                   </div>
 
                   {/* Highlights */}
@@ -1181,9 +1148,9 @@ export default function AdminPage() {
                       {previewSkills.map((sk) => (
                         <span
                           key={sk}
-                          className="text-[10px] font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded"
+                          className="text-[10px] font-medium bg-slate-100 text-slate-700 px-2 py-0.5 rounded"
                         >
-                          {sk}
+                          {getSkillLabel(sk)}
                         </span>
                       ))}
                     </div>
