@@ -74,8 +74,8 @@
     "id": "taliyo-complete-ecosystem",
     "order": 3,
     "category": "Full-Stack SaaS",
-    "impact": "7-App Monorepo & Cross-Domain SSO",
-    "title": "Taliyo Complete Ecosystem (7 Apps)",
+    "impact": "6-App Monorepo & Cross-Domain SSO",
+    "title": "Taliyo Complete Ecosystem (6 Apps)",
     "imageSrc": "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/cover.png",
     "screenshots": [
       "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/cover.png",
@@ -97,7 +97,7 @@
     ],
     "live": "https://taliyotechnologies.com",
     "github": "https://github.com/virajverse/TaliyotechnologiesMonoRepo",
-    "description": "Unified 7-application enterprise SaaS & agency monorepo spanning Agency site, Client Portal, Storefront, Dual Admin panels, Central SSO, and Unified Accounts.",
+    "description": "Unified 6-application enterprise SaaS & agency monorepo spanning Agency Website, Digital Storefront, SAdmin & TAdmin Consoles, Central SSO, and Unified Accounts Hub.",
     "highlights": [
       {
         "heading": "Distributed Architecture & Security",
