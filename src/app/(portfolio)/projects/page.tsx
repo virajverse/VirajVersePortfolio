@@ -5,10 +5,9 @@ import React, { useEffect, useState } from "react";
 // @ts-ignore
 import { Splide, SplideSlide } from "@splidejs/react-splide";
 import "@splidejs/react-splide/css";
-import staticProjects from "@/data/projects.json";
 
 function Page() {
-  const [projects, setProjects] = useState<any[]>(staticProjects);
+  const [projects, setProjects] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {

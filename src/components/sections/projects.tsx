@@ -20,7 +20,6 @@ import { FloatingDock } from "../ui/floating-dock";
 import { PinContainer } from "../ui/3d-pin";
 import Link from "next/link";
 import { Project } from "@/data/projects";
-import staticProjects from "@/data/projects";
 import { resolveSkills } from "@/data/skill-map";
 import { cn } from "@/lib/utils";
 
@@ -210,7 +209,7 @@ function buildProject(p: any): Project {
 
 // ─── Main Section (Original Horizontal Pinned Scroll + 3D PinContainer) ─
 const ProjectsSection = () => {
-  const [projects, setProjects] = useState<Project[]>(staticProjects);
+  const [projects, setProjects] = useState<Project[]>([]);
   const sectionRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
@@ -224,7 +223,7 @@ const ProjectsSection = () => {
         }
       })
       .catch(() => {
-        /* keep static fallback */
+        setProjects([]);
       });
   }, []);
 

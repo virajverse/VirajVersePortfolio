@@ -19,7 +19,6 @@ import {
   Mail,
   Plus,
   PlusCircle,
-  RefreshCw,
   Save,
   ShieldAlert,
   Sparkles,
@@ -71,7 +70,6 @@ export default function AdminPage() {
     type: "",
   });
   const [loading, setLoading] = useState(false);
-  const [syncing, setSyncing] = useState(false);
   const [tab, setTab] = useState<"list" | "form" | "messages">("list");
   const [uploadStatus, setUploadStatus] = useState<string>("");
   const [uploadPreview, setUploadPreview] = useState<string>("");
@@ -291,35 +289,6 @@ export default function AdminPage() {
       }
     } catch {
       showStatus("Failed to reorder projects.", "error");
-    }
-  }
-
-  async function syncFlagshipToSupabase() {
-    if (
-      !confirm(
-        "Sync all 10 confirmed flagship projects from projects.json to Supabase? Non-flagship legacy rows in Supabase will be removed."
-      )
-    ) {
-      return;
-    }
-    setSyncing(true);
-    try {
-      const res = await authFetch("/api/projects/sync", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pruneLegacy: true }),
-      });
-      const data = await res.json();
-      if (res.ok && data.success) {
-        showStatus(`Synced ${data.syncedCount} flagship projects to Supabase!`, "success");
-        fetchProjects();
-      } else {
-        showStatus(data.error || "Sync failed", "error");
-      }
-    } catch {
-      showStatus("Network error during Supabase sync.", "error");
-    } finally {
-      setSyncing(false);
     }
   }
 
@@ -560,21 +529,6 @@ export default function AdminPage() {
               )}
             </button>
           </nav>
-
-          {/* 1-Click Flagship Sync */}
-          <div className="mt-6 pt-6 border-t border-slate-200">
-            <button
-              onClick={syncFlagshipToSupabase}
-              disabled={syncing}
-              className="w-full flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl transition shadow-sm"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 ${syncing ? "animate-spin" : ""}`} />
-              <span>{syncing ? "Syncing to Supabase..." : "Sync 10 Flagship -> DB"}</span>
-            </button>
-            <p className="text-[10px] text-slate-500 mt-2 leading-relaxed">
-              Pushes the verified 10 flagship lineup from projects.json cleanly to Supabase.
-            </p>
-          </div>
         </div>
 
         <div className="p-6 border-t border-slate-200 bg-slate-50/70">

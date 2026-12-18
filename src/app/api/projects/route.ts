@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import staticProjects from "@/data/projects.json";
 import { isAdminAuthorized } from "@/lib/admin-auth";
 import { supabaseAdmin } from "@/lib/supabase";
 
-const STATIC_META_MAP = new Map(staticProjects.map((p) => [p.id, p]));
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
@@ -12,21 +11,18 @@ export async function GET() {
       .select("*")
       .order("order", { ascending: true });
 
-    if (error || !data || data.length === 0) {
-      return NextResponse.json(staticProjects);
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
-    // Enrich Supabase rows cleanly with local fallback metadata (e.g. impact badges)
-    const enriched = data.map((row) => {
-      const localMeta = STATIC_META_MAP.get(row.id);
-      return {
-        ...row,
-        impact: localMeta?.impact ?? row.highlights?.[0]?.heading ?? row.category,
-      };
-    });
+    const enriched = (data ?? []).map((row) => ({
+      ...row,
+      impact: row.highlights?.[0]?.heading ?? row.category,
+    }));
     return NextResponse.json(enriched);
-  } catch {
-    return NextResponse.json(staticProjects);
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Failed to load projects";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
 
