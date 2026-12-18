@@ -45,45 +45,61 @@ const Header = ({ loader }: HeaderProps) => {
         }}
       >
       </div> */}
-      <div className={cn(styles.bar, "flex items-center justify-between")}>
-        <Link href="/" className="flex items-center gap-2 justify-center group">
+      <div className={cn(styles.bar, "flex items-center justify-between gap-4")}>
+        <Link href="/" className="flex items-center gap-2 justify-center group !static !left-auto shrink-0">
           <img
             src="/assets/logo.png"
             alt="Virajverse Logo"
             style={{ width: "32px", height: "32px" }}
             className="rounded-full border border-zinc-800 object-cover group-hover:scale-105 transition-all duration-300"
           />
-          <Button variant={"link"} className="text-md p-0 h-auto font-bold">
+          <span className="text-sm sm:text-base font-semibold normal-case tracking-tight text-slate-900 dark:text-zinc-100 group-hover:opacity-80 transition">
             {config.author}
-          </Button>
+          </span>
         </Link>
 
-        <FunnyThemeToggle className="w-6 h-6 mr-4" />
-        <Button
-          variant={"ghost"}
-          onClick={() => setIsActive(!isActive)}
-          className={cn(
-            styles.el,
-            "m-0 p-0 h-6 bg-transparent flex items-center justify-center"
-          )}
-        >
-          <div className="relative flex items-center">
-            <motion.p
-              variants={opacity}
-              animate={!isActive ? "open" : "closed"}
-            >
-              Menu
-            </motion.p>
-            <motion.p variants={opacity} animate={isActive ? "open" : "closed"}>
-              Close
-            </motion.p>
-          </div>
-          <div
-            className={`${styles.burger} ${
-              isActive ? styles.burgerActive : ""
-            }`}
-          ></div>
-        </Button>
+        <nav className="hidden md:flex items-center gap-6 mr-auto ml-8 normal-case text-sm font-medium">
+          <Link href="/projects" className="!static !left-auto text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition">
+            Projects
+          </Link>
+          <Link href="/about" className="!static !left-auto text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition">
+            About
+          </Link>
+          <Link href="/contact" className="!static !left-auto text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition">
+            Contact
+          </Link>
+        </nav>
+
+        <div className="flex items-center gap-3 shrink-0">
+          <FunnyThemeToggle className="w-8 h-8" />
+          <Button
+            variant={"ghost"}
+            onClick={() => setIsActive(!isActive)}
+            aria-label={isActive ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isActive}
+            className={cn(
+              styles.el,
+              "m-0 px-2 h-8 bg-transparent flex items-center justify-center"
+            )}
+          >
+            <div className="relative flex items-center">
+              <motion.p
+                variants={opacity}
+                animate={!isActive ? "open" : "closed"}
+              >
+                Menu
+              </motion.p>
+              <motion.p variants={opacity} animate={isActive ? "open" : "closed"}>
+                Close
+              </motion.p>
+            </div>
+            <div
+              className={`${styles.burger} ${
+                isActive ? styles.burgerActive : ""
+              }`}
+            ></div>
+          </Button>
+        </div>
       </div>
       <motion.div
         variants={background}

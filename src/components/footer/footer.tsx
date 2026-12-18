@@ -16,14 +16,16 @@ function Footer() {
       <nav className="flex gap-4 sm:gap-6 z-10">
         {footer.map((link, index) => {
           const { title, href } = link;
+          const isExternal = href.startsWith("http");
 
           return (
             <Link
-              className="text-xs underline-offset-4 hover:underline"
+              className="text-xs font-medium text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white underline-offset-4 hover:underline transition px-2 py-1"
               href={href}
               key={`l_${index}`}
+              {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
-              <Button variant={"link"}>{title}</Button>
+              {title}
             </Link>
           );
         })}

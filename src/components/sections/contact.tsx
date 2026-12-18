@@ -27,18 +27,17 @@ const ContactSection = () => {
           TOGETHER
         </h2>
       </Link>
-      <div className="grid grid-cols-1 md:grid-cols-2 z-[9999]">
-        <Card className="min-w-7xl bg-white/70 dark:bg-black/70 backdrop-blur-sm rounded-xl mt-10 md:mt-20">
+      <div className="grid grid-cols-1 md:grid-cols-2 relative z-10 px-4">
+        <Card className="w-full bg-white/80 dark:bg-black/75 backdrop-blur-md border-slate-200 dark:border-zinc-800 rounded-xl mt-10 md:mt-20">
           <CardHeader>
-            <CardTitle className="text-4xl">Contact Form</CardTitle>
+            <CardTitle className="text-3xl md:text-4xl">Contact Form</CardTitle>
             <CardDescription>
               Please contact me directly at{" "}
               <a
-                target="_blank"
                 href={`mailto:${config.email}`}
-                className="text-gray-200 cursor-can-hover rounded-lg"
+                className="text-indigo-600 dark:text-zinc-200 font-medium underline underline-offset-2 cursor-can-hover rounded-lg"
               >
-                {config.email.replace(/@/g, "(at)")}
+                {config.email}
               </a>{" "}
               or drop your info here.
             </CardDescription>

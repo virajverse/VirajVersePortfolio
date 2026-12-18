@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import React from "react";
 import { Button } from "../ui/button";
-import { File, Github, Linkedin } from "lucide-react";
+import { ArrowDownRight, File } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
@@ -31,98 +31,101 @@ const HeroSection = () => {
           {!isLoading && (
             <>
               <div className="">
-                <BlurIn delay={0.7}>
+                <BlurIn delay={0.3}>
                   <p
                     className={cn(
-                      "md:self-start mt-4 font-thin text-md text-slate-500 dark:text-zinc-400 ml-3",
-                      "cursor-default font-display sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
+                      "md:self-start mt-4 font-medium text-base text-slate-600 dark:text-zinc-400 ml-1 md:ml-3",
+                      "cursor-default sm:text-xl whitespace-nowrap"
                     )}
                   >
                     Hi, I am
                     <br className="md:hidden" />
                   </p>
                 </BlurIn>
-                <BlurIn delay={1}>
+                <BlurIn delay={0.5}>
                   <Tooltip delayDuration={300}>
                     <TooltipTrigger asChild>
                       <h1
                         className={cn(
-                          "font-thin text-5xl text-transparent text-slate-800 ml-1 text-left break-words",
-                          "cursor-default text-edge-outline font-display sm:text-7xl md:text-9xl "
+                          "text-5xl text-slate-900 dark:text-white ml-1 text-left break-words leading-[0.95] tracking-tight",
+                          "cursor-default font-display sm:text-7xl md:text-8xl lg:text-9xl"
                         )}
                       >
                         {config.author.split(" ")[0]}
-                        <br className="md:block hiidden" />
+                        <br className="md:block hidden" />{" "}
                         {config.author.split(" ")[1]}
-                        {/* PLEASE hello??
-
-                        <br className="md:block hiidden" />
-                        UNMUTE ME 😢😢 */}
                       </h1>
                     </TooltipTrigger>
                     <TooltipContent
                       side="top"
                       className="dark:bg-white dark:text-black"
                     >
-                      theres something waiting for you in devtools
+                      Tip: open DevTools console for an easter egg
                     </TooltipContent>
                   </Tooltip>
                 </BlurIn>
-                {/* <div className="md:block hidden bg-gradient-to-r from-zinc-300/0 via-zinc-300/50 to-zinc-300/0 w-screen h-px animate-fade-right animate-glow" /> */}
-                <BlurIn delay={1.2}>
+                <BlurIn delay={0.7}>
                   <p
                     className={cn(
-                      "md:self-start md:mt-4 font-thin text-sm sm:text-xl md:text-xl text-slate-500 dark:text-zinc-400 ml-1 md:ml-3",
-                      "cursor-default font-display whitespace-normal max-w-[90vw] bg-clip-text "
+                      "md:self-start mt-4 font-medium text-base sm:text-lg md:text-xl text-slate-700 dark:text-zinc-300 ml-1 md:ml-3",
+                      "cursor-default whitespace-normal max-w-[90vw]"
                     )}
                   >
                     AI Systems Engineer &amp; Full-Stack Developer
                   </p>
+                  <p className="mt-2 ml-1 md:ml-3 text-xs sm:text-sm text-slate-500 dark:text-zinc-400 font-mono">
+                    10 Shipped Systems · Multi-Tenant SaaS · AI Agents &amp; MCP
+                  </p>
                 </BlurIn>
               </div>
-              <div className="mt-8 md:ml-2 flex flex-col gap-3">
-                <Link
-                  href={config.resume}
-                  target="_blank"
-                  className="flex-1"
-                >
-                  <BoxReveal delay={2} width="100%" >
-                    <Button className="flex items-center gap-2 w-full">
-                      <File size={24} />
-                      <p>Resume</p>
-                    </Button>
-                  </BoxReveal>
-                </Link>
+              <div className="mt-8 md:ml-2 flex flex-col gap-3 w-full max-w-xs sm:w-auto">
+                <div className="flex gap-3">
+                  <Link href="#projects" className="flex-1">
+                    <BoxReveal delay={0.9} width="100%">
+                      <Button className="flex items-center justify-center gap-2 w-full">
+                        View Projects
+                        <ArrowDownRight size={18} />
+                      </Button>
+                    </BoxReveal>
+                  </Link>
+                  <Link
+                    href={config.resume}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1"
+                  >
+                    <BoxReveal delay={1.0} width="100%">
+                      <Button variant="outline" className="flex items-center justify-center gap-2 w-full">
+                        <File size={18} />
+                        <span>Resume</span>
+                      </Button>
+                    </BoxReveal>
+                  </Link>
+                </div>
                 <div className="md:self-start flex gap-3">
-                  <Tooltip delayDuration={300}>
-                    <TooltipTrigger asChild>
-                      <Link href={"#contact"}>
-                        <Button
-                          variant={"outline"}
-                          className="block w-full overflow-hidden"
-                        >
-                          Hire Me
-                        </Button>
-                      </Link>
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom">
-                      <p>pls 🥹 🙏</p>
-                    </TooltipContent>
-                  </Tooltip>
+                  <Link href="/contact">
+                    <Button variant={"outline"} className="block w-full overflow-hidden">
+                      Contact
+                    </Button>
+                  </Link>
                   <Link
                     href={config.social.github}
                     target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub profile"
                   >
-                    <Button variant={"outline"}>
-                      <SiGithub size={24} />
+                    <Button variant={"outline"} size="icon" aria-label="GitHub">
+                      <SiGithub size={20} />
                     </Button>
                   </Link>
                   <Link
                     href={config.social.linkedin}
                     target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn profile"
                   >
-                    <Button variant={"outline"}>
-                      <SiLinkedin size={24} />
+                    <Button variant={"outline"} size="icon" aria-label="LinkedIn">
+                      <SiLinkedin size={20} />
                     </Button>
                   </Link>
                 </div>

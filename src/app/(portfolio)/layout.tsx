@@ -27,9 +27,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: config.ogImg,
-        width: 800,
-        height: 600,
-        alt: "Portfolio preview",
+        width: 1200,
+        height: 630,
+        alt: "Viraj Srivastav — AI Systems Engineer & Full-Stack Developer",
       },
     ],
     type: "website",
@@ -46,10 +46,35 @@ export const metadata: Metadata = {
   },
 };
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+});
+
 const archivoBlack = Archivo_Black({
   subsets: ["latin"],
   weight: "400",
+  variable: "--font-display",
 });
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: config.author,
+  url: config.site,
+  email: `mailto:${config.email}`,
+  jobTitle: "AI Systems Engineer & Full-Stack Developer",
+  worksFor: {
+    "@type": "Organization",
+    name: "Taliyo Technologies",
+    url: "https://taliyotechnologies.com",
+  },
+  sameAs: [
+    config.social.github,
+    config.social.linkedin,
+    config.social.twitter,
+  ],
+};
 
 export default function RootLayout({
   children,
@@ -57,8 +82,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={[archivoBlack.className].join(" ")}>
+    <html lang="en" className={`${inter.variable} ${archivoBlack.variable}`}>
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         {process.env.UMAMI_DOMAIN && process.env.UMAMI_SITE_ID && (
           <Script
             defer
@@ -68,7 +97,7 @@ export default function RootLayout({
         )}
         {/* <Analytics /> */}
       </head>
-      <body>
+      <body className="font-sans antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

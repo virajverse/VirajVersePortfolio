@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { DiMongodb, DiNginx, DiNpm, DiPostgresql, DiVim } from "react-icons/di";
+import { DiMongodb, DiNginx, DiNpm, DiPostgresql } from "react-icons/di";
 import {
   FaAws,
   FaCss3,
@@ -13,413 +13,266 @@ import {
   FaLinux,
   FaNodeJs,
   FaPhone,
+  FaPython,
   FaReact,
-  FaVuejs,
-  FaYarn,
 } from "react-icons/fa6";
 import {
   RiFirebaseFill,
-  RiJavascriptFill,
   RiNextjsFill,
   RiTailwindCssFill,
 } from "react-icons/ri";
 import {
   SiExpress,
+  SiFastapi,
   SiJavascript,
-  SiKubuntu,
-  SiPm2,
-  SiPrettier,
+  SiNestjs,
+  SiPrisma,
+  SiRedis,
+  SiSupabase,
   SiTypescript,
   SiVercel,
   SiVisualstudiocode,
 } from "react-icons/si";
-import { VscCode } from "react-icons/vsc";
-
 // @ts-ignore
 import { Splide, SplideSlide } from "@splidejs/react-splide";
 import "@splidejs/react-splide/css";
 import { config } from "@/data/config";
-import { TbTerminal2 } from "react-icons/tb";
 
 const CONTACT_LINKS = [
   {
     name: "Email",
     content: config.email,
     href: `mailto:${config.email}`,
-    icon: <FaEnvelope height={"50px"} />,
+    icon: <FaEnvelope className="w-5 h-5" />,
+    external: false,
   },
   {
     name: "Phone",
     content: config.phone,
     href: `tel:${config.phone.replace(/[^+\d]/g, "")}`,
-    icon: <FaPhone height={"50px"} />,
+    icon: <FaPhone className="w-5 h-5" />,
+    external: false,
   },
   {
     name: "LinkedIn",
     href: config.social.linkedin,
     content: config.social.linkedin.substring(config.social.linkedin.indexOf("/in")),
-    icon: <FaLinkedin height={"50px"} />,
+    icon: <FaLinkedin className="w-5 h-5" />,
+    external: true,
   },
   {
     name: "GitHub",
     href: config.social.github,
     content: config.social.github.substring(config.social.github.indexOf(".com/") + 4),
-    icon: <FaGithub height={"50px"} />,
+    icon: <FaGithub className="w-5 h-5" />,
+    external: true,
   },
 ];
 
 const TOOLS = [
-  {
-    name: "JavaScript",
-    content: "JavaScript is a high-level, interpreted programming language",
-    icon: <SiJavascript size={"50px"} color={"#f0db4f"} />,
-    color: "#f0db4f",
-  },
-  {
-    name: "TypeScript",
-    content: "TypeScript is a superset of JavaScript that compiles to plain JS",
-    icon: <SiTypescript size={"50px"} color={"#007acc"} />,
-    color: "#007acc",
-  },
-  {
-    name: "HTML",
-    content: "Next.js is a React framework for production",
-    icon: <FaHtml5 size={"50px"} color="#e34c26" />,
-    color: "#e34c26",
-  },
-  {
-    name: "CSS",
-    content: "Next.js is a React framework for production",
-    icon: <FaCss3 size={"50px"} color="#563d7c" />,
-    color: "#563d7c",
-  },
-  {
-    name: "Nodejs",
-    content: "Next.js is a React framework for production",
-    icon: <FaNodeJs size={"50px"} color="#6cc24a" />,
-    color: "#6cc24a",
-  },
-  {
-    name: "React.js",
-    content: "Next.js is a React framework for production",
-    icon: <FaReact size={"50px"} color="#61dafb" />,
-    color: "#61dafb",
-  },
-  {
-    name: "Docker",
-    content: "Next.js is a React framework for production",
-    icon: <FaDocker size={"50px"} color="#2496ed" />,
-    color: "#2496ed",
-  },
-  {
-    name: "NginX",
-    content: "Next.js is a React framework for production",
-    icon: <DiNginx size={"50px"} color="#008000" />,
-    color: "#008000",
-  },
-  {
-    name: "Vue.js",
-    content: "Next.js is a React framework for production",
-    icon: <FaVuejs size={"50px"} color="#41b883" />,
-    color: "#41b883",
-  },
-  {
-    name: "Express.js",
-    content: "Next.js is a React framework for production",
-    icon: <SiExpress size={"50px"} color="#fff" />,
-    color: "#000000",
-  },
-  {
-    name: "PostgreSQL",
-    content: "Next.js is a React framework for production",
-    icon: <DiPostgresql size={"50px"} color="#336791" />,
-    color: "#336791",
-  },
-  {
-    name: "MongoDB",
-    content: "Next.js is a React framework for production",
-    icon: <DiMongodb size={"50px"} color="#4db33d" />,
-    color: "#4db33d",
-  },
-  {
-    name: "Tailwind CSS",
-    content: "Next.js is a React framework for production",
-    icon: <RiTailwindCssFill size={"50px"} color="#06b6d4" />,
-    color: "#06b6d4",
-  },
-  {
-    name: "Firebase",
-    content: "Next.js is a React framework for production",
-    icon: <RiFirebaseFill size={"50px"} color="#FFCA28" />,
-    color: "#FFCA28",
-  },
-  {
-    name: "Git",
-    content: "Next.js is a React framework for production",
-    icon: <FaGit size={"50px"} color="#f05032" />,
-    color: "#f05032",
-  },
-  {
-    name: "GitHub",
-    content: "Next.js is a React framework for production",
-    icon: <FaGithub size={"50px"} color="#fff" />,
-    color: "#000000",
-  },
-  {
-    name: "VS Code",
-    content: "Next.js is a React framework for production",
-    icon: <SiVisualstudiocode size={"50px"} color="#007acc" />,
-    color: "#007acc",
-  },
-  {
-    name: "VIM",
-    content: "Next.js is a React framework for production",
-    icon: <DiVim size={"50px"} color="#fff" />,
-    color: "#000000",
-  },
-  {
-    name: "Prettier",
-    content: "Next.js is a React framework for production",
-    icon: <SiPrettier size={"50px"} color="#f7b93c" />,
-    color: "#f7b93c",
-  },
-  {
-    name: "NPM",
-    content: "Next.js is a React framework for production",
-    icon: <DiNpm size={"50px"} color="#CB3837" />,
-    color: "#CB3837",
-  },
-  {
-    name: "Yarn",
-    content: "Next.js is a React framework for production",
-    icon: <FaYarn size={"50px"} color="#2C8EBB" />,
-    color: "#2C8EBB",
-  },
-  {
-    name: "Vercel",
-    content: "Next.js is a React framework for production",
-    icon: <SiVercel size={"50px"} color="#fff" />,
-    color: "#000000",
-  },
-  {
-    name: "Linux",
-    content: "Next.js is a React framework for production",
-    icon: <FaLinux size={"50px"} color="#fff" />,
-    color: "#000000",
-  },
-  {
-    name: "Kubuntu",
-    content: "Next.js is a React framework for production",
-    // give me correct color for  kubuntu
-    icon: <SiKubuntu size={"50px"} color="#0077C4" />,
-    color: "#000000",
-  },
-  {
-    name: "Terminal",
-    content: "Next.js is a React framework for production",
-    icon: <TbTerminal2 size={"50px"} color="#fff" />,
-    color: "#000000",
-  },
-  {
-    name: "AWS",
-    content: "Next.js is a React framework for production",
-    icon: <FaAws size={"50px"} color="#3f51b5" />,
-    color: "#000000",
-  },
+  { name: "Python", icon: <FaPython size={42} color="#3776ab" /> },
+  { name: "TypeScript", icon: <SiTypescript size={42} color="#3178c6" /> },
+  { name: "JavaScript", icon: <SiJavascript size={42} color="#f0db4f" /> },
+  { name: "Next.js", icon: <RiNextjsFill size={42} /> },
+  { name: "React", icon: <FaReact size={42} color="#61dafb" /> },
+  { name: "FastAPI", icon: <SiFastapi size={42} color="#009688" /> },
+  { name: "NestJS", icon: <SiNestjs size={42} color="#e0234e" /> },
+  { name: "Node.js", icon: <FaNodeJs size={42} color="#6cc24a" /> },
+  { name: "Express.js", icon: <SiExpress size={42} /> },
+  { name: "Supabase", icon: <SiSupabase size={42} color="#3ecf8e" /> },
+  { name: "PostgreSQL", icon: <DiPostgresql size={42} color="#336791" /> },
+  { name: "Redis", icon: <SiRedis size={42} color="#dc382d" /> },
+  { name: "MongoDB", icon: <DiMongodb size={42} color="#4db33d" /> },
+  { name: "Prisma", icon: <SiPrisma size={42} /> },
+  { name: "Tailwind CSS", icon: <RiTailwindCssFill size={42} color="#38bdf8" /> },
+  { name: "Docker", icon: <FaDocker size={42} color="#2496ed" /> },
+  { name: "Nginx", icon: <DiNginx size={42} color="#009639" /> },
+  { name: "AWS", icon: <FaAws size={42} color="#ff9900" /> },
+  { name: "Vercel", icon: <SiVercel size={42} /> },
+  { name: "Firebase", icon: <RiFirebaseFill size={42} color="#ffca28" /> },
+  { name: "Linux", icon: <FaLinux size={42} /> },
+  { name: "Git", icon: <FaGit size={42} color="#f05032" /> },
+  { name: "GitHub", icon: <FaGithub size={42} /> },
+  { name: "HTML5", icon: <FaHtml5 size={42} color="#e34c26" /> },
+  { name: "CSS3", icon: <FaCss3 size={42} color="#264de4" /> },
+  { name: "npm", icon: <DiNpm size={42} color="#cb3837" /> },
+  { name: "VS Code", icon: <SiVisualstudiocode size={42} color="#007acc" /> },
 ];
 
-function Page() {
+export default function AboutPage() {
   const [toolsLoaded, setToolsLoaded] = useState(false);
   useEffect(() => {
     setToolsLoaded(true);
   }, []);
+
   return (
-    <div className="container mx-auto px-4 md:px-[50px] xl:px-[200px] text-zinc-300 pt-20 pb-20">
-      <div className="flex flex-col lg:flex-row gap-5">
-        <aside className="w-full md:basis-1/4">
-          <div
-            className="p-4 md:p-8 lg:p-10 rounded-2xl border-[.5px] border-zinc-600"
-            style={{
-              backdropFilter: "blur(2px)",
-            }}
-          >
-            <div className="flex flex-row lg:flex-col items-center">
-              <div className="flex justify-center items-center lg:w-full lg:aspect-square bg-zinc-800 rounded-xl lg:mb-5">
+    <div className="container mx-auto px-4 md:px-10 xl:px-28 text-slate-800 dark:text-zinc-300 pt-24 pb-20">
+      <div className="flex flex-col lg:flex-row gap-6">
+        <aside className="w-full lg:w-[300px] shrink-0">
+          <div className="p-6 rounded-2xl border border-slate-200 dark:border-zinc-700/70 bg-white/80 dark:bg-zinc-950/70 backdrop-blur-md lg:sticky lg:top-24">
+            <div className="flex flex-row lg:flex-col items-center gap-4">
+              <div className="flex justify-center items-center w-20 h-20 lg:w-44 lg:h-44 rounded-full lg:rounded-2xl overflow-hidden bg-zinc-800 shrink-0">
                 <img
-                  className="rounded-full p-4 lg:p-10 w-[100px] md:w-[150px] lg:w-[200px] aspect-square  bg-zinc-800"
-                  alt="me"
+                  className="w-full h-full object-cover"
+                  alt={config.author}
                   src="/assets/me.jpg"
                 />
               </div>
-              <div className="flex flex-col gap-3 lg:items-center ml-10 md:ml-20 lg:ml-0">
-                <p className="text-center text-xl">Viraj Srivastav</p>
-                <div className="text-xs bg-zinc-700 w-fit px-3 py-1 rounded-full">
+              <div className="flex flex-col gap-2 lg:items-center">
+                <p className="lg:text-center text-xl font-semibold text-slate-900 dark:text-zinc-100">
+                  {config.author}
+                </p>
+                <div className="text-xs font-medium bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 w-fit px-3 py-1 rounded-full">
                   AI Systems Engineer
                 </div>
               </div>
             </div>
-            <div className="hidden lg:block">
-              <hr className="my-10 border-zinc-600" />
-              <ul className="flex flex-col gap-3">
-                {CONTACT_LINKS.map((link) => (
-                  <li key={link.name}>
-                    <a
-                      className="flex items-center px-3 gap-3 w-full h-12 border-zinc-700 bg-zinc-800 hover:border-zinc-600 border-[.5px] rounded-md "
-                      href={link.href}
-                    >
-                      <div className="w-8">{link.icon}</div>
-                      <div className="flex flex-col">
-                        <div className="text-sm">{link.name}</div>
-                        <div className="text-xs text-zinc-500">
-                          {link.content}
-                        </div>
+
+            <hr className="my-6 border-slate-200 dark:border-zinc-800" />
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+              {CONTACT_LINKS.map((link) => (
+                <li key={link.name}>
+                  <a
+                    className="flex items-center px-3 py-2.5 gap-3 w-full border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900/80 hover:border-indigo-500/60 border rounded-lg transition"
+                    href={link.href}
+                    {...(link.external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                  >
+                    <div className="text-indigo-600 dark:text-indigo-400 shrink-0">
+                      {link.icon}
+                    </div>
+                    <div className="flex flex-col min-w-0">
+                      <div className="text-xs font-semibold text-slate-900 dark:text-zinc-100">
+                        {link.name}
                       </div>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                      <div className="text-xs text-slate-500 dark:text-zinc-400 truncate">
+                        {link.content}
+                      </div>
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </aside>
-        <main className="basis-3/4 w-[500px]">
-          <div
-            className="p-10 border-[.5px] rounded-md border-zinc-600"
-            style={{ backdropFilter: "blur(2px)" }}
-          >
-            <h1 className="text-3xl mb-10 lg:md-20">About me</h1>
-            <p className="mb-6 text-roboto">
-              Hi, I&apos;m Viraj Srivastav — a Full-Stack Developer, AI Engineer, Digital Entrepreneur,
-              and Co-founder of <a href="https://www.taliyotechnologies.com" target="_blank" className="text-zinc-100 underline underline-offset-2">Taliyo Technologies</a>.
-              I love building technology that solves real-world problems and makes people&apos;s lives easier.
-            </p>
-            <p className="mb-6 text-roboto">
-              My journey started with curiosity about how software works, and over time that curiosity evolved
-              into creating complete digital products. Today, I work on AI applications, SaaS platforms,
-              automation systems, business websites, and modern web applications using technologies like
-              React, Next.js, Node.js, Python, Supabase, Firebase, and modern AI models.
-            </p>
-            <p className="mb-6 text-roboto">
-              I&apos;m passionate about creating products from the ground up — from planning and UI/UX design
-              to development, deployment, and digital marketing. I enjoy learning new technologies,
-              experimenting with AI, and continuously improving my skills.
-            </p>
 
-            <h2 className="text-2xl mb-5 mt-8">What I Enjoy</h2>
-            <ul className="mb-8 space-y-2 text-zinc-300">
-              <li>🤖 Building AI assistants and automation tools</li>
-              <li>💻 Developing modern web and mobile applications</li>
-              <li>🎨 Designing clean, user-friendly interfaces</li>
-              <li>🚀 Launching startups and digital products</li>
-              <li>📚 Learning emerging technologies and software architecture</li>
-              <li>✍️ Writing ideas, planning products, and solving complex problems</li>
-              <li>💪 Maintaining a healthy lifestyle and staying physically active</li>
+        <main className="flex-1 min-w-0">
+          <div className="p-6 md:p-10 border border-slate-200 dark:border-zinc-700/70 rounded-2xl bg-white/80 dark:bg-zinc-950/70 backdrop-blur-md">
+            <h1 className="text-3xl md:text-4xl font-display mb-6 text-slate-900 dark:text-zinc-100">
+              About Me
+            </h1>
+            <div className="space-y-4 max-w-[68ch] text-sm md:text-base leading-relaxed">
+              <p>
+                Hi, I&apos;m {config.author} — an AI Systems Engineer, Full-Stack Developer, and Co-founder of{" "}
+                <a
+                  href="https://www.taliyotechnologies.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-indigo-600 dark:text-indigo-400 underline underline-offset-2 font-medium"
+                >
+                  Taliyo Technologies
+                </a>
+                . I architect and ship production software that solves concrete operational problems.
+              </p>
+              <p>
+                My work spans multi-tenant SaaS backends, Model Context Protocol (MCP) browser/scraping runtimes, LLM orchestration pipelines with automated fallbacks, and real-time React/Next.js products using TypeScript, Python, FastAPI, NestJS, PostgreSQL, Redis, Supabase, and AWS.
+              </p>
+              <p>
+                I own products end-to-end — from database schema and security boundaries to UI/UX systems, deployment pipelines, and performance tuning.
+              </p>
+            </div>
+
+            <h2 className="text-xl md:text-2xl font-semibold mb-4 mt-10 text-slate-900 dark:text-zinc-100">
+              What I Build
+            </h2>
+            <ul className="mb-8 space-y-2.5 text-sm md:text-base max-w-[68ch]">
+              <li>• Autonomous AI agents, MCP tool servers, and multi-provider LLM routers</li>
+              <li>• Multi-tenant SaaS platforms with Row-Level Security, RBAC, and caching</li>
+              <li>• High-throughput APIs and full-stack web apps with Next.js, FastAPI, and NestJS</li>
+              <li>• Clean, accessible interfaces designed for speed and clarity</li>
+              <li>• End-to-end CI/CD, Docker, Nginx, PM2, and cloud infrastructure on AWS &amp; Vercel</li>
             </ul>
 
-            <h2 className="text-2xl mb-5 mt-8">My Interests</h2>
+            <h2 className="text-xl md:text-2xl font-semibold mb-4 mt-10 text-slate-900 dark:text-zinc-100">
+              Focus Areas
+            </h2>
             <div className="flex flex-wrap gap-2 mb-8">
               {[
-                "Artificial Intelligence",
-                "Full-Stack Development",
-                "Product Development",
-                "Entrepreneurship",
-                "UI/UX Design",
-                "Cloud Technologies",
-                "Digital Marketing",
-                "Business Strategy",
+                "Agentic AI & MCP",
+                "Multi-Tenant SaaS",
+                "Full-Stack Architecture",
+                "LLM Orchestration",
+                "Database & RLS Design",
+                "UI/UX Systems",
+                "Cloud & DevOps",
+                "Product Engineering",
               ].map((interest) => (
                 <span
                   key={interest}
-                  className="text-xs bg-zinc-700 border border-zinc-600 px-3 py-1.5 rounded-full text-zinc-200"
+                  className="text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 px-3 py-1.5 rounded-full text-slate-800 dark:text-zinc-200"
                 >
                   {interest}
                 </span>
               ))}
             </div>
 
-            <h2 className="text-2xl mb-5 mt-8">Beyond Coding</h2>
-            <p className="mb-6 text-roboto">
-              Outside of programming, I enjoy exploring new technologies, reading about AI innovations,
-              improving productivity systems, working on personal projects, and spending time turning
-              ideas into real products. I believe that consistency, discipline, and continuous learning
-              are the keys to building something meaningful.
+            <h2 className="text-xl md:text-2xl font-semibold mb-4 mt-10 text-slate-900 dark:text-zinc-100">
+              Core Mission
+            </h2>
+            <p className="mb-6 text-sm md:text-base leading-relaxed max-w-[68ch]">
+              Build reliable, measurable software systems that help teams automate complex workflows through practical AI and disciplined engineering.
             </p>
-
-            <h2 className="text-2xl mb-5 mt-8">My Mission</h2>
-            <p className="mb-6 text-roboto">
-              My mission is to build intelligent software that helps individuals and businesses work
-              smarter through AI and automation. I aim to create products that are simple, scalable,
-              and impactful while constantly pushing myself to learn, innovate, and grow as a developer
-              and entrepreneur.
-            </p>
-            <blockquote className="border-l-2 border-zinc-500 pl-4 italic text-zinc-400 mb-10">
+            <blockquote className="border-l-2 border-indigo-500 pl-4 italic text-slate-600 dark:text-zinc-400 mb-10 text-sm md:text-base">
               &ldquo;Code with purpose. Build with passion. Innovate for impact.&rdquo;
             </blockquote>
-            <h1 className="text-3xl mb-10 lg:md-20">Stuff I use</h1>
-            <div className="mb-5">
+
+            <h2 className="text-2xl font-display mb-6 text-slate-900 dark:text-zinc-100">
+              Core Stack &amp; Tools
+            </h2>
+            <div className="mb-2">
               {!toolsLoaded ? (
-                <p className="h-[100px]"></p>
+                <div className="h-[88px] rounded-xl bg-slate-100 dark:bg-zinc-900 animate-pulse" />
               ) : (
                 <Splide
                   options={{
                     type: "loop",
-                    interval: 2000,
+                    interval: 2200,
                     autoplay: true,
+                    pauseOnHover: true,
                     pagination: false,
-                    speed: 2000,
-                    perPage: 5,
+                    speed: 1000,
+                    perPage: 6,
+                    breakpoints: {
+                      640: { perPage: 3 },
+                      1024: { perPage: 4 },
+                    },
                     perMove: 1,
                     rewind: true,
                     easing: "cubic-bezier(0.25, 1, 0.5, 1)",
                     arrows: false,
                   }}
-                  aria-label="My Favorite Images"
+                  aria-label="Core technologies and tools"
                 >
-                  {TOOLS.reverse().map((tool) => (
+                  {TOOLS.map((tool) => (
                     <SplideSlide key={tool.name}>
                       <div
-                        key={tool.name}
-                        className="w-fit p-2 border-[.5px] border-zinc-600 rounded-md"
+                        title={tool.name}
+                        className="flex flex-col items-center justify-center gap-1.5 mx-1.5 p-3 border border-slate-200 dark:border-zinc-700/80 bg-slate-50/70 dark:bg-zinc-900/60 rounded-xl"
                       >
                         {tool.icon}
+                        <span className="text-[10px] font-medium text-slate-600 dark:text-zinc-400 truncate max-w-full">
+                          {tool.name}
+                        </span>
                       </div>
                     </SplideSlide>
                   ))}
                 </Splide>
               )}
             </div>
-            {/* <div className="">
-              <Splide
-                options={{
-                  type: "loop",
-                  interval: 2000,
-                  autoplay: true,
-                  pagination: false,
-                  speed: 3000,
-                  perPage: 5,
-                  perMove: 1,
-                  rewind: true,
-                  easing: "cubic-bezier(0.25, 1, 0.5, 1)",
-                  arrows: false,
-                }}
-                aria-label="My Favorite Images"
-              >
-                {TOOLS.map((tool) => (
-                  <SplideSlide key={tool.name}>
-                    <div
-                      key={tool.name}
-                      className="w-fit p-2 border-[.5px] border-zinc-600 rounded-md"
-                    >
-                      {tool.icon}
-                    </div>
-                  </SplideSlide>
-                ))}
-              </Splide>
-            </div> */}
           </div>
         </main>
       </div>
     </div>
   );
 }
-
-export default Page;

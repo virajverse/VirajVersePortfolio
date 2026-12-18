@@ -1,73 +1,90 @@
+import type { Metadata } from "next";
 import React from "react";
+import { Mail, Phone } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import ContactForm from "@/components/ContactForm";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { config } from "@/data/config";
 
-function Page() {
+export const metadata: Metadata = {
+  title: `Contact — ${config.author}`,
+  description:
+    "Get in touch with Viraj Srivastav for AI systems engineering, SaaS architecture, and full-stack product builds.",
+};
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    console.log(event)
-  }
+export default function ContactPage() {
   return (
-    <section>
-      <div className="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
-        <h2 className="mb-4 text-4xl tracking-tight font-extrabold text-center text-zinc-200">
-          Contact Me
-        </h2>
-        <form action="#" className="space-y-8">
-          <div>
-            <label
-              htmlFor="email"
-              className="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-300"
+    <section className="min-h-screen pt-28 pb-20 px-4 max-w-4xl mx-auto">
+      <div className="text-center mb-10">
+        <h1 className="text-4xl md:text-6xl font-display tracking-tight text-slate-900 dark:text-zinc-100">
+          Let&apos;s Work Together
+        </h1>
+        <p className="mt-3 text-sm md:text-base text-slate-600 dark:text-zinc-400 max-w-xl mx-auto">
+          Available for AI agent systems, multi-tenant SaaS architecture, and full-stack product engineering.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <Card className="md:col-span-2 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-slate-200 dark:border-zinc-800">
+          <CardHeader>
+            <CardTitle className="text-2xl">Send a Message</CardTitle>
+            <CardDescription>
+              Messages are stored directly in my inbox — or email{" "}
+              <a
+                href={`mailto:${config.email}`}
+                className="font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
+              >
+                {config.email}
+              </a>
+              .
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ContactForm />
+          </CardContent>
+        </Card>
+
+        <Card className="bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-slate-200 dark:border-zinc-800 h-fit">
+          <CardHeader>
+            <CardTitle className="text-lg">Direct Channels</CardTitle>
+            <CardDescription>Reach me fastest on these links.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3 text-sm">
+            <a
+              href={`mailto:${config.email}`}
+              className="flex items-center gap-3 p-3 rounded-lg border border-slate-200 dark:border-zinc-800 hover:border-indigo-500/60 transition"
             >
-              Your email
-            </label>
-            <input
-              type="email"
-              id="email"
-              className="shadow-sm bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500 dark:shadow-sm-light"
-              placeholder="name@flowbite.com"
-              required
-            />
-          </div>
-          <div>
-            <label
-              htmlFor="subject"
-              className="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-300"
+              <Mail className="w-4 h-4 text-indigo-500 shrink-0" />
+              <span className="truncate">{config.email}</span>
+            </a>
+            <a
+              href={`tel:${config.phone.replace(/[^+\d]/g, "")}`}
+              className="flex items-center gap-3 p-3 rounded-lg border border-slate-200 dark:border-zinc-800 hover:border-indigo-500/60 transition"
             >
-              Subject
-            </label>
-            <input
-              type="text"
-              id="subject"
-              className="block p-3 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 shadow-sm focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500 dark:shadow-sm-light"
-              placeholder="Let me know how I can help you"
-              required
-            />
-          </div>
-          <div className="sm:col-span-2">
-            <label
-              htmlFor="message"
-              className="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-400"
+              <Phone className="w-4 h-4 text-indigo-500 shrink-0" />
+              <span className="tabular-nums">{config.phone}</span>
+            </a>
+            <a
+              href={config.social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 p-3 rounded-lg border border-slate-200 dark:border-zinc-800 hover:border-indigo-500/60 transition"
             >
-              Your message
-            </label>
-            <textarea
-              id="message"
-              rows={6}
-              className="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg shadow-sm border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-              placeholder="Leave a comment..."
-            ></textarea>
-          </div>
-          <button
-            type="submit"
-            className="py-3 px-5 text-sm font-medium text-center text-white rounded-lg bg-primary-700 sm:w-fit hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
-            // onClick={handleSubmit}
-          >
-            Send message
-          </button>
-        </form>
+              <FaLinkedin className="w-4 h-4 text-indigo-500 shrink-0" />
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href={config.social.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 p-3 rounded-lg border border-slate-200 dark:border-zinc-800 hover:border-indigo-500/60 transition"
+            >
+              <FaGithub className="w-4 h-4 text-indigo-500 shrink-0" />
+              <span>GitHub</span>
+            </a>
+          </CardContent>
+        </Card>
       </div>
     </section>
   );
 }
-
-export default Page;

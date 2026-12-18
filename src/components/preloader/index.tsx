@@ -36,34 +36,57 @@ export const usePreloader = () => {
   }
   return context;
 };
-const LOADING_TIME = 2.5;
+const LOADING_TIME = 1.1;
 function Preloader({ children, disabled = false }: PreloaderProps) {
-  const [isLoading, setIsLoading] = useState(true);
-  const [loadingPercent, setLoadingPercent] = useState(0);
+  const [isLoading, setIsLoading] = useState(!disabled);
+  const [loadingPercent, setLoadingPercent] = useState(disabled ? 100 : 0);
   const loadingTween = useRef<gsap.core.Tween>();
 
   const bypassLoading = () => {
     loadingTween.current?.progress(0.99).kill();
     setLoadingPercent(100);
     setIsLoading(false);
-    // console.log("killed", loadingTween.current);
+    try {
+      sessionStorage.setItem("vv_preloader_seen", "1");
+    } catch {}
   };
   const loadingPercentRef = useRef<{ value: number }>({ value: 0 });
   useEffect(() => {
+    if (disabled) {
+      setIsLoading(false);
+      return;
+    }
+    try {
+      if (sessionStorage.getItem("vv_preloader_seen") === "1") {
+        setLoadingPercent(100);
+        setIsLoading(false);
+        return;
+      }
+      sessionStorage.setItem("vv_preloader_seen", "1");
+    } catch {}
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setLoadingPercent(100);
+      setIsLoading(false);
+      return;
+    }
     loadingTween.current = gsap.to(loadingPercentRef.current, {
       value: 100,
       duration: LOADING_TIME,
-      ease: "slow(0.7,0.7,false)",
+      ease: "power2.out",
       onUpdate: () => {
         setLoadingPercent(loadingPercentRef.current.value);
       },
       onComplete: () => {
         setIsLoading(false);
-        // observe: this change has not been observed for errors.
-        // window.scrollTo(0, 0);
       },
     });
-  }, []);
+    return () => {
+      loadingTween.current?.kill();
+    };
+  }, [disabled]);
 
   return (
     <preloaderContext.Provider

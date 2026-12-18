@@ -1,90 +1,194 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
-// @ts-ignore
-import { Splide, SplideSlide } from "@splidejs/react-splide";
-import "@splidejs/react-splide/css";
+import React, { useEffect, useMemo, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { getSkillLabel } from "@/data/skill-map";
+import { cn } from "@/lib/utils";
 
-function Page() {
-  const [projects, setProjects] = useState<any[]>([]);
+type ProjectItem = {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  live: string;
+  imageSrc?: string;
+  screenshots?: string[];
+  skills?: string[];
+};
+
+export default function ProjectsPage() {
+  const [projects, setProjects] = useState<ProjectItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [activeCategory, setActiveCategory] = useState("All");
 
-  useEffect(() => {
+  const loadProjects = React.useCallback(() => {
+    setLoading(true);
+    setError(false);
     fetch("/api/projects")
-      .then((r) => r.json())
-      .then((data) => {
-        if (Array.isArray(data) && data.length > 0) setProjects(data);
+      .then((r) => {
+        if (!r.ok) throw new Error("Failed");
+        return r.json();
       })
+      .then((data) => {
+        setProjects(Array.isArray(data) ? data : []);
+      })
+      .catch(() => setError(true))
       .finally(() => setLoading(false));
   }, []);
 
+  useEffect(() => {
+    loadProjects();
+  }, [loadProjects]);
+
+  const categories = useMemo(
+    () => ["All", ...Array.from(new Set(projects.map((p) => p.category).filter(Boolean)))],
+    [projects]
+  );
+
+  const filtered = useMemo(
+    () =>
+      activeCategory === "All"
+        ? projects
+        : projects.filter((p) => p.category === activeCategory),
+    [projects, activeCategory]
+  );
+
   return (
-    <div className="container mx-auto md:px-[50px] xl:px-[150px] text-zinc-300 h-full pb-24">
-      <h1 className="text-4xl mt-[100px] mb-[50px]">Projects</h1>
-      {loading ? (
-        <div className="flex justify-center items-center py-32">
-          <div className="w-8 h-8 border-2 border-zinc-600 border-t-white rounded-full animate-spin" />
+    <div className="container mx-auto px-4 md:px-10 xl:px-20 text-slate-800 dark:text-zinc-200 pt-28 pb-24">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <h1 className="text-4xl md:text-5xl font-display text-slate-900 dark:text-zinc-100">
+            Projects
+          </h1>
+          <p className="mt-2 text-sm text-slate-600 dark:text-zinc-400">
+            Production AI systems, multi-tenant SaaS platforms, and engineering case studies.
+          </p>
         </div>
+
+        {!loading && categories.length > 2 && (
+          <div className="flex flex-wrap gap-2">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                className={cn(
+                  "px-3 py-1.5 rounded-full text-xs font-medium border transition",
+                  activeCategory === cat
+                    ? "bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-black dark:border-white"
+                    : "bg-white/70 dark:bg-zinc-900/70 text-slate-700 dark:text-zinc-300 border-slate-300 dark:border-zinc-700 hover:border-slate-500"
+                )}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {loading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div
+              key={i}
+              className="h-[340px] rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-200/70 dark:bg-zinc-900/60 animate-pulse"
+            />
+          ))}
+        </div>
+      ) : error ? (
+        <div className="text-center py-20 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-950/70">
+          <p className="text-sm text-slate-600 dark:text-zinc-400 mb-4">
+            Unable to load projects right now.
+          </p>
+          <button
+            type="button"
+            onClick={loadProjects}
+            className="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-500 transition"
+          >
+            Retry
+          </button>
+        </div>
+      ) : filtered.length === 0 ? (
+        <p className="text-center py-20 text-sm text-slate-500 dark:text-zinc-400">
+          No projects match this filter.
+        </p>
       ) : (
-        <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-10 place-content-around">
-          {projects.map((project) => {
-            const slides: string[] =
-              Array.isArray(project.screenshots) && project.screenshots.length > 0
-                ? project.screenshots
-                : [project.imageSrc || "/assets/me.jpg"];
+        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filtered.map((project) => {
+            const cover =
+              project.imageSrc && !project.imageSrc.includes("default.png")
+                ? project.imageSrc
+                : project.screenshots?.[0] || "/assets/me.jpg";
+            const topSkills = (project.skills ?? []).slice(0, 4);
+            const remaining = Math.max((project.skills?.length ?? 0) - topSkills.length, 0);
+
             return (
               <li
                 key={project.id}
-                className="w-[300px] h-[400px] border-[.5px] rounded-md border-zinc-600 overflow-hidden"
-                style={{ backdropFilter: "blur(2px)" }}
+                className="group flex flex-col rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md overflow-hidden hover:border-indigo-500/50 transition"
               >
-                <div className="h-[200px]">
-                  <Splide
-                    options={{
-                      type: "loop",
-                      interval: 3000,
-                      autoplay: true,
-                      speed: 2000,
-                      perMove: 1,
-                      rewind: true,
-                      easing: "cubic-bezier(0.25, 1, 0.5, 1)",
-                      arrows: false,
+                <Link href={`/projects/${project.id}`} className="block relative aspect-video bg-zinc-900 overflow-hidden">
+                  <img
+                    src={cover}
+                    alt={project.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = "/assets/me.jpg";
                     }}
-                    aria-label={project.title}
-                  >
-                    {slides.map((src: string, idx: number) => (
-                      <SplideSlide key={`${project.id}-${idx}`}>
-                        <Image
-                          src={src}
-                          alt={project.title}
-                          className="w-[300px] h-[200px] rounded-md bg-zinc-900 object-cover"
-                          width={300}
-                          height={200}
-                          style={{ height: "200px" }}
-                          onError={(e) => {
-                            (e.target as HTMLImageElement).src = "/assets/me.jpg";
-                          }}
-                        />
-                      </SplideSlide>
-                    ))}
-                  </Splide>
-                </div>
-                <div className="p-4 text-zinc-300">
-                  <div className="text-xs text-indigo-400 mb-1">{project.category}</div>
-                  <h2 className="text-xl line-clamp-1">{project.title}</h2>
-                  <p className="mt-2 text-xs text-zinc-500 line-clamp-3">
+                  />
+                </Link>
+
+                <div className="p-5 flex flex-col flex-1">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1.5">
+                    {project.category}
+                  </div>
+                  <Link href={`/projects/${project.id}`}>
+                    <h2 className="text-lg font-semibold text-slate-900 dark:text-zinc-100 line-clamp-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
+                      {project.title}
+                    </h2>
+                  </Link>
+                  <p className="mt-2 text-xs text-slate-600 dark:text-zinc-400 line-clamp-3 leading-relaxed">
                     {project.description}
                   </p>
-                  {project.live && (
-                    <Link
-                      href={project.live}
-                      target="_blank"
-                      className="text-xs text-zinc-400 hover:text-white mt-2 inline-block underline"
-                    >
-                      Visit →
-                    </Link>
+
+                  {topSkills.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mt-4">
+                      {topSkills.map((sk) => (
+                        <span
+                          key={sk}
+                          className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300"
+                        >
+                          {getSkillLabel(sk)}
+                        </span>
+                      ))}
+                      {remaining > 0 && (
+                        <span className="text-[10px] font-mono px-1.5 py-0.5 text-slate-500 dark:text-zinc-500">
+                          +{remaining}
+                        </span>
+                      )}
+                    </div>
                   )}
+
+                  <div className="mt-auto pt-4 flex items-center justify-between gap-3 border-t border-slate-200/70 dark:border-zinc-800/70">
+                    <Link
+                      href={`/projects/${project.id}`}
+                      className="text-xs font-semibold text-slate-900 dark:text-zinc-100 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+                    >
+                      Case Study →
+                    </Link>
+                    {project.live && project.live !== "#" && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition"
+                      >
+                        Visit
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </li>
             );
@@ -94,5 +198,3 @@ function Page() {
     </div>
   );
 }
-
-export default Page;
