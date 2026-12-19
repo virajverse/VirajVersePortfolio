@@ -154,7 +154,7 @@ export type SkillCategory = {
 
 const ICON_CLS = "w-4 h-4";
 
-export const SKILL_MAP: Record<string, SkillChip> = {
+const RAW_SKILL_MAP: Record<string, SkillChip> = {
   // ── 1. Programming Languages ────────────────────────────────
   python:  { title: "Python",     bg: "black", fg: "white", icon: <SiPython /> },
   ts:      { title: "TypeScript", bg: "black", fg: "white", icon: <SiTypescript /> },
@@ -333,6 +333,27 @@ export const SKILL_MAP: Record<string, SkillChip> = {
   hardDrive:      { title: "Local Storage",     bg: "black", fg: "white", icon: <HardDrive className={ICON_CLS} /> },
   server:         { title: "Self-Hosted",       bg: "black", fg: "white", icon: <Server className={ICON_CLS} /> },
 };
+
+function markDecorativeIcon(icon: ReactNode): ReactNode {
+  if (!React.isValidElement(icon)) return icon;
+  if (icon.type === "img") {
+    return React.cloneElement(
+      icon as React.ReactElement<React.ImgHTMLAttributes<HTMLImageElement>>,
+      { alt: "", "aria-hidden": true }
+    );
+  }
+  return React.cloneElement(
+    icon as React.ReactElement<React.SVGAttributes<SVGElement>>,
+    { role: undefined, "aria-hidden": true }
+  );
+}
+
+export const SKILL_MAP: Record<string, SkillChip> = Object.fromEntries(
+  Object.entries(RAW_SKILL_MAP).map(([key, chip]) => [
+    key,
+    { ...chip, icon: markDecorativeIcon(chip.icon) },
+  ])
+);
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {

@@ -115,7 +115,7 @@ const HeroSection = () => {
                     aria-label="GitHub profile"
                   >
                     <Button variant={"outline"} size="icon" aria-label="GitHub">
-                      <SiGithub size={20} />
+                      <SiGithub size={20} role={undefined} aria-hidden="true" />
                     </Button>
                   </Link>
                   <Link
@@ -125,7 +125,7 @@ const HeroSection = () => {
                     aria-label="LinkedIn profile"
                   >
                     <Button variant={"outline"} size="icon" aria-label="LinkedIn">
-                      <SiLinkedin size={20} />
+                      <SiLinkedin size={20} role={undefined} aria-hidden="true" />
                     </Button>
                   </Link>
                 </div>

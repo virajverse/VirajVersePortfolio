@@ -12,22 +12,22 @@ const BUTTONS = [
   {
     name: "Github",
     href: config.social.github,
-    icon: <SiGithub size={"24"} color={"#fff"} />,
+    icon: <SiGithub size={"24"} color={"#fff"} role={undefined} aria-hidden="true" />,
   },
   {
     name: "LinkedIn",
     href: config.social.linkedin,
-    icon: <SiLinkedin size={"24"} color={"#fff"} />,
+    icon: <SiLinkedin size={"24"} color={"#fff"} role={undefined} aria-hidden="true" />,
   },
   {
     name: "Twitter",
     href: config.social.twitter,
-    icon: <SiTwitter size={"24"} color={"#fff"} />,
+    icon: <SiTwitter size={"24"} color={"#fff"} role={undefined} aria-hidden="true" />,
   },
   {
     name: "Instagram",
     href: config.social.instagram,
-    icon: <SiInstagram size={"24"} color={"#fff"} />,
+    icon: <SiInstagram size={"24"} color={"#fff"} role={undefined} aria-hidden="true" />,
   },
 ];
 
@@ -38,8 +38,8 @@ const SocialMediaButtons = () => {
     <div ref={ref} className="z-10">
       {show &&
         BUTTONS.map((button) => (
-          <Link href={button.href} key={button.name} target="_blank">
-            <Button variant={"ghost"}>{button.icon}</Button>
+          <Link href={button.href} key={button.name} target="_blank" aria-label={button.name}>
+            <Button variant={"ghost"} aria-label={button.name}>{button.icon}</Button>
           </Link>
         ))}
     </div>

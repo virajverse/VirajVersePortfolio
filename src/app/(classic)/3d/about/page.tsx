@@ -248,7 +248,10 @@ export default function Classic3DAboutPage() {
                           title={tool.name}
                           className="flex flex-col items-center justify-center gap-1.5 mx-1.5 p-3 border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 rounded-xl"
                         >
-                          {tool.icon}
+                          {React.cloneElement(
+                            tool.icon as React.ReactElement<React.SVGAttributes<SVGElement>>,
+                            { role: undefined, "aria-hidden": true }
+                          )}
                           <span className="text-[10px] font-medium text-slate-600 dark:text-zinc-400 truncate max-w-full">
                             {tool.name}
                           </span>
