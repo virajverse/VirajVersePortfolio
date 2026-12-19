@@ -1,9 +1,21 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
-import { isAdminAuthorized } from "@/lib/admin-auth";
+import { isAdminAuthorized, isSameOriginRequest } from "@/lib/admin-auth";
 import { supabaseAdmin } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
+
+function isSafeHttpOrRelativeUrl(value: string): boolean {
+  const v = value.trim();
+  if (!v) return true;
+  if (v.startsWith("/") && !v.startsWith("//")) return true;
+  try {
+    const parsed = new URL(v);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
 
 export async function GET() {
   try {
@@ -28,6 +40,9 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ error: "Forbidden origin" }, { status: 403 });
+  }
   if (!isAdminAuthorized(req)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -47,15 +62,35 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const rawLive = String(body.live || "").trim();
+  const rawGithub = body.github ? String(body.github).trim() : "";
+  const rawImageSrc = String(body.imageSrc || "").trim();
+  if (
+    !isSafeHttpOrRelativeUrl(rawLive) ||
+    !isSafeHttpOrRelativeUrl(rawGithub) ||
+    !isSafeHttpOrRelativeUrl(rawImageSrc)
+  ) {
+    return NextResponse.json(
+      { error: "URLs must use http://, https://, or a relative / path." },
+      { status: 400 }
+    );
+  }
+
+  const safeScreenshots = Array.isArray(body.screenshots)
+    ? body.screenshots
+        .map((s: unknown) => String(s ?? "").trim())
+        .filter((s: string) => s && isSafeHttpOrRelativeUrl(s))
+    : [];
+
   const payload = {
     id,
     title,
     category: String(body.category || "AI & Agents").trim(),
     description: String(body.description || "").trim(),
-    live,
-    github: body.github ? String(body.github).trim() : null,
-    imageSrc: String(body.imageSrc || "").trim(),
-    screenshots: Array.isArray(body.screenshots) ? body.screenshots : [],
+    live: rawLive,
+    github: rawGithub || null,
+    imageSrc: rawImageSrc,
+    screenshots: safeScreenshots,
     skills: Array.isArray(body.skills) ? body.skills : [],
     highlights: Array.isArray(body.highlights) ? body.highlights : [],
     order: Number.isFinite(Number(body.order)) ? Number(body.order) : 0,
@@ -79,6 +114,9 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ error: "Forbidden origin" }, { status: 403 });
+  }
   if (!isAdminAuthorized(req)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }

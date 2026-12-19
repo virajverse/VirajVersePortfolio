@@ -68,14 +68,36 @@ export function verifyAdminSessionToken(token?: string | null): boolean {
 }
 
 /**
- * Checks either signed HttpOnly session cookie or x-admin-token header against env.
+ * Strictly checks signed HttpOnly session cookie (no raw password header fallback).
  */
 export function isAdminAuthorized(req: NextRequest): boolean {
   const cookieToken = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
-  if (verifyAdminSessionToken(cookieToken)) return true;
+  return verifyAdminSessionToken(cookieToken);
+}
 
-  const headerToken = req.headers.get("x-admin-token") ?? "";
-  return verifyAdminPassword(headerToken);
+/**
+ * Defense-in-depth CSRF check: when browsers attach an Origin header on mutating
+ * requests, require it to match the current host.
+ */
+export function isSameOriginRequest(req: NextRequest): boolean {
+  const origin = req.headers.get("origin");
+  if (!origin) return true;
+
+  const expectedHost = (
+    req.headers.get("x-forwarded-host") ??
+    req.headers.get("host") ??
+    ""
+  )
+    .split(",")[0]
+    ?.trim()
+    .toLowerCase();
+
+  if (!expectedHost) return false;
+  try {
+    return new URL(origin).host.toLowerCase() === expectedHost;
+  } catch {
+    return false;
+  }
 }
 
 /**

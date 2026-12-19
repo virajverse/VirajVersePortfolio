@@ -1,5 +1,6 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import Script from "next/script";
 import {
   ArrowDown,
   ArrowLeft,
@@ -46,6 +47,9 @@ type ProjectForm = {
   order: number;
 };
 
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITEKEY ?? "";
+const ADMIN_TURNSTILE_ACTION = "admin-login";
+
 const EMPTY_FORM: ProjectForm = {
   id: "",
   title: "",
@@ -78,6 +82,59 @@ export default function AdminPage() {
 
   const [authed, setAuthed] = useState(false);
   const [pw, setPw] = useState("");
+  const [turnstileReady, setTurnstileReady] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [signingIn, setSigningIn] = useState(false);
+  const turnstileRef = useRef<HTMLDivElement>(null);
+  const widgetIdRef = useRef<string | null>(null);
+
+  const cleanupTurnstile = useCallback(() => {
+    if (widgetIdRef.current !== null && window.turnstile) {
+      try {
+        window.turnstile.remove(widgetIdRef.current);
+      } catch {
+        // Ignore teardown errors if DOM unmounted
+      }
+      widgetIdRef.current = null;
+    }
+    setTurnstileToken("");
+  }, []);
+
+  const resetTurnstile = useCallback(() => {
+    setTurnstileToken("");
+    if (widgetIdRef.current !== null && window.turnstile) {
+      try {
+        window.turnstile.reset(widgetIdRef.current);
+      } catch {
+        // Ignore reset failures
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.turnstile) {
+      setTurnstileReady(true);
+    }
+    return () => {
+      cleanupTurnstile();
+    };
+  }, [cleanupTurnstile]);
+
+  useEffect(() => {
+    if (!mounted || authed || !turnstileReady) return;
+    if (!turnstileRef.current || widgetIdRef.current !== null) return;
+    if (!window.turnstile || !TURNSTILE_SITE_KEY) return;
+
+    widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
+      sitekey: TURNSTILE_SITE_KEY,
+      action: ADMIN_TURNSTILE_ACTION,
+      theme: "light",
+      size: "flexible",
+      callback: (token: string) => setTurnstileToken(token),
+      "error-callback": () => setTurnstileToken(""),
+      "expired-callback": () => setTurnstileToken(""),
+    });
+  }, [mounted, authed, turnstileReady]);
 
   useEffect(() => {
     setMounted(true);
@@ -375,22 +432,37 @@ export default function AdminPage() {
   }
 
   async function handleAuthSubmit() {
+    if (!pw.trim()) {
+      showStatus("Enter your workspace password.", "error");
+      return;
+    }
+    if (!turnstileToken) {
+      showStatus("Complete the security check before signing in.", "error");
+      return;
+    }
+
+    setSigningIn(true);
     try {
       const res = await fetch("/api/admin/auth", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
-        body: JSON.stringify({ password: pw }),
+        body: JSON.stringify({ password: pw, turnstileToken }),
       });
       const data = await res.json();
       if (res.ok && data.authenticated) {
+        cleanupTurnstile();
         setAuthed(true);
         setPw("");
       } else {
+        resetTurnstile();
         showStatus(data.error || "Incorrect Password Credentials", "error");
       }
     } catch {
+      resetTurnstile();
       showStatus("Authentication request failed", "error");
+    } finally {
+      setSigningIn(false);
     }
   }
 
@@ -444,11 +516,20 @@ export default function AdminPage() {
               />
             </div>
 
+            <div ref={turnstileRef} className="min-h-[65px] flex justify-center" />
+            <Script
+              src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+              strategy="afterInteractive"
+              onLoad={() => setTurnstileReady(true)}
+            />
+
             <button
+              type="button"
+              disabled={signingIn || !turnstileToken}
               onClick={handleAuthSubmit}
-              className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl shadow-sm transition text-sm"
+              className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl shadow-sm transition text-sm"
             >
-              Sign In to Studio
+              {signingIn ? "Signing In..." : "Sign In to Studio"}
             </button>
           </div>
 

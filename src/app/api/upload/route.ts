@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import sharp from "sharp";
-import { isAdminAuthorized } from "@/lib/admin-auth";
+import { isAdminAuthorized, isSameOriginRequest } from "@/lib/admin-auth";
 import { supabaseAdmin } from "@/lib/supabase";
 
 const STORAGE_BUCKET = "media";
@@ -52,6 +52,9 @@ async function optimizeImageToWebp(
 
 export async function POST(req: NextRequest) {
   try {
+    if (!isSameOriginRequest(req)) {
+      return NextResponse.json({ error: "Forbidden origin" }, { status: 403 });
+    }
     if (!isAdminAuthorized(req)) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
