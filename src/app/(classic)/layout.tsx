@@ -8,6 +8,15 @@ export const metadata: Metadata = {
   title: `${config.author} | Interactive 3D Resume`,
   description: config.description.short,
   robots: { index: false, follow: true },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+      { url: "/icon.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: ["/favicon.ico"],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 const inter = Inter({
