@@ -395,13 +395,13 @@ export default function WorkShowcase({
                 }}
                 className="group grid grid-cols-12 items-center gap-4 py-6 px-3 border-b border-black/[0.1] dark:border-white/[0.1] hover:bg-white dark:hover:bg-zinc-900/80 transition-colors will-change-transform"
               >
-                <span className="col-span-1 font-mono tabular-nums text-xs text-zinc-400">
+                <span className="col-span-1 font-mono tabular-nums text-xs text-zinc-600 dark:text-zinc-400">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
                 <span className="col-span-6 font-display font-semibold text-xl tracking-tight text-zinc-950 dark:text-zinc-50 group-hover:translate-x-1 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-all truncate">
                   {project.title}
                 </span>
-                <span className="col-span-3 text-xs font-medium text-zinc-500 dark:text-zinc-400 truncate">
+                <span className="col-span-3 text-xs font-medium text-zinc-600 dark:text-zinc-400 truncate">
                   {lens === "specs" && specs ? specs[0] : project.category}
                 </span>
                 <span className="col-span-2 flex items-center justify-end gap-1 text-xs font-medium text-zinc-600 dark:text-zinc-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400">

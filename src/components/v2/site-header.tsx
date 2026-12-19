@@ -113,7 +113,7 @@ export default function SiteHeader() {
           <button
             type="button"
             onClick={togglePalette}
-            aria-label="Open command palette"
+            aria-label="Ctrl K, open command palette"
             className="hidden sm:inline-flex items-center gap-2 h-10 px-3 rounded-full border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs text-zinc-500 dark:text-zinc-400 transition"
           >
             <Search className="w-3.5 h-3.5" />

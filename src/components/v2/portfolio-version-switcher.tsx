@@ -12,7 +12,6 @@ export default function PortfolioVersionSwitcher() {
   return (
     <a
       href="/3d"
-      aria-label="Switch to interactive 3D version of portfolio"
       className="hidden md:inline-flex fixed bottom-5 left-5 z-30 items-center gap-2.5 pl-2 pr-3.5 py-2 rounded-full bg-white/92 dark:bg-zinc-900/92 backdrop-blur-md border border-black/[0.09] dark:border-white/[0.12] shadow-[0_8px_28px_rgba(15,23,42,0.10)] hover:border-indigo-500/60 hover:-translate-y-0.5 transition-all group"
     >
       <span className="w-8 h-8 rounded-full bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 flex items-center justify-center shrink-0 group-hover:bg-indigo-600 dark:group-hover:bg-indigo-500 dark:group-hover:text-white transition-colors">
