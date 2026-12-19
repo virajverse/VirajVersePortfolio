@@ -66,6 +66,12 @@ export default function SiteFooter() {
           >
             Projects
           </Link>
+          <Link
+            href="/sitemap"
+            className="text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition"
+          >
+            Sitemap
+          </Link>
           <div className="flex items-center gap-1.5 pl-2 border-l border-black/10 dark:border-white/10">
             <a
               href={config.social.github}

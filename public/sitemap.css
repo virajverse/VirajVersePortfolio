@@ -1,0 +1,111 @@
+/* Pure CSS stylesheet for /sitemap.xml - works natively in modern browsers (no XSLT, no extensions). */
+urlset {
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+  background: #fafafa;
+  color: #09090b;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+  line-height: 1.5;
+}
+
+urlset::before {
+  content: "VirajVerse Portfolio  ·  XML Sitemap  (Valid Sitemap 0.9 for Google, Bing & AI crawlers. Human view at /sitemap)";
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #09090b;
+  background: #ffffff;
+  border: 1px solid rgba(9, 9, 11, 0.09);
+  border-left: 4px solid #4f46e5;
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(9, 9, 11, 0.03);
+}
+
+url {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) 210px 90px 70px;
+  gap: 8px 16px;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid rgba(9, 9, 11, 0.08);
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 3px rgba(9, 9, 11, 0.03);
+}
+
+url:hover {
+  border-color: rgba(79, 70, 229, 0.45);
+  background: #fafbff;
+}
+
+loc {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3730a3;
+  word-break: break-all;
+}
+
+lastmod {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: #52525b;
+}
+
+lastmod::before {
+  content: "UPDATED  ";
+  font-size: 10px;
+  font-weight: 700;
+  color: #a1a1aa;
+}
+
+changefreq {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+  text-align: center;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+priority {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  color: #3730a3;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+priority::before {
+  content: "P ";
+  font-size: 10px;
+  color: #6366f1;
+}
+
+@media (max-width: 720px) {
+  url {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  changefreq,
+  priority {
+    width: fit-content;
+  }
+}
