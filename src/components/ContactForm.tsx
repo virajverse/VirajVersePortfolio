@@ -31,7 +31,7 @@ const ContactForm = () => {
       const data = await res.json();
       if (!res.ok || data.error) throw new Error(data.error || "Failed to send message.");
 
-      // Also try to send email (optional — won't block success if Resend fails)
+      // Also try to send email (optional: won't block success if Resend fails)
       try {
         await fetch("/api/send", {
           method: "POST",
@@ -69,20 +69,22 @@ const ContactForm = () => {
         </div>
 
         <div className="space-y-2">
-          <h3 className="text-2xl font-black text-white tracking-tight">Thank You! 🎉</h3>
-          <p className="text-zinc-400 text-sm max-w-xs leading-relaxed">
-            Your message has been received. I&apos;ll get back to you as soon as possible!
+          <h3 className="text-2xl font-display font-bold text-zinc-900 dark:text-white tracking-tight">
+            Message Received
+          </h3>
+          <p className="text-zinc-600 dark:text-zinc-400 text-sm max-w-xs leading-relaxed">
+            Thanks for reaching out. I&apos;ll get back to you as soon as possible.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 bg-zinc-900/60 border border-zinc-800/80 rounded-xl px-4 py-2.5 text-xs text-zinc-500 font-mono">
-          <Mail className="w-3.5 h-3.5 text-emerald-400" />
-          Message saved & delivered
+        <div className="flex items-center gap-2 bg-zinc-100 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-2.5 text-xs text-zinc-600 dark:text-zinc-400 font-mono">
+          <Mail className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+          Saved to inbox
         </div>
 
         <button
           onClick={() => setSubmitted(false)}
-          className="text-xs text-zinc-500 hover:text-zinc-300 underline underline-offset-4 transition-colors"
+          className="text-xs text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 underline underline-offset-4 transition-colors"
         >
           Send another message
         </button>
@@ -138,20 +140,19 @@ const ContactForm = () => {
 
       <Button
         disabled={loading}
-        className="bg-gradient-to-br relative group/btn from-black dark:from-zinc-900 dark:to-zinc-900 to-neutral-600 block dark:bg-zinc-800 w-full text-white rounded-md h-10 font-medium shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:shadow-[0px_1px_0px_0px_var(--zinc-800)_inset,0px_-1px_0px_0px_var(--zinc-800)_inset]"
+        className="w-full h-11 rounded-xl bg-zinc-900 hover:bg-indigo-600 dark:bg-white dark:hover:bg-indigo-500 dark:hover:text-white text-white dark:text-zinc-950 font-semibold text-sm transition"
         type="submit"
       >
         {loading ? (
           <div className="flex items-center justify-center">
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            <p>Sending...</p>
+            <span>Sending...</span>
           </div>
         ) : (
           <div className="flex items-center justify-center">
-            Send Message <ChevronRight className="w-4 h-4 ml-4" />
+            Send Message <ChevronRight className="w-4 h-4 ml-2" />
           </div>
         )}
-        <BottomGradient />
       </Button>
     </form>
   );

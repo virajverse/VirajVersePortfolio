@@ -3,6 +3,7 @@ import "@/app/globals.css";
 
 export const metadata: Metadata = {
   title: "Admin Studio | VirajVerse Portfolio",
+  robots: { index: false, follow: false },
 };
 
 // Clean Light Theme SaaS layout dedicated strictly to /admin

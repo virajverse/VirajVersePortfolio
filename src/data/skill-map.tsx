@@ -242,7 +242,7 @@ export const SKILL_MAP: Record<string, SkillChip> = {
     title: "OpenAI",
     bg: "black",
     fg: "white",
-    icon: <img src="/assets/icons/openai-svgrepo-com_white.svg" alt="OpenAI" className="w-4 h-4" />,
+    icon: <img src="/assets/icons/openai-svgrepo-com_white.svg" alt="OpenAI" className="w-4 h-4 invert dark:invert-0" />,
   },
   anthropic:  { title: "Anthropic",   bg: "black", fg: "white", icon: <SiAnthropic /> },
   gemini:     { title: "Gemini AI",   bg: "black", fg: "white", icon: <SiGooglegemini /> },

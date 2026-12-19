@@ -11,10 +11,13 @@ if (!supabaseUrl || !supabaseAnonKey || !supabaseServiceKey) {
 // Anon client for safe client-side actions
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
-// Admin client for backend updates (bypasses Row-Level Security)
+// Admin client for backend updates (bypasses Row-Level Security, never cached by Next.js fetch cache)
 export const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey, {
   auth: {
     persistSession: false,
     autoRefreshToken: false,
+  },
+  global: {
+    fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }),
   },
 });

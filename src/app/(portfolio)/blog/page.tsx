@@ -5,9 +5,11 @@ import { ArrowRight, BookOpen } from "lucide-react";
 import { config } from "@/data/config";
 
 export const metadata: Metadata = {
-  title: `Writing — ${config.author}`,
+  title: "Writing",
   description:
     "Engineering notes on AI agents, MCP architectures, multi-tenant SaaS, and production systems.",
+  alternates: { canonical: "/blog" },
+  robots: { index: false, follow: true },
 };
 
 export default function BlogPage() {
@@ -21,7 +23,7 @@ export default function BlogPage() {
           Engineering Notes Soon
         </h1>
         <p className="mt-3 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          Deep-dive writeups on MCP browser bridges, multi-tenant RLS, and AI orchestration pipelines are being prepared. In the meantime, explore the shipped case studies.
+          Deep-dive writeups on MCP browser bridges, multi-tenant RLS, and multi-provider AI pipelines are being prepared. In the meantime, explore the shipped case studies.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link

@@ -13,13 +13,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   try {
-    const { data } = await supabaseAdmin.from("projects").select("id");
+    const { data } = await supabaseAdmin
+      .from("projects")
+      .select("id, createdAt");
+
     const projectRoutes: MetadataRoute.Sitemap = (data ?? []).map((p) => ({
       url: `${config.site}/projects/${p.id}`,
-      lastModified: new Date(),
+      lastModified: p.createdAt ? new Date(p.createdAt) : new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     }));
+
     return [...staticRoutes, ...projectRoutes];
   } catch {
     return staticRoutes;

@@ -1,30 +1,37 @@
-"use client";
-
 import React from "react";
-import SmoothScroll from "@/components/smooth-scroll";
-import { cn } from "@/lib/utils";
-import AnimatedBackground from "@/components/animated-background";
-import SkillsSection from "@/components/sections/skills";
-import ProjectsSection from "@/components/sections/projects";
-import ContactSection from "@/components/sections/contact";
-import HeroSection from "@/components/sections/hero";
+import Hero from "@/components/v2/hero";
+import WorkShowcase from "@/components/v2/work-showcase";
+import CapabilitiesBento from "@/components/v2/capabilities-bento";
+import ExperienceBand from "@/components/v2/experience-band";
+import ContactCta from "@/components/v2/contact-cta";
+import { PortfolioProject } from "@/components/v2/types";
+import { supabaseAdmin } from "@/lib/supabase";
 
-function MainPage() {
-  return (
-    <>
-      <SmoothScroll>
-        <main className={cn("bg-slate-100 dark:bg-transparent")}>
-          <div className="top-0 z-0 fixed w-full h-screen">
-            <AnimatedBackground />
-          </div>
-          <HeroSection />
-          <SkillsSection />
-          <ProjectsSection />
-          <ContactSection />
-        </main>
-      </SmoothScroll>
-    </>
-  );
+export const dynamic = "force-dynamic";
+
+async function loadProjects(): Promise<PortfolioProject[]> {
+  try {
+    const { data, error } = await supabaseAdmin
+      .from("projects")
+      .select("id,title,category,description,live,github,imageSrc,screenshots,skills,order")
+      .order("order", { ascending: true });
+    if (error || !data) return [];
+    return data as PortfolioProject[];
+  } catch {
+    return [];
+  }
 }
 
-export default MainPage;
+export default async function HomePage() {
+  const projects = await loadProjects();
+
+  return (
+    <main className="bg-[var(--canvas)]">
+      <Hero projectCount={projects.length} />
+      <WorkShowcase projects={projects} />
+      <CapabilitiesBento />
+      <ExperienceBand />
+      <ContactCta />
+    </main>
+  );
+}

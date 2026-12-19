@@ -103,7 +103,7 @@ const HeroSection = () => {
                   </Link>
                 </div>
                 <div className="md:self-start flex gap-3">
-                  <Link href="/contact">
+                  <Link href="/3d/contact">
                     <Button variant={"outline"} className="block w-full overflow-hidden">
                       Contact
                     </Button>

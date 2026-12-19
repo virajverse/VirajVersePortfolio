@@ -1,0 +1,51 @@
+import type { Metadata } from "next";
+import { Inter, Archivo_Black } from "next/font/google";
+import "@/app/globals.css";
+import { ThemeProvider } from "@/components/theme-provider";
+import { config } from "@/data/config";
+
+export const metadata: Metadata = {
+  title: `${config.author} | Interactive 3D Resume`,
+  description: config.description.short,
+  robots: { index: false, follow: true },
+};
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const archivoBlack = Archivo_Black({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-display",
+  display: "swap",
+});
+
+// Isolated dark-theme root layout for /3d so visiting it never alters the v2 light theme preference.
+export default function ClassicLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${archivoBlack.variable} dark classic-3d`}
+    >
+      <body className="font-sans antialiased bg-background text-foreground">
+        <ThemeProvider
+          attribute="class"
+          storageKey="virajverse-3d-theme"
+          defaultTheme="dark"
+          enableSystem={false}
+          disableTransitionOnChange
+        >
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}

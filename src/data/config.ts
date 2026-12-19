@@ -1,9 +1,9 @@
 const config = {
   title: "VirajVerse Portfolio",
   description: {
-    long: "Explore the portfolio of Viraj Srivastav — AI Systems Engineer, Full-Stack Developer, and Co-founder of Taliyo Technologies. Specialized in building production-grade AI systems, SaaS platforms, multi-provider LLM orchestration, RAG pipelines, and real-time web applications using React, Next.js, Node.js, Python, and Supabase.",
+    long: "Portfolio of Viraj Srivastav, Lead Full Stack Developer at Taliyo Technologies and AI Systems Engineer. Building production SaaS platforms, multi-provider LLM routing and failover, RAG pipelines, and web applications with React, Next.js, Node.js, Python, FastAPI, NestJS, and Supabase.",
     short:
-      "Portfolio of Viraj Srivastav — AI Systems Engineer & Full-Stack Developer building intelligent software and scalable digital products.",
+      "Portfolio of Viraj Srivastav, Lead Full Stack Developer and AI Systems Engineer building production SaaS platforms, APIs, and AI agent tools.",
   },
   keywords: [
     "Viraj Srivastav",
@@ -24,12 +24,11 @@ const config = {
     "Node.js",
     "web development",
     "AI applications",
-    "digital products",
+    "SaaS platforms",
     "Delhi developer",
   ],
   author: "Viraj Srivastav",
   email: "virajsrivastav016@gmail.com",
-  phone: "+91-7042793133",
   resume: "https://drive.google.com/file/d/12j4AHrb8mpzjUR-Qo075W-Vnt-MoQ2Ed/view?usp=sharing",
   site: "https://virajverseportfolio.vercel.app",
 

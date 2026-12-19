@@ -285,8 +285,10 @@ const AnimatedBackground = () => {
   const router = useRouter();
   //reveal keycaps
   useEffect(() => {
-    const hash = activeSection === "hero" ? "#" : `#${activeSection}`;
-    router.push("/" + hash, { scroll: false });
+    const hash = activeSection === "hero" ? "" : `#${activeSection}`;
+    if (typeof window !== "undefined") {
+      window.history.replaceState(null, "", `${window.location.pathname}${hash}`);
+    }
     if (!splineApp || isLoading || keyboardRevealed) return;
     revealKeyCaps();
   }, [splineApp, isLoading, activeSection]);

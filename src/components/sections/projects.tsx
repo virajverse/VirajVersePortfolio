@@ -236,7 +236,7 @@ function buildProject(p: any): Project {
 
           <div className="flex flex-wrap justify-center gap-3 mb-6">
             <Link
-              href={`/projects/${p.id}`}
+              href={`/3d/projects/${p.id}`}
               className="inline-flex items-center gap-1.5 border border-slate-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-100 text-sm px-4 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-zinc-800 transition"
             >
               Full Case Study
@@ -503,7 +503,7 @@ const ProjectsSection = () => {
                 </h2>
               </Link>
               <Link
-                href="/projects"
+                href="/3d/projects"
                 className="mb-2 text-xs font-medium text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white underline underline-offset-4 transition"
               >
                 View all ({projects.length}) →
@@ -570,7 +570,7 @@ const Modall = ({ project }: { project: Project }) => {
         <ModalTrigger className="bg-transparent flex justify-center w-full h-full relative z-10 px-0">
           <PinContainer
             title={cleanLiveUrl}
-            href={project.live && project.live !== "#" ? project.live : `/projects/${project.id}`}
+            href={project.live && project.live !== "#" ? project.live : `/3d/projects/${project.id}`}
             containerClassName="w-full h-full flex items-center justify-center"
           >
             <div className="relative w-[min(340px,82vw)] h-[220px] rounded-xl overflow-hidden border border-zinc-800/80 bg-zinc-900 flex-shrink-0">
@@ -609,7 +609,7 @@ const Modall = ({ project }: { project: Project }) => {
           </ModalContent>
           <ModalFooter className="gap-3">
             <Link
-              href={`/projects/${project.id}`}
+              href={`/3d/projects/${project.id}`}
               className="inline-flex items-center justify-center px-4 py-1.5 rounded-md border border-slate-300 dark:border-zinc-700 text-sm text-slate-800 dark:text-zinc-100 hover:bg-slate-200 dark:hover:bg-zinc-800 transition"
             >
               Case Study

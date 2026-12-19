@@ -67,18 +67,6 @@ const SkillsSection = () => {
             </div>
           ))}
         </div>
-
-        {/* Screen-reader & quick-scan pill bar on desktop (compact, never blocks 3D keyboard) */}
-        <div className="sr-only md:not-sr-only hidden md:flex flex-wrap justify-center gap-1.5 max-w-4xl mx-auto mt-4">
-          {CORE_GROUPS.flatMap((g) => g.items.slice(0, 4)).map((item) => (
-            <span
-              key={item}
-              className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/60 dark:bg-zinc-900/60 border border-slate-300/60 dark:border-zinc-700/60 text-slate-700 dark:text-zinc-300 backdrop-blur-sm"
-            >
-              {item}
-            </span>
-          ))}
-        </div>
       </div>
     </section>
   );

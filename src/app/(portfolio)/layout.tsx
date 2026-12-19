@@ -1,78 +1,171 @@
-import type { Metadata } from "next";
-import { Inter, Archivo_Black } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "@/app/globals.css";
-import Particles from "@/components/Particles";
 import { ThemeProvider } from "@/components/theme-provider";
-import Header from "@/components/header/header";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Footer from "@/components/footer/footer";
-import Script from "next/script";
-import Preloader from "@/components/preloader";
-import EasterEggs from "@/components/easter-eggs";
+import MotionProvider from "@/components/v2/motion/motion-provider";
+import OpeningCurtain from "@/components/v2/motion/opening-curtain";
+import ScrollProgress from "@/components/v2/motion/scroll-progress";
+import CommandPalette from "@/components/v2/command-palette";
+import SectionIndicator from "@/components/v2/section-indicator";
+import PortfolioVersionSwitcher from "@/components/v2/portfolio-version-switcher";
+import SiteHeader from "@/components/v2/site-header";
+import SiteFooter from "@/components/v2/site-footer";
 import { config } from "@/data/config";
-import SocketContextProvider from "@/contexts/socketio";
-import RemoteCursors from "@/components/realtime/remote-cursors";
-import ElasticCursor from "@/components/ui/ElasticCursor";
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
-  title: config.title,
+  metadataBase: new URL(config.site),
+  title: {
+    default: `${config.author} | Lead Full Stack Developer & AI Systems Engineer`,
+    template: `%s | ${config.author}`,
+  },
   description: config.description.long,
   keywords: config.keywords,
-  authors: [{ name: config.author }],
+  applicationName: "VirajVerse Portfolio",
+  authors: [{ name: config.author, url: config.site }],
+  creator: config.author,
+  publisher: config.author,
+  category: "technology",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: config.title,
-    description: config.description.short,
+    type: "website",
+    locale: "en_IN",
     url: config.site,
+    siteName: "VirajVerse Portfolio",
+    title: `${config.author} | Lead Full Stack Developer & AI Systems Engineer`,
+    description: config.description.short,
     images: [
       {
-        url: config.ogImg,
+        url: "/assets/seo/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Viraj Srivastav — AI Systems Engineer & Full-Stack Developer",
+        alt: "Viraj Srivastav | Lead Full Stack Developer & AI Systems Engineer",
       },
     ],
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: config.title,
+    creator: "@fearless_devx",
+    title: `${config.author} | Lead Full Stack Developer & AI Systems Engineer`,
     description: config.description.short,
-    images: [config.ogImg],
+    images: ["/assets/seo/og-image.png"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  icons: {
+    icon: "/icon.png",
+    apple: "/icon.png",
+  },
+  verification: {
+    google: "Q9OWA222XCXGIXpxBySFscrdZg8dJHFg1O_ogmKbxTY",
   },
 };
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
 });
 
-const archivoBlack = Archivo_Black({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["500", "600", "700"],
   variable: "--font-display",
+  display: "swap",
 });
 
-const personJsonLd = {
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: config.author,
-  url: config.site,
-  email: `mailto:${config.email}`,
-  jobTitle: "AI Systems Engineer & Full-Stack Developer",
-  worksFor: {
-    "@type": "Organization",
-    name: "Taliyo Technologies",
-    url: "https://taliyotechnologies.com",
-  },
-  sameAs: [
-    config.social.github,
-    config.social.linkedin,
-    config.social.twitter,
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${config.site}/#person`,
+      name: config.author,
+      url: config.site,
+      image: `${config.site}/assets/logo.png`,
+      email: `mailto:${config.email}`,
+      jobTitle: "Lead Full Stack Developer & AI Systems Engineer",
+      homeLocation: {
+        "@type": "Place",
+        name: "Delhi, India",
+      },
+      worksFor: [
+        {
+          "@type": "Organization",
+          name: "Taliyo Technologies",
+          url: "https://taliyotechnologies.com",
+        },
+        {
+          "@type": "Organization",
+          name: "Jupsoft Systems",
+        },
+      ],
+      knowsAbout: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Python",
+        "FastAPI",
+        "NestJS",
+        "PostgreSQL",
+        "Supabase",
+        "Redis",
+        "Multi-Tenant SaaS",
+        "Model Context Protocol (MCP)",
+        "AI Agents",
+        "Docker",
+        "AWS",
+      ],
+      sameAs: [
+        config.social.github,
+        config.social.linkedin,
+        config.social.twitter,
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${config.site}/#website`,
+      url: config.site,
+      name: "VirajVerse Portfolio",
+      description: config.description.short,
+      publisher: { "@id": `${config.site}/#person` },
+      inLanguage: "en-IN",
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${config.site}/#profilepage`,
+      url: config.site,
+      name: `${config.author} | Portfolio`,
+      mainEntity: { "@id": `${config.site}/#person` },
+    },
   ],
 };
 
@@ -82,44 +175,37 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${archivoBlack.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        {process.env.UMAMI_DOMAIN && process.env.UMAMI_SITE_ID && (
-          <Script
-            defer
-            src={process.env.UMAMI_DOMAIN}
-            data-website-id={process.env.UMAMI_SITE_ID}
-          ></Script>
-        )}
-        {/* <Analytics /> */}
       </head>
-      <body className="font-sans antialiased">
+      <body className="font-sans antialiased min-h-screen flex flex-col bg-[var(--canvas)] text-[var(--ink)] selection:bg-indigo-600/15 selection:text-indigo-700 dark:selection:bg-indigo-400/25 dark:selection:text-indigo-200">
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
+          enableSystem={false}
           disableTransitionOnChange
         >
-          <Particles
-            className="fixed inset-0 -z-10 animate-fade-in"
-            quantity={100}
-          />
-          <Preloader>
-            <SocketContextProvider>
-              <RemoteCursors />
-              <ElasticCursor />
-              <TooltipProvider>
-                <Header />
-                {children}
-                <Footer />
-              </TooltipProvider>
-            </SocketContextProvider>
-            <Toaster />
-            <EasterEggs />
-          </Preloader>
+          <MotionProvider>
+            <ScrollProgress />
+            <OpeningCurtain />
+            <CommandPalette />
+            <TooltipProvider>
+              <SiteHeader />
+              <div className="flex-1">{children}</div>
+              <SiteFooter />
+            </TooltipProvider>
+            <SectionIndicator />
+            <PortfolioVersionSwitcher />
+          </MotionProvider>
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>

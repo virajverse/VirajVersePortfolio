@@ -1,0 +1,38 @@
+# Viraj Srivastav | VirajVerse Portfolio
+
+> Lead Full Stack Developer at Taliyo Technologies and AI Systems Engineer based in Delhi, India. Builds multi-tenant SaaS platforms, Model Context Protocol (MCP) tool servers, multi-provider LLM pipelines, and fast web products.
+
+## Key Pages
+- Home: https://virajverseportfolio.vercel.app/
+- All Projects: https://virajverseportfolio.vercel.app/projects
+- About & Experience: https://virajverseportfolio.vercel.app/about
+- Contact: https://virajverseportfolio.vercel.app/contact
+
+## Experience
+- **Taliyo Technologies** | Lead Full Stack Developer (Full-time)
+  6-app SaaS ecosystem covering storefront, operations admin, digital store, store admin, centralized SSO, and accounts dashboard.
+- **Jupsoft Systems** | Full-Stack & AI Systems Engineer
+  Production platforms covering multi-tenant headless CMS, link telemetry, EdTech marketplace, AI newsroom, and AI CRM.
+
+## Shipped Case Studies
+- [Taliyo Complete Ecosystem (6 Apps)](https://virajverseportfolio.vercel.app/projects/taliyo-complete-ecosystem)
+- [Blogary: Multi-Tenant Headless CMS Platform](https://virajverseportfolio.vercel.app/projects/blogary-multi-tenant-cms)
+- [Shortly: Multi-Tenant Link Management & Telemetry Engine](https://virajverseportfolio.vercel.app/projects/shortly-link-telemetry)
+- [SpectraBrowser MCP & Infinity-Scraper](https://virajverseportfolio.vercel.app/projects/spectra-browser-infinity-scraper)
+- [EzyAdmission: Full-Stack K-12 School Discovery & Admission Marketplace](https://virajverseportfolio.vercel.app/projects/ezyadmission-edtech-platform)
+- [LeadHunt AI CRM & Outreach Agent](https://virajverseportfolio.vercel.app/projects/leadhunt-ai-crm-agent)
+- [Taliyo Neural 3D UI](https://virajverseportfolio.vercel.app/projects/taliyo-neural-3d-ui)
+- [PopWave Autonomous AI Newsroom & Digital Publishing Engine](https://virajverseportfolio.vercel.app/projects/popwave-ai-article-writer)
+- [Taliyo Creative Intelligence (DesignOS)](https://virajverseportfolio.vercel.app/projects/taliyo-creative-intelligence)
+- [Verse Steering Wheel CV](https://virajverseportfolio.vercel.app/projects/verse-steering-wheel-cv)
+
+## Core Stack
+- AI & Agents: MCP, OpenAI, NVIDIA NIM, Gemini AI, Groq, Ollama, ONNX, MediaPipe
+- Backend & APIs: Python, FastAPI, TypeScript, NestJS, Node.js, Express.js, Fastify, Prisma, SQLAlchemy
+- Frontend & Mobile: Next.js, React, Vite, Tailwind CSS, Expo, React Native, Three.js
+- Data & Cloud: PostgreSQL, Supabase, Redis, Upstash Redis, MongoDB, SQLite, AWS (S3, SES, CloudWatch), Docker, Nginx, PM2, Vercel, GitHub Actions
+
+## Contact
+- Email: virajsrivastav016@gmail.com
+- LinkedIn: https://linkedin.com/in/viraj-srivastav
+- GitHub: https://github.com/virajverse

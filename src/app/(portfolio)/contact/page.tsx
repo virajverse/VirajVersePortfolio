@@ -1,90 +1,67 @@
 import type { Metadata } from "next";
-import React from "react";
-import { Mail, Phone } from "lucide-react";
+import ContactCta from "@/components/v2/contact-cta";
+import ProtectedPhone from "@/components/v2/protected-phone";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import ContactForm from "@/components/ContactForm";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { config } from "@/data/config";
 
 export const metadata: Metadata = {
-  title: `Contact — ${config.author}`,
+  title: "Contact",
   description:
-    "Get in touch with Viraj Srivastav for AI systems engineering, SaaS architecture, and full-stack product builds.",
+    "Reach Viraj Srivastav for AI systems engineering, SaaS architecture, and full-stack product builds.",
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    title: `Contact | ${config.author}`,
+    description:
+      "Open to AI systems roles, full-stack product engineering, and technical collaborations.",
+    url: `${config.site}/contact`,
+    images: [{ url: "/assets/seo/og-image.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Contact | ${config.author}`,
+    description:
+      "Open to AI systems roles, full-stack product engineering, and technical collaborations.",
+    images: ["/assets/seo/og-image.png"],
+  },
 };
 
 export default function ContactPage() {
   return (
-    <section className="min-h-screen pt-28 pb-20 px-4 max-w-4xl mx-auto">
-      <div className="text-center mb-10">
-        <h1 className="text-4xl md:text-6xl font-display tracking-tight text-slate-900 dark:text-zinc-100">
-          Let&apos;s Work Together
-        </h1>
-        <p className="mt-3 text-sm md:text-base text-slate-600 dark:text-zinc-400 max-w-xl mx-auto">
-          Available for AI agent systems, multi-tenant SaaS architecture, and full-stack product engineering.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="md:col-span-2 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-slate-200 dark:border-zinc-800">
-          <CardHeader>
-            <CardTitle className="text-2xl">Send a Message</CardTitle>
-            <CardDescription>
-              Messages are stored directly in my inbox — or email{" "}
-              <a
-                href={`mailto:${config.email}`}
-                className="font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
-              >
-                {config.email}
-              </a>
-              .
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ContactForm />
-          </CardContent>
-        </Card>
-
-        <Card className="bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-slate-200 dark:border-zinc-800 h-fit">
-          <CardHeader>
-            <CardTitle className="text-lg">Direct Channels</CardTitle>
-            <CardDescription>Reach me fastest on these links.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3 text-sm">
-            <a
-              href={`mailto:${config.email}`}
-              className="flex items-center gap-3 p-3 rounded-lg border border-slate-200 dark:border-zinc-800 hover:border-indigo-500/60 transition"
-            >
-              <Mail className="w-4 h-4 text-indigo-500 shrink-0" />
-              <span className="truncate">{config.email}</span>
-            </a>
-            <a
-              href={`tel:${config.phone.replace(/[^+\d]/g, "")}`}
-              className="flex items-center gap-3 p-3 rounded-lg border border-slate-200 dark:border-zinc-800 hover:border-indigo-500/60 transition"
-            >
-              <Phone className="w-4 h-4 text-indigo-500 shrink-0" />
-              <span className="tabular-nums">{config.phone}</span>
-            </a>
-            <a
-              href={config.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 p-3 rounded-lg border border-slate-200 dark:border-zinc-800 hover:border-indigo-500/60 transition"
-            >
-              <FaLinkedin className="w-4 h-4 text-indigo-500 shrink-0" />
-              <span>LinkedIn</span>
-            </a>
-            <a
-              href={config.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 p-3 rounded-lg border border-slate-200 dark:border-zinc-800 hover:border-indigo-500/60 transition"
-            >
-              <FaGithub className="w-4 h-4 text-indigo-500 shrink-0" />
-              <span>GitHub</span>
-            </a>
-          </CardContent>
-        </Card>
-      </div>
-    </section>
+    <main className="bg-[var(--canvas)] min-h-[82vh]">
+      <ContactCta />
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-20 -mt-8">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <ProtectedPhone variant="card" />
+          <a
+            href={config.social.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-3 p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-black/[0.08] dark:border-white/[0.09] hover:border-indigo-500/50 transition"
+          >
+            <FaLinkedin className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+            <div>
+              <div className="text-[11px] font-mono text-zinc-500">LinkedIn</div>
+              <div className="text-sm font-medium text-zinc-950 dark:text-zinc-100">
+                in/viraj-srivastav
+              </div>
+            </div>
+          </a>
+          <a
+            href={config.social.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-3 p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-black/[0.08] dark:border-white/[0.09] hover:border-indigo-500/50 transition"
+          >
+            <FaGithub className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+            <div>
+              <div className="text-[11px] font-mono text-zinc-500">GitHub</div>
+              <div className="text-sm font-medium text-zinc-950 dark:text-zinc-100">
+                @virajverse
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
   );
 }

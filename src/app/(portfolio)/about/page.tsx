@@ -1,278 +1,201 @@
-"use client";
-import React, { useEffect, useState } from "react";
-import { DiMongodb, DiNginx, DiNpm, DiPostgresql } from "react-icons/di";
-import {
-  FaAws,
-  FaCss3,
-  FaDocker,
-  FaEnvelope,
-  FaGit,
-  FaGithub,
-  FaHtml5,
-  FaLinkedin,
-  FaLinux,
-  FaNodeJs,
-  FaPhone,
-  FaPython,
-  FaReact,
-} from "react-icons/fa6";
-import {
-  RiFirebaseFill,
-  RiNextjsFill,
-  RiTailwindCssFill,
-} from "react-icons/ri";
-import {
-  SiExpress,
-  SiFastapi,
-  SiJavascript,
-  SiNestjs,
-  SiPrisma,
-  SiRedis,
-  SiSupabase,
-  SiTypescript,
-  SiVercel,
-  SiVisualstudiocode,
-} from "react-icons/si";
-// @ts-ignore
-import { Splide, SplideSlide } from "@splidejs/react-splide";
-import "@splidejs/react-splide/css";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight, Mail } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { config } from "@/data/config";
+import ExperienceBand from "@/components/v2/experience-band";
+import PageTransition from "@/components/v2/motion/page-transition";
+import ProtectedPhone from "@/components/v2/protected-phone";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "About Viraj Srivastav, Lead Full Stack Developer at Taliyo Technologies and AI Systems Engineer building production SaaS and web platforms.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: `About | ${config.author}`,
+    description:
+      "Lead Full Stack Developer at Taliyo Technologies and engineer at Jupsoft Systems.",
+    url: `${config.site}/about`,
+    images: [{ url: "/assets/seo/og-image.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `About | ${config.author}`,
+    description:
+      "Lead Full Stack Developer at Taliyo Technologies and engineer at Jupsoft Systems.",
+    images: ["/assets/seo/og-image.png"],
+  },
+};
 
 const CONTACT_LINKS = [
   {
     name: "Email",
     content: config.email,
     href: `mailto:${config.email}`,
-    icon: <FaEnvelope className="w-5 h-5" />,
-    external: false,
-  },
-  {
-    name: "Phone",
-    content: config.phone,
-    href: `tel:${config.phone.replace(/[^+\d]/g, "")}`,
-    icon: <FaPhone className="w-5 h-5" />,
+    icon: Mail,
     external: false,
   },
   {
     name: "LinkedIn",
     href: config.social.linkedin,
-    content: config.social.linkedin.substring(config.social.linkedin.indexOf("/in")),
-    icon: <FaLinkedin className="w-5 h-5" />,
+    content: "in/viraj-srivastav",
+    icon: FaLinkedin,
     external: true,
   },
   {
     name: "GitHub",
     href: config.social.github,
-    content: config.social.github.substring(config.social.github.indexOf(".com/") + 4),
-    icon: <FaGithub className="w-5 h-5" />,
+    content: "virajverse",
+    icon: FaGithub,
     external: true,
   },
 ];
 
-const TOOLS = [
-  { name: "Python", icon: <FaPython size={42} color="#3776ab" /> },
-  { name: "TypeScript", icon: <SiTypescript size={42} color="#3178c6" /> },
-  { name: "JavaScript", icon: <SiJavascript size={42} color="#f0db4f" /> },
-  { name: "Next.js", icon: <RiNextjsFill size={42} /> },
-  { name: "React", icon: <FaReact size={42} color="#61dafb" /> },
-  { name: "FastAPI", icon: <SiFastapi size={42} color="#009688" /> },
-  { name: "NestJS", icon: <SiNestjs size={42} color="#e0234e" /> },
-  { name: "Node.js", icon: <FaNodeJs size={42} color="#6cc24a" /> },
-  { name: "Express.js", icon: <SiExpress size={42} /> },
-  { name: "Supabase", icon: <SiSupabase size={42} color="#3ecf8e" /> },
-  { name: "PostgreSQL", icon: <DiPostgresql size={42} color="#336791" /> },
-  { name: "Redis", icon: <SiRedis size={42} color="#dc382d" /> },
-  { name: "MongoDB", icon: <DiMongodb size={42} color="#4db33d" /> },
-  { name: "Prisma", icon: <SiPrisma size={42} /> },
-  { name: "Tailwind CSS", icon: <RiTailwindCssFill size={42} color="#38bdf8" /> },
-  { name: "Docker", icon: <FaDocker size={42} color="#2496ed" /> },
-  { name: "Nginx", icon: <DiNginx size={42} color="#009639" /> },
-  { name: "AWS", icon: <FaAws size={42} color="#ff9900" /> },
-  { name: "Vercel", icon: <SiVercel size={42} /> },
-  { name: "Firebase", icon: <RiFirebaseFill size={42} color="#ffca28" /> },
-  { name: "Linux", icon: <FaLinux size={42} /> },
-  { name: "Git", icon: <FaGit size={42} color="#f05032" /> },
-  { name: "GitHub", icon: <FaGithub size={42} /> },
-  { name: "HTML5", icon: <FaHtml5 size={42} color="#e34c26" /> },
-  { name: "CSS3", icon: <FaCss3 size={42} color="#264de4" /> },
-  { name: "npm", icon: <DiNpm size={42} color="#cb3837" /> },
-  { name: "VS Code", icon: <SiVisualstudiocode size={42} color="#007acc" /> },
-];
-
 export default function AboutPage() {
-  const [toolsLoaded, setToolsLoaded] = useState(false);
-  useEffect(() => {
-    setToolsLoaded(true);
-  }, []);
-
   return (
-    <div className="container mx-auto px-4 md:px-10 xl:px-28 text-slate-800 dark:text-zinc-300 pt-24 pb-20">
-      <div className="flex flex-col lg:flex-row gap-6">
-        <aside className="w-full lg:w-[300px] shrink-0">
-          <div className="p-6 rounded-2xl border border-slate-200 dark:border-zinc-700/70 bg-white/80 dark:bg-zinc-950/70 backdrop-blur-md lg:sticky lg:top-24">
-            <div className="flex flex-row lg:flex-col items-center gap-4">
-              <div className="flex justify-center items-center w-20 h-20 lg:w-44 lg:h-44 rounded-full lg:rounded-2xl overflow-hidden bg-zinc-800 shrink-0">
-                <img
-                  className="w-full h-full object-cover"
-                  alt={config.author}
-                  src="/assets/me.jpg"
-                />
-              </div>
-              <div className="flex flex-col gap-2 lg:items-center">
-                <p className="lg:text-center text-xl font-semibold text-slate-900 dark:text-zinc-100">
-                  {config.author}
-                </p>
-                <div className="text-xs font-medium bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 w-fit px-3 py-1 rounded-full">
-                  AI Systems Engineer
+    <main className="bg-[var(--canvas)] min-h-screen">
+      <PageTransition>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Sticky Profile Card */}
+            <aside className="lg:col-span-4 lg:sticky lg:top-24">
+              <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-black/[0.08] dark:border-white/[0.09]">
+                <div className="flex flex-row lg:flex-col items-center gap-4">
+                  <img
+                    src="/assets/logo.png"
+                    alt={config.author}
+                    className="w-20 h-20 lg:w-32 lg:h-32 rounded-2xl object-cover border border-black/10 dark:border-white/10 shrink-0"
+                  />
+                  <div className="lg:text-center">
+                    <h2 className="font-display font-bold text-xl text-zinc-950 dark:text-zinc-50">
+                      {config.author}
+                    </h2>
+                    <p className="text-xs font-medium text-indigo-600 dark:text-indigo-400 mt-0.5">
+                      Lead Full Stack Developer · AI Systems
+                    </p>
+                    <p className="text-xs font-mono text-zinc-500 mt-1">
+                      Delhi, India · IST
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </div>
 
-            <hr className="my-6 border-slate-200 dark:border-zinc-800" />
-            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
-              {CONTACT_LINKS.map((link) => (
-                <li key={link.name}>
-                  <a
-                    className="flex items-center px-3 py-2.5 gap-3 w-full border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900/80 hover:border-indigo-500/60 border rounded-lg transition"
-                    href={link.href}
-                    {...(link.external
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                  >
-                    <div className="text-indigo-600 dark:text-indigo-400 shrink-0">
-                      {link.icon}
-                    </div>
-                    <div className="flex flex-col min-w-0">
-                      <div className="text-xs font-semibold text-slate-900 dark:text-zinc-100">
-                        {link.name}
-                      </div>
-                      <div className="text-xs text-slate-500 dark:text-zinc-400 truncate">
-                        {link.content}
-                      </div>
-                    </div>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </aside>
-
-        <main className="flex-1 min-w-0">
-          <div className="p-6 md:p-10 border border-slate-200 dark:border-zinc-700/70 rounded-2xl bg-white/80 dark:bg-zinc-950/70 backdrop-blur-md">
-            <h1 className="text-3xl md:text-4xl font-display mb-6 text-slate-900 dark:text-zinc-100">
-              About Me
-            </h1>
-            <div className="space-y-4 max-w-[68ch] text-sm md:text-base leading-relaxed">
-              <p>
-                Hi, I&apos;m {config.author} — an AI Systems Engineer, Full-Stack Developer, and Co-founder of{" "}
                 <a
-                  href="https://www.taliyotechnologies.com"
+                  href={config.resume}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-indigo-600 dark:text-indigo-400 underline underline-offset-2 font-medium"
+                  className="mt-6 w-full inline-flex items-center justify-center gap-1.5 h-10 rounded-xl bg-zinc-950 hover:bg-indigo-600 dark:bg-white dark:hover:bg-indigo-500 dark:hover:text-white text-white dark:text-zinc-950 text-xs font-semibold transition"
                 >
-                  Taliyo Technologies
+                  Download Resume
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
-                . I architect and ship production software that solves concrete operational problems.
-              </p>
-              <p>
-                My work spans multi-tenant SaaS backends, Model Context Protocol (MCP) browser/scraping runtimes, LLM orchestration pipelines with automated fallbacks, and real-time React/Next.js products using TypeScript, Python, FastAPI, NestJS, PostgreSQL, Redis, Supabase, and AWS.
-              </p>
-              <p>
-                I own products end-to-end — from database schema and security boundaries to UI/UX systems, deployment pipelines, and performance tuning.
-              </p>
-            </div>
 
-            <h2 className="text-xl md:text-2xl font-semibold mb-4 mt-10 text-slate-900 dark:text-zinc-100">
-              What I Build
-            </h2>
-            <ul className="mb-8 space-y-2.5 text-sm md:text-base max-w-[68ch]">
-              <li>• Autonomous AI agents, MCP tool servers, and multi-provider LLM routers</li>
-              <li>• Multi-tenant SaaS platforms with Row-Level Security, RBAC, and caching</li>
-              <li>• High-throughput APIs and full-stack web apps with Next.js, FastAPI, and NestJS</li>
-              <li>• Clean, accessible interfaces designed for speed and clarity</li>
-              <li>• End-to-end CI/CD, Docker, Nginx, PM2, and cloud infrastructure on AWS &amp; Vercel</li>
-            </ul>
+                <ul className="mt-6 pt-6 border-t border-black/[0.06] dark:border-white/[0.08] space-y-2">
+                  <li>
+                    <ProtectedPhone variant="sidebar" />
+                  </li>
+                  {CONTACT_LINKS.map((link) => {
+                    const Icon = link.icon;
+                    return (
+                      <li key={link.name}>
+                        <a
+                          href={link.href}
+                          {...(link.external
+                            ? { target: "_blank", rel: "noopener noreferrer" }
+                            : {})}
+                          className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-[#FAFAFA] dark:bg-zinc-800/70 border border-black/[0.06] dark:border-white/[0.08] hover:border-indigo-500/50 transition"
+                        >
+                          <Icon className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                          <div className="min-w-0">
+                            <div className="text-[11px] font-semibold text-zinc-900 dark:text-zinc-100">
+                              {link.name}
+                            </div>
+                            <div className="text-xs text-zinc-500 dark:text-zinc-400 truncate">
+                              {link.content}
+                            </div>
+                          </div>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </aside>
 
-            <h2 className="text-xl md:text-2xl font-semibold mb-4 mt-10 text-slate-900 dark:text-zinc-100">
-              Focus Areas
-            </h2>
-            <div className="flex flex-wrap gap-2 mb-8">
-              {[
-                "Agentic AI & MCP",
-                "Multi-Tenant SaaS",
-                "Full-Stack Architecture",
-                "LLM Orchestration",
-                "Database & RLS Design",
-                "UI/UX Systems",
-                "Cloud & DevOps",
-                "Product Engineering",
-              ].map((interest) => (
-                <span
-                  key={interest}
-                  className="text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 px-3 py-1.5 rounded-full text-slate-800 dark:text-zinc-200"
+            {/* Editorial Story */}
+            <article className="lg:col-span-8 p-6 sm:p-10 rounded-2xl bg-white dark:bg-zinc-900 border border-black/[0.08] dark:border-white/[0.09]">
+              <p className="text-xs font-mono uppercase tracking-[0.16em] text-indigo-600 dark:text-indigo-400 mb-2">
+                About
+              </p>
+              <h1 className="font-display font-bold text-3xl sm:text-4xl tracking-[-0.03em] text-zinc-950 dark:text-zinc-50 mb-6">
+                Building production software from database schema to user interface.
+              </h1>
+
+              <div className="space-y-4 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300 max-w-[65ch]">
+                <p>
+                  Hi, I&apos;m {config.author}, Lead Full Stack Developer at{" "}
+                  <a
+                    href="https://taliyotechnologies.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-indigo-600 dark:text-indigo-400 font-medium underline underline-offset-2"
+                  >
+                    Taliyo Technologies
+                  </a>{" "}
+                  and AI Systems Engineer. I build software that stays fast, secure, and readable under real production traffic.
+                </p>
+                <p>
+                  Across my work at Taliyo Technologies and Jupsoft Systems, I have built multi-tenant SaaS platforms, Model Context Protocol (MCP) browser and scraping runtimes, multi-provider LLM pipelines with automatic fallback, link telemetry services, and EdTech marketplaces.
+                </p>
+                <p>
+                  I focus on practical engineering: strict RBAC and Row-Level Security boundaries, verified dependencies, clean interfaces, and fast load times on every device including budget phones.
+                </p>
+              </div>
+
+              <h2 className="font-display font-semibold text-xl text-zinc-950 dark:text-zinc-50 mt-10 mb-4">
+                Core Focus Areas
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  "Agentic AI & MCP Servers",
+                  "Multi-Tenant SaaS Architecture",
+                  "LLM Routing & Fallbacks",
+                  "PostgreSQL RLS & Redis",
+                  "Next.js / React / TypeScript",
+                  "Python / FastAPI / NestJS",
+                  "Cloud, Docker & CI/CD",
+                  "UI/UX Engineering",
+                ].map((focus) => (
+                  <span
+                    key={focus}
+                    className="text-xs font-medium px-3 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-black/[0.06] dark:border-white/[0.08] text-zinc-800 dark:text-zinc-200"
+                  >
+                    {focus}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-10 flex flex-wrap gap-3">
+                <Link
+                  href="/projects"
+                  className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-zinc-950 hover:bg-indigo-600 dark:bg-white dark:hover:bg-indigo-500 dark:hover:text-white text-white dark:text-zinc-950 text-sm font-semibold transition"
                 >
-                  {interest}
-                </span>
-              ))}
-            </div>
-
-            <h2 className="text-xl md:text-2xl font-semibold mb-4 mt-10 text-slate-900 dark:text-zinc-100">
-              Core Mission
-            </h2>
-            <p className="mb-6 text-sm md:text-base leading-relaxed max-w-[68ch]">
-              Build reliable, measurable software systems that help teams automate complex workflows through practical AI and disciplined engineering.
-            </p>
-            <blockquote className="border-l-2 border-indigo-500 pl-4 italic text-slate-600 dark:text-zinc-400 mb-10 text-sm md:text-base">
-              &ldquo;Code with purpose. Build with passion. Innovate for impact.&rdquo;
-            </blockquote>
-
-            <h2 className="text-2xl font-display mb-6 text-slate-900 dark:text-zinc-100">
-              Core Stack &amp; Tools
-            </h2>
-            <div className="mb-2">
-              {!toolsLoaded ? (
-                <div className="h-[88px] rounded-xl bg-slate-100 dark:bg-zinc-900 animate-pulse" />
-              ) : (
-                <Splide
-                  options={{
-                    type: "loop",
-                    interval: 2200,
-                    autoplay: true,
-                    pauseOnHover: true,
-                    pagination: false,
-                    speed: 1000,
-                    perPage: 6,
-                    breakpoints: {
-                      640: { perPage: 3 },
-                      1024: { perPage: 4 },
-                    },
-                    perMove: 1,
-                    rewind: true,
-                    easing: "cubic-bezier(0.25, 1, 0.5, 1)",
-                    arrows: false,
-                  }}
-                  aria-label="Core technologies and tools"
+                  Explore 10 Case Studies
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 h-11 px-5 rounded-xl border border-black/[0.12] dark:border-white/[0.12] text-zinc-900 dark:text-zinc-100 text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
                 >
-                  {TOOLS.map((tool) => (
-                    <SplideSlide key={tool.name}>
-                      <div
-                        title={tool.name}
-                        className="flex flex-col items-center justify-center gap-1.5 mx-1.5 p-3 border border-slate-200 dark:border-zinc-700/80 bg-slate-50/70 dark:bg-zinc-900/60 rounded-xl"
-                      >
-                        {tool.icon}
-                        <span className="text-[10px] font-medium text-slate-600 dark:text-zinc-400 truncate max-w-full">
-                          {tool.name}
-                        </span>
-                      </div>
-                    </SplideSlide>
-                  ))}
-                </Splide>
-              )}
-            </div>
+                  Get in Touch
+                </Link>
+              </div>
+            </article>
           </div>
-        </main>
-      </div>
-    </div>
+        </div>
+
+        <ExperienceBand />
+      </PageTransition>
+    </main>
   );
 }

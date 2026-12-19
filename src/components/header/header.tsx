@@ -45,29 +45,29 @@ const Header = ({ loader }: HeaderProps) => {
         }}
       >
       </div> */}
-      <div className={cn(styles.bar, "flex items-center justify-between gap-4")}>
-        <Link href="/" className="flex items-center gap-2 justify-center group !static !left-auto shrink-0">
+      <div className={cn(styles.bar, "flex items-center justify-between gap-4 relative w-full")}>
+        <a href="/3d" className="flex items-center gap-2.5 shrink-0 group">
           <img
             src="/assets/logo.png"
             alt="Virajverse Logo"
             style={{ width: "32px", height: "32px" }}
-            className="rounded-full border border-zinc-800 object-cover group-hover:scale-105 transition-all duration-300"
+            className="rounded-full border border-white/15 object-cover group-hover:scale-105 transition-all duration-300"
           />
           <span className="text-sm sm:text-base font-semibold normal-case tracking-tight text-slate-900 dark:text-zinc-100 group-hover:opacity-80 transition">
             {config.author}
           </span>
-        </Link>
+        </a>
 
         <nav className="hidden md:flex items-center gap-6 mr-auto ml-8 normal-case text-sm font-medium">
-          <Link href="/projects" className="!static !left-auto text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition">
+          <a href="/3d/projects" className="text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white transition">
             Projects
-          </Link>
-          <Link href="/about" className="!static !left-auto text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition">
+          </a>
+          <a href="/3d/about" className="text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white transition">
             About
-          </Link>
-          <Link href="/contact" className="!static !left-auto text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition">
+          </a>
+          <a href="/3d/contact" className="text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white transition">
             Contact
-          </Link>
+          </a>
         </nav>
 
         <div className="flex items-center gap-3 shrink-0">
