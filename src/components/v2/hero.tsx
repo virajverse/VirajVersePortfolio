@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDownRight, ArrowUpRight, Check, Copy, Mail, Search } from "lucide-react";
@@ -240,9 +241,12 @@ export default function Hero({ projectCount }: HeroProps) {
               className="w-full max-w-[330px] rounded-2xl bg-white dark:bg-zinc-900 border border-black/[0.08] dark:border-white/[0.1] p-5 shadow-[0_12px_36px_-16px_rgba(9,9,11,0.12)]"
             >
               <div className="flex items-center gap-3.5 pb-4 border-b border-black/[0.06] dark:border-white/[0.08]">
-                <img
-                  src="/assets/logo.png"
+                <Image
+                  src="/assets/logo-sm.webp"
                   alt={config.author}
+                  width={56}
+                  height={56}
+                  priority
                   className="w-14 h-14 rounded-xl object-cover border border-black/10 dark:border-white/15 shrink-0"
                 />
                 <div className="min-w-0">

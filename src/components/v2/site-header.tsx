@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { ArrowUpRight, Menu, Moon, Search, Sun, X } from "lucide-react";
@@ -71,9 +72,12 @@ export default function SiteHeader() {
           href="/"
           className="inline-flex items-center gap-2.5 shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded-lg"
         >
-          <img
-            src="/assets/logo.png"
+          <Image
+            src="/assets/logo-sm.webp"
             alt={config.author}
+            width={32}
+            height={32}
+            priority
             className="w-8 h-8 rounded-full object-cover border border-black/10 dark:border-white/15 group-hover:scale-105 transition"
           />
           <span className="font-display font-semibold text-sm sm:text-base tracking-tight text-zinc-950 dark:text-zinc-50">

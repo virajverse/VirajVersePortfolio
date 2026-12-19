@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Flip } from "gsap/Flip";
@@ -27,6 +28,43 @@ import {
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, Flip);
+}
+
+function ProjectCoverImage({
+  src,
+  alt,
+  sizes,
+  className,
+}: {
+  src: string;
+  alt: string;
+  sizes: string;
+  className?: string;
+}) {
+  const [imgSrc, setImgSrc] = useState(src);
+  useEffect(() => {
+    setImgSrc(src);
+  }, [src]);
+
+  const canOptimize = imgSrc.startsWith("/") || imgSrc.includes(".supabase.co");
+
+  return (
+    <Image
+      src={imgSrc}
+      alt={alt}
+      fill
+      sizes={sizes}
+      quality={75}
+      loading="lazy"
+      unoptimized={!canOptimize}
+      className={className}
+      onError={() => {
+        if (imgSrc !== "/assets/seo/og-image.png") {
+          setImgSrc("/assets/seo/og-image.png");
+        }
+      }}
+    />
+  );
 }
 
 type WorkShowcaseProps = {
@@ -428,10 +466,11 @@ export default function WorkShowcase({
             className="z-50 w-72 aspect-[16/10] rounded-xl overflow-hidden border border-black/10 dark:border-white/15 bg-zinc-100 dark:bg-zinc-900 shadow-2xl will-change-transform"
           >
             {hoveredProject && (
-              <img
+              <ProjectCoverImage
                 src={getProjectCover(hoveredProject)}
                 alt={hoveredProject.title}
-                className="w-full h-full object-cover"
+                sizes="288px"
+                className="object-cover"
               />
             )}
           </div>
@@ -463,13 +502,11 @@ export default function WorkShowcase({
                   href={`/projects/${project.id}`}
                   className="relative block aspect-[16/10] bg-zinc-100 dark:bg-zinc-800 overflow-hidden border-b border-black/[0.06] dark:border-white/[0.07]"
                 >
-                  <img
+                  <ProjectCoverImage
                     src={cover}
                     alt={project.title}
-                    className="w-full h-full object-cover group-hover/spot:scale-[1.03] transition-transform duration-500 ease-out"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = "/assets/seo/og-image.png";
-                    }}
+                    sizes="(max-width: 768px) 100vw, 524px"
+                    className="object-cover group-hover/spot:scale-[1.03] transition-transform duration-500 ease-out"
                   />
                   <div className="absolute top-3 left-3 flex items-center gap-2">
                     <span className="font-mono tabular-nums text-[10px] font-medium px-2 py-1 rounded-md bg-white/95 dark:bg-zinc-950/90 text-zinc-900 dark:text-zinc-100 border border-black/10 dark:border-white/10 shadow-sm">

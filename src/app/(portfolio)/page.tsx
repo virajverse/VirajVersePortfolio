@@ -4,26 +4,12 @@ import WorkShowcase from "@/components/v2/work-showcase";
 import CapabilitiesBento from "@/components/v2/capabilities-bento";
 import ExperienceBand from "@/components/v2/experience-band";
 import ContactCta from "@/components/v2/contact-cta";
-import { PortfolioProject } from "@/components/v2/types";
-import { supabaseAdmin } from "@/lib/supabase";
+import { loadPublicProjects } from "@/lib/public-projects";
 
-export const dynamic = "force-dynamic";
-
-async function loadProjects(): Promise<PortfolioProject[]> {
-  try {
-    const { data, error } = await supabaseAdmin
-      .from("projects")
-      .select("id,title,category,description,live,github,imageSrc,screenshots,skills,order")
-      .order("order", { ascending: true });
-    if (error || !data) return [];
-    return data as PortfolioProject[];
-  } catch {
-    return [];
-  }
-}
+export const revalidate = 60;
 
 export default async function HomePage() {
-  const projects = await loadProjects();
+  const projects = await loadPublicProjects();
 
   return (
     <main className="bg-[var(--canvas)]">

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import WorkShowcase from "@/components/v2/work-showcase";
 import PageTransition from "@/components/v2/motion/page-transition";
-import { PortfolioProject } from "@/components/v2/types";
-import { supabaseAdmin } from "@/lib/supabase";
+import { loadPublicProjects } from "@/lib/public-projects";
 import { config } from "@/data/config";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -28,21 +27,8 @@ export const metadata: Metadata = {
   },
 };
 
-async function loadProjects(): Promise<PortfolioProject[]> {
-  try {
-    const { data, error } = await supabaseAdmin
-      .from("projects")
-      .select("id,title,category,description,live,github,imageSrc,screenshots,skills,order")
-      .order("order", { ascending: true });
-    if (error || !data) return [];
-    return data as PortfolioProject[];
-  } catch {
-    return [];
-  }
-}
-
 export default async function ProjectsPage() {
-  const projects = await loadProjects();
+  const projects = await loadPublicProjects();
 
   const listJsonLd = {
     "@context": "https://schema.org",
