@@ -61,6 +61,12 @@ export default function SiteFooter() {
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
           <Link
+            href="/resume"
+            className="text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition"
+          >
+            Resume
+          </Link>
+          <Link
             href="/projects"
             className="text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition"
           >

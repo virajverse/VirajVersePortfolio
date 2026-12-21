@@ -29,7 +29,27 @@ const config = {
   ],
   author: "Viraj Srivastav",
   email: "virajsrivastav016@gmail.com",
-  resume: "https://drive.google.com/file/d/12j4AHrb8mpzjUR-Qo075W-Vnt-MoQ2Ed/view?usp=sharing",
+  resume: "/resume",
+  resumeFiles: {
+    fancy: {
+      label: "Fancy Resume",
+      filename: "Viraj_Srivastav_Resume.pdf",
+      url: "/resume/Viraj_Srivastav_Resume.pdf",
+      preview: "/resume/fancy-resume-preview.webp",
+      pages: "1 page",
+      size: "818 KB",
+      bestFor: "Best for direct emails, LinkedIn DMs, and hiring managers.",
+    },
+    ats: {
+      label: "ATS-Friendly CV",
+      filename: "Viraj_Srivastav_ATS_CV.pdf",
+      url: "/resume/Viraj_Srivastav_ATS_CV.pdf",
+      preview: "/resume/ats-cv-preview.webp",
+      pages: "2 pages",
+      size: "104 KB",
+      bestFor: "Best for job portals, Workday, Greenhouse, and automated parsers.",
+    },
+  },
   site: "https://virajverseportfolio.vercel.app",
 
   get ogImg() {

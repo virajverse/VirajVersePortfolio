@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { config } from "@/data/config";
 import { useMotionUI } from "./motion/motion-provider";
+import { openResumeDownloadModal } from "./resume-download-modal";
 import { useCopyToClipboard } from "@/hooks/v2/use-copy-to-clipboard";
 import { PortfolioProject } from "./types";
 
@@ -123,11 +124,16 @@ export default function CommandPalette() {
       {
         id: "act-resume",
         group: "Actions",
-        label: "Open Resume",
+        label: "Open Resume Preview",
         icon: <FileText className="w-4 h-4" />,
-        action: closeAnd(() =>
-          window.open(config.resume, "_blank", "noopener,noreferrer")
-        ),
+        action: closeAnd(() => router.push("/resume")),
+      },
+      {
+        id: "act-resume-download",
+        group: "Actions",
+        label: "Download Resume (ATS or Fancy PDF)",
+        icon: <FileText className="w-4 h-4" />,
+        action: closeAnd(() => openResumeDownloadModal()),
       },
       {
         id: "act-theme",

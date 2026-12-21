@@ -193,15 +193,13 @@ export default function Hero({ projectCount }: HeroProps) {
                 </a>
               </Magnetic>
               <Magnetic>
-                <a
-                  href={config.resume}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/resume"
                   className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-white dark:bg-zinc-900 border border-black/[0.12] dark:border-white/[0.12] hover:border-zinc-400 dark:hover:border-zinc-600 text-zinc-900 dark:text-zinc-100 text-sm font-medium transition"
                 >
                   Resume
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
               </Magnetic>
 
               <div className="flex items-center gap-2 sm:ml-2">

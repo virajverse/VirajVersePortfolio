@@ -26,6 +26,7 @@ export default async function HtmlSitemapPage() {
   const coreRows: SitemapRow[] = [
     { path: "/", label: "Home", type: "Core Page", priority: "1.0", freq: "Weekly", updated: today },
     { path: "/projects", label: "All Projects", type: "Core Page", priority: "0.9", freq: "Weekly", updated: today },
+    { path: "/resume", label: "Resume & CV", type: "Core Page", priority: "0.9", freq: "Monthly", updated: today },
     { path: "/about", label: "About & Experience", type: "Core Page", priority: "0.8", freq: "Monthly", updated: today },
     { path: "/contact", label: "Contact", type: "Core Page", priority: "0.7", freq: "Monthly", updated: today },
   ];

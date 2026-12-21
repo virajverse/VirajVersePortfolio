@@ -9,6 +9,7 @@ import { ArrowUpRight, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { config } from "@/data/config";
 import { cn } from "@/lib/utils";
 import { useMotionUI } from "./motion/motion-provider";
+import { openResumeDownloadModal } from "./resume-download-modal";
 import { SectionMeta, useSectionSpy } from "@/hooks/v2/use-section-spy";
 
 const NAV_LINKS = [
@@ -137,15 +138,13 @@ export default function SiteHeader() {
             </button>
           )}
 
-          <a
-            href={config.resume}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/resume"
             className="hidden sm:inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-zinc-950 hover:bg-indigo-600 dark:bg-white dark:hover:bg-indigo-500 dark:hover:text-white text-white dark:text-zinc-950 text-xs font-semibold transition"
           >
             Resume
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </Link>
 
           <button
             type="button"
@@ -184,15 +183,25 @@ export default function SiteHeader() {
             <span>Quick Search</span>
             <Search className="w-4 h-4 text-zinc-400" />
           </button>
-          <a
-            href={config.resume}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 flex items-center justify-center gap-1.5 h-11 px-4 rounded-xl bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-sm font-semibold"
+          <Link
+            href="/resume"
+            onClick={() => setMenuOpen(false)}
+            className="flex items-center justify-between h-11 px-3 rounded-xl text-sm font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+          >
+            <span>Resume Preview</span>
+            <ArrowUpRight className="w-4 h-4 text-zinc-400" aria-hidden="true" />
+          </Link>
+          <button
+            type="button"
+            onClick={() => {
+              setMenuOpen(false);
+              openResumeDownloadModal();
+            }}
+            className="mt-2 w-full flex items-center justify-center gap-1.5 h-11 px-4 rounded-xl bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-sm font-semibold"
           >
             Download Resume
-            <ArrowUpRight className="w-4 h-4" />
-          </a>
+            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+          </button>
         </div>
       )}
     </header>

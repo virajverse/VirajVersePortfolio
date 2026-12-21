@@ -10,6 +10,7 @@ import ScrollProgress from "@/components/v2/motion/scroll-progress";
 import CommandPalette from "@/components/v2/command-palette";
 import SectionIndicator from "@/components/v2/section-indicator";
 import PortfolioVersionSwitcher from "@/components/v2/portfolio-version-switcher";
+import ResumeDownloadModal from "@/components/v2/resume-download-modal";
 import SiteHeader from "@/components/v2/site-header";
 import SiteFooter from "@/components/v2/site-footer";
 import { config } from "@/data/config";
@@ -210,6 +211,7 @@ export default function RootLayout({
             </TooltipProvider>
             <SectionIndicator />
             <PortfolioVersionSwitcher />
+            <ResumeDownloadModal />
           </MotionProvider>
           <Toaster />
         </ThemeProvider>

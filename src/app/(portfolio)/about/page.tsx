@@ -6,6 +6,7 @@ import { config } from "@/data/config";
 import ExperienceBand from "@/components/v2/experience-band";
 import PageTransition from "@/components/v2/motion/page-transition";
 import ProtectedPhone from "@/components/v2/protected-phone";
+import ResumeDownloadButton from "@/components/v2/resume-download-button";
 
 export const metadata: Metadata = {
   title: "About",
@@ -80,15 +81,19 @@ export default function AboutPage() {
                   </div>
                 </div>
 
-                <a
-                  href={config.resume}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 w-full inline-flex items-center justify-center gap-1.5 h-10 rounded-xl bg-zinc-950 hover:bg-indigo-600 dark:bg-white dark:hover:bg-indigo-500 dark:hover:text-white text-white dark:text-zinc-950 text-xs font-semibold transition"
-                >
-                  Download Resume
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+                <div className="mt-6 flex flex-col gap-2">
+                  <ResumeDownloadButton
+                    label="Download Resume"
+                    className="w-full"
+                  />
+                  <Link
+                    href="/resume"
+                    className="w-full inline-flex items-center justify-center gap-1 h-9 rounded-xl border border-black/[0.1] dark:border-white/[0.1] bg-[#FAFAFA] dark:bg-zinc-800/70 hover:border-indigo-500/50 text-xs font-medium text-zinc-700 dark:text-zinc-200 transition"
+                  >
+                    Preview Framed Resume
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
 
                 <ul className="mt-6 pt-6 border-t border-black/[0.06] dark:border-white/[0.08] space-y-2">
                   <li>

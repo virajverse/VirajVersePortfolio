@@ -32,6 +32,7 @@ export async function GET() {
   const entries: SitemapEntry[] = [
     { url: config.site, lastModified: now, changeFrequency: "weekly", priority: "1.0" },
     { url: `${config.site}/projects`, lastModified: now, changeFrequency: "weekly", priority: "0.9" },
+    { url: `${config.site}/resume`, lastModified: now, changeFrequency: "monthly", priority: "0.9" },
     { url: `${config.site}/about`, lastModified: now, changeFrequency: "monthly", priority: "0.8" },
     { url: `${config.site}/contact`, lastModified: now, changeFrequency: "monthly", priority: "0.7" },
   ];
