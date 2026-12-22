@@ -254,7 +254,7 @@ HTML = """<!DOCTYPE html>
 <div class="entry">
   <div class="entry-head">
     <span class="entry-title">DesignOS — Taliyo Creative Intelligence Telegram Agent</span>
-    <span class="entry-meta">github.com/virajverse/GraphicDeisgnerHolidayAGent</span>
+    <span class="entry-meta">Private Repository</span>
   </div>
   <div class="proj-tech">TypeScript · Node.js · Express · NVIDIA NIM · FLUX.2 Klein 4B · Turso / libSQL · Vercel</div>
   <ul>
@@ -287,11 +287,11 @@ HTML = """<!DOCTYPE html>
 
 <h2>Additional Production SaaS Platforms</h2>
 <ul>
-  <li><strong>Blogary CMS (blogary.jupsoft.com):</strong> Multi-tenant headless CMS (Next.js 16, NestJS 11, Prisma, PostgreSQL, Redis, S3 WebP, 52-tool MCP server, 325 Jest tests). Repo: github.com/virajverse/jupsoft-centralized-blog-platform</li>
-  <li><strong>Shortly (go.jupsoft.com):</strong> Multi-tenant link telemetry platform with Fastify, PostgreSQL 16 RLS, Redis Lua, BullMQ, TRAI DLT SMS routing, QR studio, and API firewall. (Private / NDA)</li>
-  <li><strong>EzyAdmission (ezyadmission.com):</strong> K-12 school discovery &amp; admission marketplace with 425 API endpoints, 80 Mongoose schemas, Delhi DoE calculator, Razorpay, and 39 RBAC admin routes. (Private / NDA)</li>
-  <li><strong>LeadHunt AI CRM:</strong> B2B CRM with FastAPI, React 19, 37 SQLAlchemy models, 16 CRM + 17 MCP SSE copilot tools, and consent/DNC guardrails. (Private / NDA)</li>
-  <li><strong>PopWave (popwave.in):</strong> Multi-process AI newsroom with dual NVIDIA NIM drafting/critique pipeline, SEO quality gates, WebP processing, and human approval workflow. (Private / NDA)</li>
+  <li><strong>Blogary CMS (blogary.jupsoft.com):</strong> Multi-tenant headless CMS (Next.js 16, NestJS 11, Prisma, PostgreSQL, Redis, S3 WebP, 52-tool MCP server, 325 Jest tests). (Private)</li>
+  <li><strong>Shortly (go.jupsoft.com):</strong> Multi-tenant link telemetry platform with Fastify, PostgreSQL 16 RLS, Redis Lua, BullMQ, TRAI DLT SMS routing, QR studio, and API firewall. (Private)</li>
+  <li><strong>EzyAdmission (ezyadmission.com):</strong> K-12 school discovery &amp; admission marketplace with 425 API endpoints, 80 Mongoose schemas, Delhi DoE calculator, Razorpay, and 39 RBAC admin routes. (Private)</li>
+  <li><strong>LeadHunt AI CRM:</strong> B2B CRM with FastAPI, React 19, 37 SQLAlchemy models, 16 CRM + 17 MCP SSE copilot tools, and consent/DNC guardrails. (Private)</li>
+  <li><strong>PopWave (popwave.in):</strong> Multi-process AI newsroom with dual NVIDIA NIM drafting/critique pipeline, SEO quality gates, WebP processing, and human approval workflow. (Private)</li>
 </ul>
 
 <h2>Education &amp; Self-Taught Engineering Track</h2>

@@ -27,17 +27,17 @@ Each case study includes a **problem statement**, **architecture diagram**, **ca
 
 | # | Project | Highlights | Code / Live |
 |---|---|---|---|
-| 1 | **Blogary** | Multi-tenant headless CMS, Next.js 16 + NestJS 11, Prisma, Redis, 52-tool FastMCP, 325 Jest tests | [GitHub](https://github.com/virajverse/jupsoft-centralized-blog-platform) · [Live](https://blogary.jupsoft.com) |
-| 2 | **Shortly** | NestJS + Fastify, PostgreSQL 16 RLS, Redis Lua, BullMQ, TRAI DLT SMS routing, 66 tests | Private / NDA · [Live](https://go.jupsoft.com) |
-| 3 | **SpectraBrowser MCP** | 100 registered Chrome MV3 / CDP / RapidOCR tools (`134` combined with Infinity-Scraper) | [GitHub](https://github.com/virajverse/spectra-browser-mcp) |
-| 4 | **Infinity-Scraper MCP** | 34 async scraping, singleton BrowserPool (`~1.8s`), Office/PDF streaming & OSINT tools | [GitHub](https://github.com/virajverse/infinity-scraper) |
-| 5 | **LeadHunt** | B2B AI CRM, FastAPI + React 19, 37 SQLAlchemy models, 16 CRM + 17 MCP SSE copilot tools | Private / NDA |
-| 6 | **Taliyo Technologies** | 6-app SaaS ecosystem, cross-subdomain SSO, TOTP MFA (`aal2`), 3 Supabase DBs, 5-LLM failover | [GitHub](https://github.com/virajverse/Taliyo-Technologies-Admin-panel) · [Live](https://taliyotechnologies.com) |
-| 7 | **EzyAdmission** | K-12 marketplace, 425 API endpoints, 80 Mongoose schemas, Razorpay, 39-route RBAC admin | Private / NDA · [Live](https://ezyadmission.com) |
-| 8 | **PopWave** | Multi-process AI newsroom, dual NVIDIA NIM pipeline, SEO gates, human editorial approval | Private / NDA · [Live](https://popwave.in) |
-| 9 | **DesignOS** | Telegram-first AI design assistant, 49 commands, 6-pool / 14 NIM models, FLUX.2 1024px | [GitHub](https://github.com/virajverse/GraphicDeisgnerHolidayAGent) |
-| 10 | **Verse Steering Wheel CV** | Local OpenCV + MediaPipe webcam wheel controller with Win32 click-through HUD | [GitHub](https://github.com/virajverse/Ashphalt-legends-steering-wheel) |
-| + | **Taliyo Neural 3D UI** | Three.js + GLSL 3D brain visualization (13 regions, 34 pathways, optional gestures) | [GitHub](https://github.com/virajverse/Universe-No-1-Brain-Ui) · [Live](https://versebrain.vercel.app) |
+| 1 | **Blogary** | Multi-tenant headless CMS, Next.js 16 + NestJS 11, Prisma, Redis, 52-tool FastMCP, 325 Jest tests | Private · [Live](https://blogary.jupsoft.com) |
+| 2 | **Shortly** | NestJS + Fastify, PostgreSQL 16 RLS, Redis Lua, BullMQ, TRAI DLT SMS routing, 66 tests | Private · [Live](https://go.jupsoft.com) |
+| 3 | **SpectraBrowser MCP** | 100 registered Chrome MV3 / CDP / RapidOCR tools (`134` combined with Infinity-Scraper) | [Public](https://github.com/virajverse/spectra-browser-mcp) |
+| 4 | **Infinity-Scraper MCP** | 34 async scraping, singleton BrowserPool (`~1.8s`), Office/PDF streaming & OSINT tools | [Public](https://github.com/virajverse/infinity-scraper) |
+| 5 | **LeadHunt** | B2B AI CRM, FastAPI + React 19, 37 SQLAlchemy models, 16 CRM + 17 MCP SSE copilot tools | Private |
+| 6 | **Taliyo Technologies** | 6-app SaaS ecosystem, cross-subdomain SSO, TOTP MFA (`aal2`), 3 Supabase DBs, 5-LLM failover | Private · [Live](https://taliyotechnologies.com) |
+| 7 | **EzyAdmission** | K-12 marketplace, 425 API endpoints, 80 Mongoose schemas, Razorpay, 39-route RBAC admin | Private · [Live](https://ezyadmission.com) |
+| 8 | **PopWave** | Multi-process AI newsroom, dual NVIDIA NIM pipeline, SEO gates, human editorial approval | Private · [Live](https://popwave.in) |
+| 9 | **DesignOS** | Telegram-first AI design assistant, 49 commands, 6-pool / 14 NIM models, FLUX.2 1024px | Private |
+| 10 | **Verse Steering Wheel CV** | Local OpenCV + MediaPipe webcam wheel controller with Win32 click-through HUD | [Public](https://github.com/virajverse/Ashphalt-legends-steering-wheel) |
+| + | **Taliyo Neural 3D UI** | Three.js + GLSL 3D brain visualization (13 regions, 34 pathways, optional gestures) | [Public](https://github.com/virajverse/Universe-No-1-Brain-Ui) · [Live](https://versebrain.vercel.app) |
 
 ### Metric Clarification: SpectraBrowser 134 vs 46 Tools
 - **Aug 2026 (`v1.0`):** `43` tools (initial extension bridge + OpenAPI)

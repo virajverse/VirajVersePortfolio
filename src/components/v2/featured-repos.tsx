@@ -24,7 +24,7 @@ export default function FeaturedRepos() {
             Best GitHub Repositories
           </h2>
           <p className="mt-2 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-[60ch]">
-            Direct links to production-oriented public codebases. Client/employer repositories under NDA are marked clearly on each case study.
+            Public open-source repositories. All other production platforms are private.
           </p>
         </div>
 

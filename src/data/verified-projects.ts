@@ -17,8 +17,8 @@ export const VERIFIED_PROJECTS: PortfolioProject[] = [
     description:
       "Centralized multi-site headless blog CMS managing multiple tenant websites from one Next.js 16 + NestJS 11 backend with PostgreSQL/Prisma, Redis caching, WebP media pipelines, HMAC webhooks, and a 52-tool FastMCP super-admin server.",
     live: "https://blogary.jupsoft.com",
-    github: "https://github.com/virajverse/jupsoft-centralized-blog-platform",
-    repoVisibility: "public",
+    github: null,
+    repoVisibility: "private",
     imageSrc: "/assets/projects-screenshots/flagship/blogary-multi-tenant-cms/cover.webp",
     screenshots: [
       "/assets/projects-screenshots/flagship/blogary-multi-tenant-cms/cover.webp",
@@ -326,8 +326,8 @@ export const VERIFIED_PROJECTS: PortfolioProject[] = [
     description:
       "Unified six-application SaaS ecosystem powering Taliyo's agency storefront, operations admin, digital marketplace, store admin, centralized cross-subdomain SSO, and accounts dashboard across three isolated Supabase databases with MFA (AAL2) and Upstash Redis.",
     live: "https://taliyotechnologies.com",
-    github: "https://github.com/virajverse/Taliyo-Technologies-Admin-panel",
-    repoVisibility: "public",
+    github: null,
+    repoVisibility: "private",
     imageSrc: "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/cover.webp",
     screenshots: [
       "/assets/projects-screenshots/flagship/taliyo-complete-ecosystem/cover.webp",
@@ -511,9 +511,9 @@ export const VERIFIED_PROJECTS: PortfolioProject[] = [
     timeline: "2026",
     description:
       "Autonomous Telegram-first AI design assistant with 49 slash commands, six-angle campaign ideation, live festival/news context, brand-aware creative briefs, a 6-pool router across 14 unique NVIDIA NIM models, Turso/libSQL caching, and 1024×1024 FLUX.2 Klein 4B image generation.",
-    live: "https://github.com/virajverse/GraphicDeisgnerHolidayAGent",
-    github: "https://github.com/virajverse/GraphicDeisgnerHolidayAGent",
-    repoVisibility: "public",
+    live: "#",
+    github: null,
+    repoVisibility: "private",
     imageSrc: "/assets/projects-screenshots/flagship/taliyo-creative-intelligence/cover.webp",
     screenshots: [
       "/assets/projects-screenshots/flagship/taliyo-creative-intelligence/cover.webp",
@@ -673,6 +673,23 @@ export const VERIFIED_PROJECTS: PortfolioProject[] = [
   },
 ];
 
+const PUBLIC_GITHUB_REPOS = new Set([
+  "virajverse/spectra-browser-mcp",
+  "virajverse/infinity-scraper",
+  "virajverse/ashphalt-legends-steering-wheel",
+  "virajverse/universe-no-1-brain-ui",
+  "virajverse/virajverseportfolio",
+]);
+
+function isAllowedPublicRepo(url?: string | null): boolean {
+  if (!url) return false;
+  const normalized = url.trim().toLowerCase().replace(/\/+$/, "");
+  for (const slug of Array.from(PUBLIC_GITHUB_REPOS)) {
+    if (normalized === `https://github.com/${slug}`) return true;
+  }
+  return false;
+}
+
 /**
  * Preserves ALL fields saved in the Admin Panel (Supabase) as the source of truth:
  * title, category, description, live, github, imageSrc, screenshots, skills, highlights, order.
@@ -680,15 +697,15 @@ export const VERIFIED_PROJECTS: PortfolioProject[] = [
  */
 export function mergeWithVerifiedProject(dbRow: Partial<PortfolioProject> & { id: string }): PortfolioProject {
   const verified = VERIFIED_PROJECTS.find((p) => p.id === dbRow.id);
+  const publicGithub = isAllowedPublicRepo(dbRow.github) ? dbRow.github!.trim() : null;
   const base: PortfolioProject = {
     id: dbRow.id,
     title: dbRow.title ?? verified?.title ?? dbRow.id,
     category: dbRow.category ?? verified?.category ?? "Project",
     description: dbRow.description ?? verified?.description ?? "",
     live: dbRow.live ?? verified?.live ?? "#",
-    github: dbRow.github && dbRow.github.trim() !== "" ? dbRow.github.trim() : null,
-    repoVisibility:
-      dbRow.github && dbRow.github.trim() !== "" ? "public" : "private",
+    github: publicGithub,
+    repoVisibility: publicGithub ? "public" : "private",
     imageSrc:
       dbRow.imageSrc && dbRow.imageSrc.trim() !== ""
         ? dbRow.imageSrc
