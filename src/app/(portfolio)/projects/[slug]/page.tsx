@@ -459,7 +459,7 @@ export default async function ProjectDetailPage({
                       Source Code
                     </dt>
                     <dd className="font-mono text-xs font-medium text-zinc-950 dark:text-zinc-100">
-                      {hasGithub ? "Public (GitHub)" : "Private / NDA"}
+                      {hasGithub ? "Public" : "Private"}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4">

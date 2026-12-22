@@ -686,8 +686,9 @@ export function mergeWithVerifiedProject(dbRow: Partial<PortfolioProject> & { id
     category: dbRow.category ?? verified?.category ?? "Project",
     description: dbRow.description ?? verified?.description ?? "",
     live: dbRow.live ?? verified?.live ?? "#",
-    github: dbRow.github || verified?.github || null,
-    repoVisibility: (dbRow.github || verified?.github) ? "public" : "private",
+    github: dbRow.github && dbRow.github.trim() !== "" ? dbRow.github.trim() : null,
+    repoVisibility:
+      dbRow.github && dbRow.github.trim() !== "" ? "public" : "private",
     imageSrc:
       dbRow.imageSrc && dbRow.imageSrc.trim() !== ""
         ? dbRow.imageSrc

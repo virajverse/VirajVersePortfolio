@@ -589,11 +589,11 @@ export default function WorkShowcase({
                         </a>
                       ) : (
                         <span
-                          title="Private / NDA repository"
+                          title="Private repository"
                           className="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-400 dark:text-zinc-500"
                         >
                           <Lock className="w-3 h-3" aria-hidden="true" />
-                          NDA
+                          Private
                         </span>
                       )}
                       {project.live && project.live !== "#" && !project.live.includes("github.com") && (
