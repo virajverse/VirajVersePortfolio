@@ -673,34 +673,52 @@ export const VERIFIED_PROJECTS: PortfolioProject[] = [
   },
 ];
 
+/**
+ * Preserves ALL fields saved in the Admin Panel (Supabase) as the source of truth:
+ * title, category, description, live, github, imageSrc, screenshots, skills, highlights, order.
+ * Only enriches the project with MNC case-study sections that don't exist in the DB schema yet.
+ */
 export function mergeWithVerifiedProject(dbRow: Partial<PortfolioProject> & { id: string }): PortfolioProject {
   const verified = VERIFIED_PROJECTS.find((p) => p.id === dbRow.id);
-  if (!verified) {
-    return {
-      id: dbRow.id,
-      title: dbRow.title ?? dbRow.id,
-      category: dbRow.category ?? "Project",
-      description: dbRow.description ?? "",
-      live: dbRow.live ?? "#",
-      github: dbRow.github ?? null,
-      repoVisibility: dbRow.github ? "public" : "private",
-      imageSrc: dbRow.imageSrc ?? null,
-      screenshots: dbRow.screenshots ?? [],
-      skills: dbRow.skills ?? [],
-      highlights: dbRow.highlights ?? [],
-      order: dbRow.order ?? 99,
-    };
-  }
-  return {
-    ...verified,
-    // Prefer verified metadata for case studies while allowing DB screenshots/extra highlights if present
+  const base: PortfolioProject = {
+    id: dbRow.id,
+    title: dbRow.title ?? verified?.title ?? dbRow.id,
+    category: dbRow.category ?? verified?.category ?? "Project",
+    description: dbRow.description ?? verified?.description ?? "",
+    live: dbRow.live ?? verified?.live ?? "#",
+    github: dbRow.github || verified?.github || null,
+    repoVisibility: (dbRow.github || verified?.github) ? "public" : "private",
+    imageSrc:
+      dbRow.imageSrc && dbRow.imageSrc.trim() !== ""
+        ? dbRow.imageSrc
+        : verified?.imageSrc ?? null,
     screenshots:
-      Array.isArray(dbRow.screenshots) && dbRow.screenshots.length > (verified.screenshots?.length ?? 0)
+      Array.isArray(dbRow.screenshots) && dbRow.screenshots.length > 0
         ? dbRow.screenshots
-        : verified.screenshots,
-    highlights:
-      Array.isArray(verified.highlights) && verified.highlights.length > 0
-        ? verified.highlights
-        : dbRow.highlights,
+        : verified?.screenshots ?? [],
+    skills:
+      Array.isArray(dbRow.skills) && dbRow.skills.length > 0
+        ? dbRow.skills
+        : verified?.skills ?? [],
+    highlights: Array.isArray(dbRow.highlights) ? dbRow.highlights : [],
+    order: typeof dbRow.order === "number" ? dbRow.order : verified?.order ?? 99,
+  };
+
+  if (!verified) {
+    return base;
+  }
+
+  return {
+    ...base,
+    role: verified.role,
+    timeline: verified.timeline,
+    problemStatement: verified.problemStatement,
+    architectureSummary: verified.architectureSummary,
+    architectureLayers: verified.architectureLayers,
+    techStackGroups: verified.techStackGroups,
+    individualContribution: verified.individualContribution,
+    challengesAndSolutions: verified.challengesAndSolutions,
+    results: verified.results,
+    showSpectraMetricAudit: verified.showSpectraMetricAudit,
   };
 }

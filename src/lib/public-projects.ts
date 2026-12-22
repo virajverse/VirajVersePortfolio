@@ -9,7 +9,8 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 // Dedicated server-only cached reader for public portfolio catalog pages.
-// Always enriches with VERIFIED_PROJECTS and falls back cleanly when Supabase env vars are absent.
+// Supabase (Admin Panel) is ALWAYS the source of truth for order, title, cover image, screenshots,
+// description, live URL, github URL, skills, and highlights.
 const supabasePublicRead =
   supabaseUrl && supabaseServiceKey
     ? createClient(supabaseUrl, supabaseServiceKey, {
@@ -38,27 +39,10 @@ export async function loadPublicProjects(): Promise<PortfolioProject[]> {
       return VERIFIED_PROJECTS;
     }
 
-    const dbMap = new Map<string, Partial<PortfolioProject> & { id: string }>();
-    for (const row of data) {
-      if (row?.id) dbMap.set(row.id, row as PortfolioProject);
-    }
-
-    // Preserve verified order first, enriching with any DB screenshots/highlights
-    const merged: PortfolioProject[] = VERIFIED_PROJECTS.map((vp) => {
-      const dbRow = dbMap.get(vp.id);
-      if (dbRow) {
-        dbMap.delete(vp.id);
-        return mergeWithVerifiedProject(dbRow);
-      }
-      return vp;
-    });
-
-    // Append any extra custom projects stored only in Supabase
-    for (const extra of Array.from(dbMap.values())) {
-      merged.push(mergeWithVerifiedProject(extra));
-    }
-
-    return merged;
+    // Preserve exact Supabase Admin Panel order & every admin-editable field!
+    return data
+      .filter((row) => Boolean(row?.id))
+      .map((row) => mergeWithVerifiedProject(row as PortfolioProject));
   } catch {
     return VERIFIED_PROJECTS;
   }
@@ -73,13 +57,24 @@ export async function loadProjectBySlug(slug: string): Promise<{
 } | null> {
   const list = await loadPublicProjects();
   const idx = list.findIndex((p) => p.id === slug);
-  if (idx === -1) return null;
+  if (idx !== -1) {
+    return {
+      project: list[idx],
+      prev: idx > 0 ? list[idx - 1] : null,
+      next: idx < list.length - 1 ? list[idx + 1] : null,
+      index: idx + 1,
+      total: list.length,
+    };
+  }
 
+  // Fallback for direct links like /projects/infinity-scraper if not a separate row in Supabase
+  const fallback = VERIFIED_PROJECTS.find((p) => p.id === slug);
+  if (!fallback) return null;
   return {
-    project: list[idx],
-    prev: idx > 0 ? list[idx - 1] : null,
-    next: idx < list.length - 1 ? list[idx + 1] : null,
-    index: idx + 1,
-    total: list.length,
+    project: fallback,
+    prev: null,
+    next: null,
+    index: 1,
+    total: 1,
   };
 }
