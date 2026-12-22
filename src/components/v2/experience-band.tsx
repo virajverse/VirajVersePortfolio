@@ -102,14 +102,11 @@ export default function ExperienceBand() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
           <p className="text-xs font-mono uppercase tracking-[0.16em] text-indigo-600 dark:text-indigo-400 mb-2">
-            Experience · Synchronized with ATS CV
+            Experience
           </p>
           <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-[-0.03em] text-zinc-950 dark:text-zinc-50">
             Professional Employment
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-[60ch]">
-            Paid team employment is listed separately from freelance client work and self-taught learning for full timeline clarity.
-          </p>
         </div>
 
         <Link
@@ -170,7 +167,7 @@ export default function ExperienceBand() {
               </p>
               {item.priorPhase && (
                 <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mt-1">
-                  Prior phase — {item.priorPhase}
+                  {item.priorPhase}
                 </p>
               )}
 

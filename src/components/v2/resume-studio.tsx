@@ -119,10 +119,7 @@ export default function ResumeStudio() {
             Two formats, one engineering story.
           </h1>
           <p className="mt-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-[60ch] leading-relaxed">
-            Preview the synchronized 2-page ATS-friendly CV built for job portals and automated parsers, or inspect the 1-page visual summary sheet.
-          </p>
-          <p className="mt-2 inline-flex items-center gap-2 text-xs font-mono text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/80 dark:border-emerald-500/30 rounded-full px-3 py-1">
-            Synced: Jupsoft (Sep 2026–Present) · Taliyo (Part-time) · B.Com Hons (Exp. 2028) · 134 MCP Tools
+            Preview the 2-page ATS-friendly CV for job portals and automated parsers, or switch to the 1-page designed resume for direct outreach.
           </p>
         </div>
 

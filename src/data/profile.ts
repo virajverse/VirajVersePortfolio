@@ -92,7 +92,7 @@ export const PROFESSIONAL_EMPLOYMENT: ExperienceItem[] = [
     summary:
       "Lead engineering across a six-application SaaS ecosystem covering the agency storefront, operations admin, digital store, store admin, centralized SSO, and accounts dashboard, backed by three isolated Supabase databases.",
     highlights: [
-      "Transitioned to Part-time in Sep 2026 after joining Jupsoft Systems full-time (previously Full-time from May 2025 – Sep 2026)",
+      "Full-time from May 2025 – Sep 2026; continuing Part-time alongside Jupsoft Systems",
       "Implemented cross-subdomain Supabase Auth SSO, TOTP MFA (AAL2) guards, RBAC isolation, Upstash Redis caching, and Cloudflare Turnstile protection",
       "Built multi-provider LLM routing and failover pools across NVIDIA NIM, Groq, OpenAI, Gemini, and OpenRouter for internal copilots and automation",
     ],
@@ -198,7 +198,7 @@ export const SPECTRA_TOOL_AUDIT = {
       date: "Sep 2026",
       component: "SpectraBrowser MCP (v1.2)",
       count: "46 tools",
-      note: "Added RapidOCR (ONNX), smart canvas media optimizer, and storage audit/purge. Source of legacy '46 tools' references.",
+      note: "Added RapidOCR (ONNX), smart canvas media optimizer, and storage management.",
     },
     {
       date: "Oct 2026",
@@ -222,7 +222,7 @@ export const SPECTRA_TOOL_AUDIT = {
       date: "Combined",
       component: "Dual-Server MCP Suite Total",
       count: "134 tools",
-      note: "100 SpectraBrowser + 34 Infinity-Scraper. Replaces earlier rough '180+' and legacy '46' estimates across all docs.",
+      note: "100 SpectraBrowser + 34 Infinity-Scraper tools across both MCP servers.",
     },
   ],
 };

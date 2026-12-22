@@ -185,7 +185,7 @@ export default async function ProjectDetailPage({
               ) : (
                 <span className="inline-flex items-center gap-1.5 h-11 px-4 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-black/[0.08] dark:border-white/[0.09] text-zinc-600 dark:text-zinc-400 text-xs font-mono">
                   <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                  Private / NDA Repo · Walkthrough on Request
+                  Private Repository
                 </span>
               )}
               <Link
@@ -374,10 +374,10 @@ export default async function ProjectDetailPage({
               {project.results && project.results.length > 0 && (
                 <section className="p-6 sm:p-7 rounded-2xl bg-white dark:bg-zinc-900 border border-black/[0.08] dark:border-white/[0.09]">
                   <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-indigo-600 dark:text-indigo-400 mb-1.5">
-                    06 · Actual Results &amp; Measurable Performance
+                    06 · Results &amp; Performance
                   </p>
                   <h2 className="font-display font-bold text-xl text-zinc-950 dark:text-zinc-50 mb-4">
-                    Verified outcomes (codebase-audited)
+                    Key outcomes
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {project.results.map((r) => (

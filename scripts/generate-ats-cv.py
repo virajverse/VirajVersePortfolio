@@ -161,7 +161,7 @@ HTML = """<!DOCTYPE html>
   Full-Stack &amp; AI Systems Engineer with 3+ years of hands-on building experience designing multi-tenant SaaS platforms, Model Context Protocol (MCP) agent runtimes, browser automation, and resilient LLM pipelines. Experienced across TypeScript, Next.js, React, NestJS, Python, FastAPI, PostgreSQL (RLS), Redis, MongoDB, and AWS. Owns production software end-to-end from schema architecture and security boundaries to fast, accessible user interfaces.
 </p>
 <div class="metrics">
-  Verified Engineering Metrics: 10+ Flagship Systems Audited &nbsp;|&nbsp; 425 Active EzyAdmission API Endpoints &nbsp;|&nbsp; 134 Registered MCP Tools (100 SpectraBrowser + 34 Infinity-Scraper) &nbsp;|&nbsp; 325 Jest Tests (Blogary)
+  Key Metrics: 10+ Shipped Systems &nbsp;|&nbsp; 425 Active EzyAdmission API Endpoints &nbsp;|&nbsp; 134 Registered MCP Tools (100 SpectraBrowser + 34 Infinity-Scraper) &nbsp;|&nbsp; 325 Jest Tests (Blogary)
 </div>
 
 <h2>Technical Skills</h2>
@@ -191,7 +191,7 @@ HTML = """<!DOCTYPE html>
     <span class="entry-title">Taliyo Technologies — Lead Full-Stack Developer (Part-time)</span>
     <span class="entry-meta">May 2025 – Present | Delhi, India</span>
   </div>
-  <div class="entry-sub-muted">Prior phase: Full-time from May 2025 – Sep 2026; transitioned to Part-time upon joining Jupsoft Systems full-time.</div>
+  <div class="entry-sub-muted">Full-time: May 2025 – Sep 2026 &nbsp;|&nbsp; Part-time: Sep 2026 – Present</div>
   <ul>
     <li>Led engineering across a six-application SaaS ecosystem covering the agency storefront, operations admin, digital marketplace, store admin, centralized SSO hub, and accounts dashboard across three isolated Supabase PostgreSQL databases.</li>
     <li>Implemented cross-subdomain Supabase Auth SSO, TOTP MFA (AAL2) admin guards, strict RBAC/RLS isolation, Upstash Redis caching, invoicing/CRM workflows, and Cloudflare Turnstile bot protection.</li>
@@ -247,7 +247,7 @@ HTML = """<!DOCTYPE html>
     <li>Dedicated 34-tool MCP server using a persistent singleton Playwright BrowserPool (~1.8s SPA renders), 3-tier anti-429 search failover (DDG API → DDG Lite → Bing HTML), zero-GPU YouTube captions, remote PDF/DOCX/XLSX streaming, sitemap crawling, RAG chunking, and OSINT/GEOINT lookups.</li>
   </ul>
   <div class="note">
-    <strong>Tool Count Verification (134 vs 46 Tools):</strong> Earlier Sep 2026 standalone SpectraBrowser v1.2 docs referenced 46 tools (Aug 2026 v1.0: 43). SpectraBrowser expanded to 99 tools (Oct 2026) and 100 tools (Dec 2026). Combined with Infinity-Scraper (34 tools), the current verified suite totals <strong>134 registered MCP tools</strong>.
+    <strong>Note (134 vs 46 Tools):</strong> Sep 2026 SpectraBrowser v1.2 had 46 tools (Aug 2026 v1.0: 43). Expanded to 99 tools (Oct 2026) and 100 tools (Dec 2026). Combined with Infinity-Scraper (34 tools), the suite totals <strong>134 registered MCP tools</strong>.
   </div>
 </div>
 

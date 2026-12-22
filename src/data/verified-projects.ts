@@ -186,13 +186,13 @@ export const VERIFIED_PROJECTS: PortfolioProject[] = [
         solution: "Moved to ephemeral in-memory observation and RapidOCR (ONNX), with explicit storage audit and purge tools for disk hygiene.",
       },
       {
-        challenge: "Confusion around tool counts across docs (46 vs 134 vs 180+).",
-        solution: "Audited git commit history directly: 46 was the Sep 2026 standalone v1.2 snapshot; current count is 100 SpectraBrowser + 34 Infinity-Scraper = 134 exact registered MCP tools.",
+        challenge: "Tool count expanded rapidly across releases (46 → 100 tools in SpectraBrowser alone).",
+        solution: "Documented the exact release progression: 46 was the Sep 2026 standalone v1.2 snapshot; current count is 100 SpectraBrowser + 34 Infinity-Scraper = 134 MCP tools.",
       },
     ],
     results: [
       { value: "100 Tools", label: "SpectraBrowser MCP", detail: "17 tool groups verified in current README & Dec 2026 commit history." },
-      { value: "134 Total", label: "Dual-Server MCP Suite", detail: "100 SpectraBrowser + 34 Infinity-Scraper (resolves legacy 46 / 180+ counts)." },
+      { value: "134 Total", label: "Dual-Server MCP Suite", detail: "100 SpectraBrowser + 34 Infinity-Scraper across both servers." },
       { value: "0 Disk Bytes", label: "Ephemeral Default Vision", detail: "In-memory accessibility @ref inspection and ONNX RapidOCR by default." },
     ],
   },

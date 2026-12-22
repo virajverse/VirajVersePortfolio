@@ -16,13 +16,13 @@ export default function SpectraMetricAudit() {
         />
         <div>
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-indigo-700 dark:text-indigo-300">
-            Metric Verification · 134 vs 46 Tools Explained
+            Release History · 134 vs 46 Tools
           </p>
           <h3
             id="metric-audit-heading"
             className="font-display font-semibold text-lg text-zinc-950 dark:text-zinc-50 mt-0.5"
           >
-            MCP Tool Count Evolution (Git-Verified)
+            MCP Tool Count by Release
           </h3>
         </div>
       </div>

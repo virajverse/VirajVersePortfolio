@@ -186,10 +186,7 @@ export default function AboutPage() {
                     .
                   </p>
                   <p>
-                    For recruiter clarity, my background is presented across three separate tracks below: <strong className="text-zinc-950 dark:text-zinc-100">professional team employment</strong>, <strong className="text-zinc-950 dark:text-zinc-100">independent freelance client work</strong>, and my <strong className="text-zinc-950 dark:text-zinc-100">self-taught engineering journey alongside formal university education</strong>.
-                  </p>
-                  <p>
-                    I focus on practical engineering: strict RBAC and PostgreSQL Row-Level Security boundaries, verified test suites, multi-provider LLM fallback routing, clean accessible interfaces, and fast load times across devices.
+                    I focus on practical engineering: strict RBAC and PostgreSQL Row-Level Security boundaries, multi-provider LLM fallback routing, automated test suites, clean accessible interfaces, and fast load times across devices.
                   </p>
                 </div>
 
@@ -218,7 +215,7 @@ export default function AboutPage() {
               >
                 <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.14em] text-indigo-600 dark:text-indigo-400 mb-2">
                   <Building2 className="w-4 h-4" aria-hidden="true" />
-                  Track 01 · Professional Employment
+                  Professional Employment
                 </div>
                 <h2
                   id="employment-heading"
@@ -292,7 +289,7 @@ export default function AboutPage() {
               >
                 <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-400 mb-2">
                   <Briefcase className="w-4 h-4" aria-hidden="true" />
-                  Track 02 · Independent Freelance
+                  Freelance
                 </div>
                 <h2
                   id="freelance-heading"
@@ -348,7 +345,7 @@ export default function AboutPage() {
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.14em] text-amber-700 dark:text-amber-400 mb-2">
                     <Sparkles className="w-4 h-4" aria-hidden="true" />
-                    Track 03 · Self-Taught Engineering
+                    Self-Taught Learning
                   </div>
                   <h2 className="font-display font-bold text-2xl tracking-[-0.02em] text-zinc-950 dark:text-zinc-50 mb-3">
                     {SELF_TAUGHT_JOURNEY.title}

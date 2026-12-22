@@ -41,9 +41,9 @@ const config = {
       url: "/resume/Viraj_Srivastav_ATS_CV.pdf",
       preview: "/resume/ats-cv-preview.webp",
       pages: "2 pages",
-      size: "103 KB",
+      size: "102 KB",
       bestFor:
-        "Synchronized single-column selectable text PDF for Workday, Greenhouse, Lever, LinkedIn, and automated parsers.",
+        "Single-column selectable text PDF for Workday, Greenhouse, Lever, LinkedIn, and automated parsers.",
     },
     fancy: {
       label: "Designed Resume",
