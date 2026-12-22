@@ -52,13 +52,22 @@ export default function SiteFooter() {
             Replay intro
           </button>
           <a
+            href="https://jupsoft.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+          >
+            Jupsoft Systems
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
+          <a
             href="https://taliyotechnologies.com"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
           >
             Taliyo Technologies
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
           <Link
             href="/resume"

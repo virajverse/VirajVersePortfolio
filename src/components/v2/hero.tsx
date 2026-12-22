@@ -94,8 +94,8 @@ export default function Hero({ projectCount }: HeroProps) {
         // Direct-DOM tabular counter animation (zero React re-renders)
         const counters = [
           { el: stat0Ref.current, end: count, suffix: "" },
-          { el: stat1Ref.current, end: 6, suffix: "-App" },
-          { el: stat2Ref.current, end: 2, suffix: "" },
+          { el: stat1Ref.current, end: 134, suffix: "" },
+          { el: stat2Ref.current, end: 425, suffix: "" },
         ];
         counters.forEach(({ el, end, suffix }, i) => {
           if (!el) return;
@@ -165,20 +165,38 @@ export default function Hero({ projectCount }: HeroProps) {
 
             <p
               data-hero-fade
-              className="mt-4 text-lg sm:text-2xl font-medium tracking-[-0.015em] text-zinc-700 dark:text-zinc-300 max-w-[36ch] leading-snug"
+              className="mt-4 text-lg sm:text-2xl font-medium tracking-[-0.015em] text-zinc-700 dark:text-zinc-300 max-w-[38ch] leading-snug"
             >
-              Lead Full Stack Developer shipping{" "}
+              Full-Stack &amp; AI Systems Engineer shipping{" "}
               <span className="text-indigo-600 dark:text-indigo-400">
                 multi-tenant SaaS, MCP agents,
               </span>{" "}
-              and fast web platforms.
+              and production web platforms.
             </p>
 
             <p
               data-hero-fade
-              className="mt-4 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-[58ch] leading-relaxed"
+              className="mt-4 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-[60ch] leading-relaxed"
             >
-              Lead Full Stack Developer at Taliyo Technologies and engineer at Jupsoft Systems. I work across PostgreSQL RLS, APIs, LLM routing, and frontend UI.
+              Full Stack Developer at{" "}
+              <a
+                href="https://jupsoft.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-zinc-900 dark:text-zinc-100 font-semibold underline decoration-indigo-500/50 underline-offset-2 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+              >
+                Jupsoft Systems
+              </a>{" "}
+              (Full-time, Sep 2026–Present) and Lead Full-Stack Developer at{" "}
+              <a
+                href="https://taliyotechnologies.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-zinc-900 dark:text-zinc-100 font-semibold underline decoration-indigo-500/50 underline-offset-2 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+              >
+                Taliyo Technologies
+              </a>{" "}
+              (Part-time, May 2025–Present). Working across PostgreSQL RLS, APIs, LLM routing, and React/Next.js UI.
             </p>
 
             {/* Primary Actions */}
@@ -259,12 +277,12 @@ export default function Hero({ projectCount }: HeroProps) {
 
               <div className="pt-4 space-y-2.5 text-xs">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-zinc-500 dark:text-zinc-400">Role</span>
-                  <span className="font-medium text-zinc-900 dark:text-zinc-100">Lead Full Stack Dev</span>
+                  <span className="text-zinc-500 dark:text-zinc-400">Primary</span>
+                  <span className="font-medium text-zinc-900 dark:text-zinc-100">Jupsoft · Full-time</span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-zinc-500 dark:text-zinc-400">Teams</span>
-                  <span className="font-medium text-zinc-900 dark:text-zinc-100">Taliyo · Jupsoft</span>
+                  <span className="text-zinc-500 dark:text-zinc-400">Secondary</span>
+                  <span className="font-medium text-zinc-900 dark:text-zinc-100">Taliyo · Part-time</span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-zinc-500 dark:text-zinc-400">Core Stack</span>
@@ -313,31 +331,31 @@ export default function Hero({ projectCount }: HeroProps) {
               <span ref={stat0Ref}>{count}</span>
             </div>
             <div className="mt-1 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-              Shipped Systems
+              Case Studies
             </div>
           </div>
           <div>
             <div className="font-mono tabular-nums font-medium text-2xl sm:text-3xl tracking-tight text-zinc-950 dark:text-zinc-50">
-              <span ref={stat1Ref}>6-App</span>
+              <span ref={stat1Ref}>134</span>
             </div>
             <div className="mt-1 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-              SaaS Ecosystem
+              MCP Tools (100+34)
             </div>
           </div>
           <div>
             <div className="font-mono tabular-nums font-medium text-2xl sm:text-3xl tracking-tight text-zinc-950 dark:text-zinc-50">
-              <span ref={stat2Ref}>2</span>
+              <span ref={stat2Ref}>425</span>
             </div>
             <div className="mt-1 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-              Production Teams
+              EzyAdmission APIs
             </div>
           </div>
           <div>
             <div className="font-mono tabular-nums font-medium text-2xl sm:text-3xl tracking-tight text-zinc-950 dark:text-zinc-50">
-              MCP
+              6-App
             </div>
             <div className="mt-1 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-              Browser &amp; Agent Tools
+              Taliyo SaaS Suite
             </div>
           </div>
         </div>

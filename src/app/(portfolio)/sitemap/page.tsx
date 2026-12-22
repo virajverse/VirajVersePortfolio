@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, FileCode2 } from "lucide-react";
 import { config } from "@/data/config";
-import { supabaseAdmin } from "@/lib/supabase";
+import { loadPublicProjects } from "@/lib/public-projects";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Sitemap",
@@ -31,26 +31,15 @@ export default async function HtmlSitemapPage() {
     { path: "/contact", label: "Contact", type: "Core Page", priority: "0.7", freq: "Monthly", updated: today },
   ];
 
-  let projectRows: SitemapRow[] = [];
-  try {
-    const { data } = await supabaseAdmin
-      .from("projects")
-      .select("id, title, createdAt")
-      .order("order", { ascending: true });
-
-    projectRows = (data ?? [])
-      .filter((p) => Boolean(p?.id))
-      .map((p) => ({
-        path: `/projects/${p.id}`,
-        label: p.title || p.id,
-        type: "Case Study",
-        priority: "0.8",
-        freq: "Monthly",
-        updated: p.createdAt ? new Date(p.createdAt).toISOString().slice(0, 10) : today,
-      }));
-  } catch {
-    projectRows = [];
-  }
+  const projects = await loadPublicProjects();
+  const projectRows: SitemapRow[] = projects.map((p) => ({
+    path: `/projects/${p.id}`,
+    label: p.title || p.id,
+    type: "Case Study",
+    priority: "0.85",
+    freq: "Monthly",
+    updated: today,
+  }));
 
   const allRows = [...coreRows, ...projectRows];
 

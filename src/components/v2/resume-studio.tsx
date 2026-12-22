@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -10,6 +11,9 @@ import {
   ExternalLink,
   FileCheck2,
   Maximize2,
+  Minus,
+  Plus,
+  RotateCcw,
   Sparkles,
   X,
 } from "lucide-react";
@@ -35,8 +39,14 @@ type ResumeVariant = {
 };
 
 export default function ResumeStudio() {
-  const [view, setView] = useState<ViewMode>("fancy");
+  const [view, setView] = useState<ViewMode>("ats");
   const [zoomed, setZoomed] = useState<ResumeVariant | null>(null);
+  const [zoomLevel, setZoomLevel] = useState<number>(100);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const variants: Record<"fancy" | "ats", ResumeVariant> = {
     fancy: {
@@ -58,15 +68,30 @@ export default function ResumeStudio() {
   };
 
   useEffect(() => {
-    if (!zoomed) return;
-    const prev = document.body.style.overflow;
+    if (!zoomed) {
+      setZoomLevel(100);
+      return;
+    }
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setZoomed(null);
+      if (e.key === "+" || e.key === "=") {
+        setZoomLevel((z) => Math.min(200, z + 25));
+      }
+      if (e.key === "-") {
+        setZoomLevel((z) => Math.max(60, z - 25));
+      }
+      if (e.key === "0") {
+        setZoomLevel(100);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = prev;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
       window.removeEventListener("keydown", onKey);
     };
   }, [zoomed]);
@@ -94,7 +119,10 @@ export default function ResumeStudio() {
             Two formats, one engineering story.
           </h1>
           <p className="mt-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-[60ch] leading-relaxed">
-            Preview the framed designed resume for direct outreach or switch to the clean ATS-friendly CV built for job portals and automated parsers.
+            Preview the synchronized 2-page ATS-friendly CV built for job portals and automated parsers, or inspect the 1-page visual summary sheet.
+          </p>
+          <p className="mt-2 inline-flex items-center gap-2 text-xs font-mono text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/80 dark:border-emerald-500/30 rounded-full px-3 py-1">
+            Synced: Jupsoft (Sep 2026–Present) · Taliyo (Part-time) · B.Com Hons (Exp. 2028) · 134 MCP Tools
           </p>
         </div>
 
@@ -320,60 +348,125 @@ export default function ResumeStudio() {
         </div>
       </section>
 
-      {/* Fullscreen Lightbox */}
-      {zoomed && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${zoomed.label} zoomed preview`}
-          onClick={() => setZoomed(null)}
-          className="fixed inset-0 z-[95] bg-zinc-950/88 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto flex flex-col items-center"
-        >
+      {/* Fullscreen Lightbox (Portaled to document.body so transforms never trap fixed positioning) */}
+      {mounted &&
+        zoomed &&
+        createPortal(
           <div
-            className="w-full max-w-4xl flex items-center justify-between gap-3 mb-4 sticky top-0 z-10 bg-zinc-900/90 border border-white/10 rounded-2xl px-4 py-2.5 text-white backdrop-blur-md"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${zoomed.label} zoomed preview`}
+            onClick={() => setZoomed(null)}
+            className="fixed inset-0 z-[999] bg-zinc-950/90 backdrop-blur-sm flex flex-col overflow-hidden"
           >
-            <div className="min-w-0">
-              <p className="font-display font-semibold text-sm truncate">{zoomed.label}</p>
-              <p className="text-[11px] font-mono text-zinc-400 truncate">
-                {zoomed.filename} · {zoomed.pages} · {zoomed.size}
+            {/* Fixed Top Toolbar (stays pinned outside scroll area) */}
+            <div
+              className="shrink-0 w-full px-3 sm:px-6 py-3 bg-zinc-900/95 border-b border-white/10 backdrop-blur-md"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2.5 text-white">
+                <div className="min-w-0">
+                  <p className="font-display font-semibold text-sm truncate">
+                    {zoomed.label}
+                  </p>
+                  <p className="text-[11px] font-mono text-zinc-400 truncate">
+                    {zoomed.filename} · {zoomed.pages} · {zoomed.size}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                  {/* Zoom Controls */}
+                  <div className="inline-flex items-center gap-0.5 p-0.5 rounded-xl bg-white/10 border border-white/10">
+                    <button
+                      type="button"
+                      onClick={() => setZoomLevel((z) => Math.max(60, z - 25))}
+                      aria-label="Zoom out"
+                      disabled={zoomLevel <= 60}
+                      className="w-8 h-8 rounded-lg hover:bg-white/15 disabled:opacity-40 flex items-center justify-center transition"
+                    >
+                      <Minus className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                    <span className="font-mono tabular-nums text-[11px] w-11 text-center select-none">
+                      {zoomLevel}%
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setZoomLevel((z) => Math.min(200, z + 25))}
+                      aria-label="Zoom in"
+                      disabled={zoomLevel >= 200}
+                      className="w-8 h-8 rounded-lg hover:bg-white/15 disabled:opacity-40 flex items-center justify-center transition"
+                    >
+                      <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                    {zoomLevel !== 100 && (
+                      <button
+                        type="button"
+                        onClick={() => setZoomLevel(100)}
+                        aria-label="Reset zoom"
+                        className="w-8 h-8 rounded-lg hover:bg-white/15 flex items-center justify-center transition"
+                      >
+                        <RotateCcw className="w-3 h-3" aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+
+                  <a
+                    href={zoomed.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition"
+                  >
+                    Open PDF
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+
+                  <a
+                    href={zoomed.url}
+                    download={zoomed.filename}
+                    className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition"
+                  >
+                    <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span className="hidden sm:inline">Download</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => setZoomed(null)}
+                    aria-label="Close zoomed preview"
+                    className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition"
+                  >
+                    <X className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Dedicated Scrollable Viewport (never clips or shrinks the resume!) */}
+            <div className="flex-1 min-h-0 overflow-auto overscroll-contain p-4 sm:p-8">
+              <div
+                onClick={(e) => e.stopPropagation()}
+                style={{
+                  width: `${Math.round((896 * zoomLevel) / 100)}px`,
+                  maxWidth: zoomLevel <= 100 ? "100%" : "none",
+                }}
+                className="mx-auto rounded-2xl bg-white shadow-2xl p-2 sm:p-3 transition-[width] duration-150"
+              >
+                <Image
+                  src={zoomed.preview}
+                  alt={`${zoomed.label} zoomed view`}
+                  width={zoomed.width}
+                  height={zoomed.height}
+                  sizes="(max-width: 1024px) 96vw, 1200px"
+                  className="w-full h-auto block rounded-xl"
+                />
+              </div>
+              <p className="mt-4 text-center text-[11px] font-mono text-zinc-400">
+                Scroll freely · Use +/- to zoom · Press Esc or click outside to close
               </p>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <a
-                href={zoomed.url}
-                download={zoomed.filename}
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition"
-              >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                Download PDF
-              </a>
-              <button
-                type="button"
-                onClick={() => setZoomed(null)}
-                aria-label="Close zoomed preview"
-                className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition"
-              >
-                <X className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-
-          <div
-            className="w-full max-w-4xl rounded-2xl overflow-hidden bg-white shadow-2xl p-2"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Image
-              src={zoomed.preview}
-              alt={`${zoomed.label} zoomed view`}
-              width={zoomed.width}
-              height={zoomed.height}
-              sizes="(max-width: 1024px) 96vw, 896px"
-              className="w-full h-auto block rounded-xl"
-            />
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

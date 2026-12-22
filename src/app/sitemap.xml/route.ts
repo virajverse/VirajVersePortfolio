@@ -1,7 +1,7 @@
 import { config } from "@/data/config";
-import { supabaseAdmin } from "@/lib/supabase";
+import { loadPublicProjects } from "@/lib/public-projects";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 type SitemapEntry = {
   url: string;
@@ -19,14 +19,6 @@ function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
-function toIsoDate(input?: string | Date | null): string {
-  const date = input ? new Date(input) : new Date();
-  if (Number.isNaN(date.getTime())) {
-    return new Date().toISOString();
-  }
-  return date.toISOString();
-}
-
 export async function GET() {
   const now = new Date().toISOString();
   const entries: SitemapEntry[] = [
@@ -37,23 +29,15 @@ export async function GET() {
     { url: `${config.site}/contact`, lastModified: now, changeFrequency: "monthly", priority: "0.7" },
   ];
 
-  try {
-    const { data } = await supabaseAdmin
-      .from("projects")
-      .select("id, createdAt")
-      .order("order", { ascending: true });
-
-    for (const project of data ?? []) {
-      if (!project?.id) continue;
-      entries.push({
-        url: `${config.site}/projects/${project.id}`,
-        lastModified: toIsoDate(project.createdAt),
-        changeFrequency: "monthly",
-        priority: "0.8",
-      });
-    }
-  } catch {
-    // Keep core static routes available even if DB query transiently fails
+  const projects = await loadPublicProjects();
+  for (const project of projects) {
+    if (!project?.id) continue;
+    entries.push({
+      url: `${config.site}/projects/${project.id}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: "0.85",
+    });
   }
 
   const body = entries

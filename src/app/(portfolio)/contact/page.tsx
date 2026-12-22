@@ -27,10 +27,32 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="bg-[var(--canvas)] min-h-[82vh]">
+    <main id="main-content" className="bg-[var(--canvas)] min-h-[82vh]">
       <ContactCta />
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-20 -mt-8">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a
+            href={`mailto:${config.email}`}
+            className="flex items-center gap-3 p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-black/[0.08] dark:border-white/[0.09] hover:border-indigo-500/50 transition"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+              className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0"
+            >
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <div className="min-w-0">
+              <div className="text-[11px] font-mono text-zinc-500">Email</div>
+              <div className="text-sm font-medium text-zinc-950 dark:text-zinc-100 truncate">
+                {config.email}
+              </div>
+            </div>
+          </a>
           <ProtectedPhone variant="card" />
           <a
             href={config.social.linkedin}

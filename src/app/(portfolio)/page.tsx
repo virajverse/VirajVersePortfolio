@@ -12,7 +12,7 @@ export default async function HomePage() {
   const projects = await loadPublicProjects();
 
   return (
-    <main className="bg-[var(--canvas)]">
+    <main id="main-content" className="bg-[var(--canvas)]">
       <Hero projectCount={projects.length} />
       <WorkShowcase projects={projects} />
       <CapabilitiesBento />

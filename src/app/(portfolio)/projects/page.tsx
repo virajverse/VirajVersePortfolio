@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import WorkShowcase from "@/components/v2/work-showcase";
+import FeaturedRepos from "@/components/v2/featured-repos";
 import PageTransition from "@/components/v2/motion/page-transition";
 import { loadPublicProjects } from "@/lib/public-projects";
 import { config } from "@/data/config";
@@ -7,22 +8,22 @@ import { config } from "@/data/config";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Projects",
+  title: "Projects & Case Studies",
   description:
-    "Explore production AI systems, multi-tenant SaaS platforms, MCP servers, and engineering case studies built by Viraj Srivastav.",
+    "Explore 10+ MNC-level engineering case studies spanning multi-tenant SaaS, Model Context Protocol (MCP) servers, AI agents, EdTech marketplaces, and computer vision built by Viraj Srivastav.",
   alternates: { canonical: "/projects" },
   openGraph: {
-    title: `Projects | ${config.author}`,
+    title: `Projects & Case Studies | ${config.author}`,
     description:
-      "10 shipped systems across AI agents, multi-tenant SaaS, telemetry, EdTech, and computer vision.",
+      "Problem statements, system architecture diagrams, engineering challenges, and verified codebase metrics.",
     url: `${config.site}/projects`,
     images: [{ url: "/assets/seo/og-image.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `Projects | ${config.author}`,
+    title: `Projects & Case Studies | ${config.author}`,
     description:
-      "10 shipped systems across AI agents, multi-tenant SaaS, telemetry, EdTech, and computer vision.",
+      "Problem statements, system architecture diagrams, engineering challenges, and verified codebase metrics.",
     images: ["/assets/seo/og-image.png"],
   },
 };
@@ -47,7 +48,7 @@ export default async function ProjectsPage() {
   };
 
   return (
-    <main className="bg-[var(--canvas)] min-h-[80vh]">
+    <main id="main-content" className="bg-[var(--canvas)] min-h-[80vh]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(listJsonLd) }}
@@ -56,9 +57,10 @@ export default async function ProjectsPage() {
         <WorkShowcase
           projects={projects}
           showSearch
-          heading="All Projects"
-          subheading="Filter by category or search across titles, architectures, and verified technologies."
+          heading="All Case Studies"
+          subheading="Each project includes problem statement, architecture diagram, stack breakdown, individual contribution, challenges & solutions, and verified metrics."
         />
+        <FeaturedRepos />
       </PageTransition>
     </main>
   );

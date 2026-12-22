@@ -27,7 +27,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(config.site),
   title: {
-    default: `${config.author} | Lead Full Stack Developer & AI Systems Engineer`,
+    default: `${config.author} | Full-Stack & AI Systems Engineer`,
     template: `%s | ${config.author}`,
   },
   description: config.description.long,
@@ -45,21 +45,21 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: config.site,
     siteName: "VirajVerse Portfolio",
-    title: `${config.author} | Lead Full Stack Developer & AI Systems Engineer`,
+    title: `${config.author} | Full-Stack & AI Systems Engineer`,
     description: config.description.short,
     images: [
       {
         url: "/assets/seo/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Viraj Srivastav | Lead Full Stack Developer & AI Systems Engineer",
+        alt: "Viraj Srivastav — Full-Stack & AI Systems Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     creator: "@fearless_devx",
-    title: `${config.author} | Lead Full Stack Developer & AI Systems Engineer`,
+    title: `${config.author} | Full-Stack & AI Systems Engineer`,
     description: config.description.short,
     images: ["/assets/seo/og-image.png"],
   },
@@ -119,7 +119,7 @@ const structuredData = {
       url: config.site,
       image: `${config.site}/assets/logo.png`,
       email: `mailto:${config.email}`,
-      jobTitle: "Lead Full Stack Developer & AI Systems Engineer",
+      jobTitle: "Full-Stack & AI Systems Engineer",
       homeLocation: {
         "@type": "Place",
         name: "Delhi, India",
@@ -127,14 +127,19 @@ const structuredData = {
       worksFor: [
         {
           "@type": "Organization",
-          name: "Taliyo Technologies",
-          url: "https://taliyotechnologies.com",
+          name: "Jupsoft Systems",
+          url: "https://jupsoft.com",
         },
         {
           "@type": "Organization",
-          name: "Jupsoft Systems",
+          name: "Taliyo Technologies",
+          url: "https://taliyotechnologies.com",
         },
       ],
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "School of Open Learning, University of Delhi",
+      },
       knowsAbout: [
         "Next.js",
         "React",
@@ -201,6 +206,12 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <MotionProvider>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-zinc-950 focus:text-white dark:focus:bg-white dark:focus:text-zinc-950 focus:text-xs focus:font-semibold focus:shadow-lg"
+            >
+              Skip to main content
+            </a>
             <ScrollProgress />
             <OpeningCurtain />
             <CommandPalette />

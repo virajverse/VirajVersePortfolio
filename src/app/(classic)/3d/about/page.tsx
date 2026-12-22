@@ -118,7 +118,7 @@ export default function Classic3DAboutPage() {
                     {config.author}
                   </p>
                   <div className="text-xs font-medium bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 w-fit px-3 py-1 rounded-full">
-                    Lead Full Stack Developer
+                    Full-Stack &amp; AI Systems
                   </div>
                 </div>
               </div>
@@ -162,7 +162,19 @@ export default function Classic3DAboutPage() {
               </h1>
               <div className="space-y-4 max-w-[68ch] text-sm md:text-base leading-relaxed">
                 <p>
-                  Hi, I&apos;m {config.author}, Lead Full Stack Developer at{" "}
+                  Hi, I&apos;m {config.author}, Full Stack Developer at{" "}
+                  <strong className="text-slate-900 dark:text-zinc-100">
+                    <a
+                      href="https://jupsoft.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-indigo-600 dark:text-indigo-400 underline underline-offset-2 font-medium"
+                    >
+                      Jupsoft Systems
+                    </a>{" "}
+                    (Full-time, Sep 2026 – Present)
+                  </strong>{" "}
+                  and Lead Full-Stack Developer at{" "}
                   <a
                     href="https://www.taliyotechnologies.com"
                     target="_blank"
@@ -171,7 +183,7 @@ export default function Classic3DAboutPage() {
                   >
                     Taliyo Technologies
                   </a>{" "}
-                  and Full Stack Developer at Jupsoft Systems. I build production software that solves concrete operational problems.
+                  (Part-time, May 2025 – Present; Full-time May 2025 – Sep 2026). Previously delivered 10+ client projects as an independent freelance developer (2023 – May 2025).
                 </p>
                 <p>
                   My work spans multi-tenant SaaS backends, Model Context Protocol (MCP) browser/scraping runtimes, LLM orchestration pipelines with automated fallbacks, and real-time React/Next.js products using TypeScript, Python, FastAPI, NestJS, PostgreSQL, Redis, Supabase, and AWS.
