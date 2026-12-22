@@ -32,10 +32,12 @@ export type PortfolioProject = {
   description: string;
   live: string;
   github?: string | null;
+  isPublicRepo?: boolean;
   repoVisibility?: "public" | "private";
   imageSrc?: string | null;
   screenshots?: string[];
   skills?: string[];
+  specs?: string[];
   highlights?: ProjectHighlight[];
   order?: number;
   // MNC-level Case Study Fields

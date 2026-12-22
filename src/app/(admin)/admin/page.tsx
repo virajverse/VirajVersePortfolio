@@ -30,6 +30,15 @@ import {
 } from "lucide-react";
 import { getSkillLabel } from "@/data/skill-map";
 import TechStackSelector from "@/components/admin/tech-stack-selector";
+import CaseStudyEditor, {
+  type CaseStudyFields,
+} from "@/components/admin/case-study-editor";
+import type {
+  ArchitectureLayer,
+  ChallengeSolution,
+  MetricResult,
+  TechGroup,
+} from "@/components/v2/types";
 
 type Highlight = { heading: string; points: string[] };
 
@@ -45,7 +54,7 @@ type ProjectForm = {
   skills: string;
   highlights: Highlight[];
   order: number;
-};
+} & CaseStudyFields;
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITEKEY ?? "";
 const ADMIN_TURNSTILE_ACTION = "admin-login";
@@ -62,6 +71,18 @@ const EMPTY_FORM: ProjectForm = {
   skills: "",
   highlights: [{ heading: "Key Highlights", points: [""] }],
   order: 0,
+  role: "",
+  timeline: "",
+  specs: [],
+  problemStatement: "",
+  architectureSummary: "",
+  architectureLayers: [],
+  techStackGroups: [],
+  individualContribution: [],
+  challengesAndSolutions: [],
+  results: [],
+  showSpectraMetricAudit: false,
+  isPublicRepo: false,
 };
 
 export default function AdminPage() {
@@ -76,6 +97,7 @@ export default function AdminPage() {
   });
   const [loading, setLoading] = useState(false);
   const [tab, setTab] = useState<"list" | "form" | "messages">("list");
+  const [formTab, setFormTab] = useState<"basic" | "copy" | "builders">("basic");
   const [uploadStatus, setUploadStatus] = useState<string>("");
   const [uploadPreview, setUploadPreview] = useState<string>("");
   const [screenshotStatus, setScreenshotStatus] = useState<string>("");
@@ -369,15 +391,37 @@ export default function AdminPage() {
 
   function editProject(p: any) {
     setForm({
+      ...EMPTY_FORM,
       ...p,
       skills: Array.isArray(p.skills) ? p.skills.join(", ") : p.skills || "",
       highlights: p.highlights?.length ? p.highlights : [{ heading: "", points: [""] }],
       screenshots: Array.isArray(p.screenshots) ? p.screenshots : [],
       order: p.order ?? 0,
+      role: p.role || "",
+      timeline: p.timeline || "",
+      specs: Array.isArray(p.specs) ? p.specs : [],
+      problemStatement: p.problemStatement || "",
+      architectureSummary: p.architectureSummary || "",
+      architectureLayers: Array.isArray(p.architectureLayers)
+        ? (p.architectureLayers as ArchitectureLayer[])
+        : [],
+      techStackGroups: Array.isArray(p.techStackGroups)
+        ? (p.techStackGroups as TechGroup[])
+        : [],
+      individualContribution: Array.isArray(p.individualContribution)
+        ? (p.individualContribution as string[])
+        : [],
+      challengesAndSolutions: Array.isArray(p.challengesAndSolutions)
+        ? (p.challengesAndSolutions as ChallengeSolution[])
+        : [],
+      results: Array.isArray(p.results) ? (p.results as MetricResult[]) : [],
+      showSpectraMetricAudit: Boolean(p.showSpectraMetricAudit),
+      isPublicRepo: Boolean(p.isPublicRepo),
     });
     setEditing(p.id);
     setUploadPreview(p.imageSrc || "");
     setUploadStatus("");
+    setFormTab("basic");
     setTab("form");
   }
 
@@ -386,6 +430,7 @@ export default function AdminPage() {
     setEditing(null);
     setUploadPreview("");
     setUploadStatus("");
+    setFormTab("basic");
     setTab("form");
   }
 
@@ -889,28 +934,72 @@ export default function AdminPage() {
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-8 items-start">
               {/* Main Form */}
               <div className="xl:col-span-2 bg-white border border-slate-200 rounded-2xl p-8 shadow-xs">
-                <div className="flex items-center gap-3 pb-6 border-b border-slate-200 mb-6">
-                  <button
-                    onClick={() => {
-                      setTab("list");
-                      setForm(EMPTY_FORM);
-                      setEditing(null);
-                    }}
-                    className="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center text-slate-700"
-                  >
-                    <ArrowLeft className="w-4 h-4" />
-                  </button>
-                  <div>
-                    <h3 className="font-bold text-slate-900 text-base">
-                      {editing ? `Edit Record: ${editing}` : "New Flagship Record"}
-                    </h3>
-                    <p className="text-xs text-slate-500">
-                      Persisted cleanly to Supabase &amp; validated against schema constraints
-                    </p>
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-200 mb-5">
+                  <div className="flex items-center gap-3">
+                    <button
+                      onClick={() => {
+                        setTab("list");
+                        setForm(EMPTY_FORM);
+                        setEditing(null);
+                      }}
+                      className="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center text-slate-700"
+                    >
+                      <ArrowLeft className="w-4 h-4" />
+                    </button>
+                    <div>
+                      <h3 className="font-bold text-slate-900 text-base">
+                        {editing ? `Edit Record: ${editing}` : "New Flagship Record"}
+                      </h3>
+                      <p className="text-xs text-slate-500">
+                        Persisted directly to Supabase across Basic, Copy, and Case-Study Builders
+                      </p>
+                    </div>
                   </div>
+
+                  {form.id.trim() && (
+                    <a
+                      href={`/projects/${encodeURIComponent(form.id.trim())}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3.5 py-2 rounded-xl transition"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      Preview Case Study
+                    </a>
+                  )}
+                </div>
+
+                {/* 3-Tab Switcher */}
+                <div
+                  role="tablist"
+                  aria-label="Project editor tabs"
+                  className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200 mb-6"
+                >
+                  {[
+                    { id: "basic" as const, label: "1. Basic & Media" },
+                    { id: "copy" as const, label: "2. Case Study Copy" },
+                    { id: "builders" as const, label: "3. Structured Builders" },
+                  ].map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={formTab === item.id}
+                      onClick={() => setFormTab(item.id)}
+                      className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition ${
+                        formTab === item.id
+                          ? "bg-white text-indigo-700 shadow-sm border border-slate-200"
+                          : "text-slate-600 hover:text-slate-900"
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
                 </div>
 
                 <div className="space-y-5">
+                  {formTab === "basic" && (
+                    <>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
@@ -1003,6 +1092,20 @@ export default function AdminPage() {
                         placeholder="https://github.com/..."
                         className="w-full bg-white border border-slate-300 focus:border-indigo-500 rounded-xl px-3.5 py-2.5 text-sm font-mono"
                       />
+                      <label className="mt-2.5 inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          checked={form.isPublicRepo}
+                          onChange={(e) =>
+                            setForm({ ...form, isPublicRepo: e.target.checked })
+                          }
+                          className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                        />
+                        <span className="font-semibold">Public Repo</span>
+                        <span className="text-slate-500">
+                          ({form.isPublicRepo && form.github.trim() ? "Shown as Public" : "Shown as Private"})
+                        </span>
+                      </label>
                     </div>
                   </div>
 
@@ -1160,6 +1263,24 @@ export default function AdminPage() {
                       ))}
                     </div>
                   </div>
+                    </>
+                  )}
+
+                  {formTab === "copy" && (
+                    <CaseStudyEditor
+                      mode="copy"
+                      value={form}
+                      onChange={(patch) => setForm((f) => ({ ...f, ...patch }))}
+                    />
+                  )}
+
+                  {formTab === "builders" && (
+                    <CaseStudyEditor
+                      mode="builders"
+                      value={form}
+                      onChange={(patch) => setForm((f) => ({ ...f, ...patch }))}
+                    />
+                  )}
 
                   <div className="flex gap-3 pt-4 border-t border-slate-200">
                     <button

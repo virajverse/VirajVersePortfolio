@@ -18,6 +18,18 @@ create table projects (
   skills jsonb default '[]'::jsonb,
   highlights jsonb default '[]'::jsonb,
   "order" integer default 0,
+  role text,
+  timeline text,
+  specs jsonb default '[]'::jsonb,
+  "problemStatement" text,
+  "architectureSummary" text,
+  "architectureLayers" jsonb default '[]'::jsonb,
+  "techStackGroups" jsonb default '[]'::jsonb,
+  "individualContribution" jsonb default '[]'::jsonb,
+  "challengesAndSolutions" jsonb default '[]'::jsonb,
+  results jsonb default '[]'::jsonb,
+  "showSpectraMetricAudit" boolean default false,
+  "isPublicRepo" boolean default false,
   "createdAt" timestamp with time zone default timezone('utc'::text, now()) not null
 );
 

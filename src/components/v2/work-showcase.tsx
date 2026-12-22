@@ -421,7 +421,10 @@ export default function WorkShowcase({
           onMouseLeave={() => setHoveredProject(null)}
         >
           {filtered.map((project, idx) => {
-            const specs = VERIFIED_PROJECT_SPECS[project.id];
+            const specs =
+              Array.isArray(project.specs) && project.specs.length > 0
+                ? project.specs
+                : VERIFIED_PROJECT_SPECS[project.id];
             return (
               <Link
                 key={project.id}
@@ -491,7 +494,10 @@ export default function WorkShowcase({
           const cover = getProjectCover(project);
           const skills = (project.skills ?? []).slice(0, 4);
           const extra = Math.max((project.skills?.length ?? 0) - skills.length, 0);
-          const specs = VERIFIED_PROJECT_SPECS[project.id] ?? [];
+          const specs =
+            Array.isArray(project.specs) && project.specs.length > 0
+              ? project.specs
+              : VERIFIED_PROJECT_SPECS[project.id] ?? [];
 
           return (
             <SpotlightCard
@@ -577,7 +583,7 @@ export default function WorkShowcase({
                       <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/spot:translate-x-0.5" aria-hidden="true" />
                     </Link>
                     <div className="flex items-center gap-3">
-                      {project.github ? (
+                      {project.isPublicRepo && project.github ? (
                         <a
                           href={project.github}
                           target="_blank"

@@ -1,16 +1,38 @@
 import { createClient } from "@supabase/supabase-js";
 import type { PortfolioProject } from "@/components/v2/types";
-import {
-  mergeWithVerifiedProject,
-  VERIFIED_PROJECTS,
-} from "@/data/verified-projects";
+import { VERIFIED_PROJECTS } from "@/data/verified-projects";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
+const PROJECT_SELECT_COLUMNS = [
+  "id",
+  "title",
+  "category",
+  "description",
+  "live",
+  "github",
+  "imageSrc",
+  "screenshots",
+  "skills",
+  "highlights",
+  "order",
+  "role",
+  "timeline",
+  "specs",
+  "problemStatement",
+  "architectureSummary",
+  "architectureLayers",
+  "techStackGroups",
+  "individualContribution",
+  "challengesAndSolutions",
+  "results",
+  "showSpectraMetricAudit",
+  "isPublicRepo",
+].join(",");
+
 // Dedicated server-only cached reader for public portfolio catalog pages.
-// Supabase (Admin Panel) is ALWAYS the source of truth for order, title, cover image, screenshots,
-// description, live URL, github URL, skills, and highlights.
+// Supabase (Admin Panel) is the sole source of truth when connected and populated.
 const supabasePublicRead =
   supabaseUrl && supabaseServiceKey
     ? createClient(supabaseUrl, supabaseServiceKey, {
@@ -25,6 +47,53 @@ const supabasePublicRead =
       })
     : null;
 
+function normalizeDbProject(row: Record<string, unknown>): PortfolioProject {
+  const rawGithub = typeof row.github === "string" && row.github.trim() ? row.github.trim() : null;
+  const isPublicRepo = Boolean(row.isPublicRepo);
+  const publicGithub = isPublicRepo && rawGithub ? rawGithub : null;
+
+  return {
+    id: String(row.id ?? ""),
+    title: String(row.title ?? row.id ?? ""),
+    category: String(row.category ?? "Project"),
+    description: String(row.description ?? ""),
+    live: String(row.live ?? "#"),
+    github: publicGithub,
+    isPublicRepo,
+    repoVisibility: publicGithub ? "public" : "private",
+    imageSrc: typeof row.imageSrc === "string" && row.imageSrc.trim() ? row.imageSrc.trim() : null,
+    screenshots: Array.isArray(row.screenshots) ? (row.screenshots as string[]) : [],
+    skills: Array.isArray(row.skills) ? (row.skills as string[]) : [],
+    specs: Array.isArray(row.specs) ? (row.specs as string[]) : [],
+    highlights: Array.isArray(row.highlights) ? (row.highlights as PortfolioProject["highlights"]) : [],
+    order: typeof row.order === "number" ? row.order : 99,
+    role: typeof row.role === "string" && row.role.trim() ? row.role.trim() : undefined,
+    timeline: typeof row.timeline === "string" && row.timeline.trim() ? row.timeline.trim() : undefined,
+    problemStatement:
+      typeof row.problemStatement === "string" && row.problemStatement.trim()
+        ? row.problemStatement.trim()
+        : undefined,
+    architectureSummary:
+      typeof row.architectureSummary === "string" && row.architectureSummary.trim()
+        ? row.architectureSummary.trim()
+        : undefined,
+    architectureLayers: Array.isArray(row.architectureLayers)
+      ? (row.architectureLayers as PortfolioProject["architectureLayers"])
+      : [],
+    techStackGroups: Array.isArray(row.techStackGroups)
+      ? (row.techStackGroups as PortfolioProject["techStackGroups"])
+      : [],
+    individualContribution: Array.isArray(row.individualContribution)
+      ? (row.individualContribution as string[])
+      : [],
+    challengesAndSolutions: Array.isArray(row.challengesAndSolutions)
+      ? (row.challengesAndSolutions as PortfolioProject["challengesAndSolutions"])
+      : [],
+    results: Array.isArray(row.results) ? (row.results as PortfolioProject["results"]) : [],
+    showSpectraMetricAudit: Boolean(row.showSpectraMetricAudit),
+  };
+}
+
 export async function loadPublicProjects(): Promise<PortfolioProject[]> {
   if (!supabasePublicRead) {
     return VERIFIED_PROJECTS;
@@ -32,17 +101,16 @@ export async function loadPublicProjects(): Promise<PortfolioProject[]> {
   try {
     const { data, error } = await supabasePublicRead
       .from("projects")
-      .select("id,title,category,description,live,github,imageSrc,screenshots,skills,highlights,order")
+      .select(PROJECT_SELECT_COLUMNS)
       .order("order", { ascending: true });
 
     if (error || !data || data.length === 0) {
       return VERIFIED_PROJECTS;
     }
 
-    // Preserve exact Supabase Admin Panel order & every admin-editable field!
-    return data
+    return (data as unknown as Record<string, unknown>[])
       .filter((row) => Boolean(row?.id))
-      .map((row) => mergeWithVerifiedProject(row as PortfolioProject));
+      .map(normalizeDbProject);
   } catch {
     return VERIFIED_PROJECTS;
   }

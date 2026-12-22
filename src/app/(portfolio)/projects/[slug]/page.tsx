@@ -78,7 +78,7 @@ export default async function ProjectDetailPage({
         : [];
   const skills: string[] = Array.isArray(project.skills) ? project.skills : [];
   const hasLive = Boolean(project.live && project.live !== "#");
-  const hasGithub = Boolean(project.github);
+  const hasGithub = Boolean(project.isPublicRepo && project.github);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -248,7 +248,9 @@ export default async function ProjectDetailPage({
               )}
 
               {/* 02. Architecture / System Design */}
-              {(project.architectureSummary || project.architectureLayers) && (
+              {(project.architectureSummary ||
+                (project.architectureLayers &&
+                  project.architectureLayers.length > 0)) && (
                 <section className="p-6 sm:p-7 rounded-2xl bg-white dark:bg-zinc-900 border border-black/[0.08] dark:border-white/[0.09]">
                   <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-indigo-600 dark:text-indigo-400 mb-1.5">
                     02 · Architecture &amp; System Design
@@ -261,12 +263,13 @@ export default async function ProjectDetailPage({
                       {project.architectureSummary}
                     </p>
                   )}
-                  {project.architectureLayers && (
-                    <ArchitectureDiagram
-                      title={project.title}
-                      layers={project.architectureLayers}
-                    />
-                  )}
+                  {project.architectureLayers &&
+                    project.architectureLayers.length > 0 && (
+                      <ArchitectureDiagram
+                        title={project.title}
+                        layers={project.architectureLayers}
+                      />
+                    )}
                 </section>
               )}
 
